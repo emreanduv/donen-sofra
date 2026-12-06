@@ -253,7 +253,7 @@ setInterval(save,1500);addEventListener('visibilitychange',()=>{if(document.hidd
 function end(r){st.set('run',null);G.over=r;const p=G.pts;bank+=p;st.set('coins',bank);
  if(r==='win'){unlocked=Math.max(unlocked,G.level+1);st.set('lv',unlocked);snd(660,.15);setTimeout(()=>snd(990,.25),160)}
  if(G.mode==='free'&&G.served>best){best=G.served;st.set('best',best)}
- setTimeout(()=>{$('rIc').textContent=r==='win'?'♥':'!';$('rT').textContent=t(r);
+ setTimeout(()=>{$('rIc').textContent=r==='win'?'★':'!';$('rT').textContent=t(r);
   const av=G.stars.length?(G.stars.reduce((x,y)=>x+y,0)/G.stars.length).toFixed(1):'–';$('rD').textContent=`${G.served} ${t('served')} · ${p} ${t('pts')} · ★ ${av}`;
   $('rNext').textContent=t('next');$('rNext').classList.toggle('hide',!(r==='win'&&G.mode==='car'&&G.level<1923));
   $('rRetry').textContent=t('retry');$('rMenu').textContent=t('menu');$('res').classList.remove('hide')},r==='win'?900:600)}
