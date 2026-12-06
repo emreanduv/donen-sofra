@@ -92,14 +92,31 @@ def testers():
             print(f"✉ {em} App Store Connect ekibine davet edildi (yalnızca bu uygulamayı görür). "
                   "Davet kabul edilince iş akışını yeniden çalıştırın; dahili testçi olarak eklenecek."); continue
         u = users[0]["attributes"]
-        t = call("GET", f"/betaTesters?filter[email]={em}")["data"]
-        if t:
-            call("POST", f"/betaGroups/{gid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t[0]["id"]}]})
-        else:
-            call("POST", "/betaTesters", {"data": {"type": "betaTesters", "attributes": {
+        ok = False
+        for attempt in range(2):
+            t = call("GET", f"/betaTesters?filter[email]={em}")["data"]
+            tries = []
+            if t:
+                tries.append(lambda: call("POST", f"/betaGroups/{gid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t[0]["id"]}]}))
+            tries.append(lambda: call("POST", "/betaTesters", {"data": {"type": "betaTesters", "attributes": {
                 "email": em, "firstName": u.get("firstName") or em.split("@")[0], "lastName": u.get("lastName") or "Test"},
-                "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": gid}]}}}})
-        print(f"✓ {em} dahili testçi olarak eklendi.")
+                "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": gid}]}}}}))
+            for f in tries:
+                try:
+                    f(); ok = True; break
+                except Exception as e:
+                    print(f"  deneme: {str(e)[:160]}")
+            if ok: break
+            wait_build(aid)
+        print(f"✓ {em} dahili testçi olarak eklendi." if ok else f"::warning::{em} eklenemedi, bir sonraki çalıştırmada tekrar denenecek.")
+
+def wait_build(aid):
+    print("Derlemenin işlenmesi bekleniyor…")
+    for _ in range(40):
+        b = call("GET", f"/builds?filter[app]={aid}&sort=-uploadedDate&limit=1")["data"]
+        if b and b[0]["attributes"].get("processingState") == "VALID":
+            print("Derleme hazır."); return
+        time.sleep(30)
 
 if __name__ == "__main__":
     {"detect": detect, "prepare": prepare, "testers": testers}[sys.argv[1]]()
