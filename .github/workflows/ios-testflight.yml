@@ -18,7 +18,7 @@ jobs:
       ASC_KEY_CANDIDATES: ${{ secrets.ASC_KEY_ID || 'DJSHKK6T3P,F2R845WQ26' }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || 'f4943ef8-df6f-42c8-a561-58554097ea35' }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      INTERNAL_TESTERS: emreanduv@hotmail.com,mebayramcavus@icloud.com
+      INTERNAL_TESTERS: ${{ secrets.INTERNAL_TESTERS }}
     steps:
       - uses: actions/checkout@v4
 

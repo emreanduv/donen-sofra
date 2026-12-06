@@ -12,7 +12,7 @@ KDIR = os.path.expanduser("~/.appstoreconnect/private_keys")
 KEY = open(os.path.join(KDIR, "key.p8")).read()
 KEY_ID = os.environ.get("ASC_KEY_ID", "")
 INTERNAL = [e.strip() for e in os.environ.get("INTERNAL_TESTERS", "").split(",") if e.strip()]
-NAMES = {"emreanduv@hotmail.com": ("Emre", "Anduv")}
+NAMES = {}
 
 def tok():
     now = int(time.time())
