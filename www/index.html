@@ -78,8 +78,8 @@ h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:#c8312f;text-shadow:0 
 const $=id=>document.getElementById(id);
 const cv=$('c'),X=cv.getContext('2d');
 const T={
-tr:{title:'Dönen Sofra',ded:'15. ayımız kutlu olsun Melike ♥',free:'Serbest',car:'Rota',fDesc:'Bant hiç durmuyor, misafirler bitmiyor. Bant dolmadan kaç kişiyi doyurabilirsin?',best:'Rekor: ',play:'Oyna',sub:'1923 bölümlük lezzet rotası',how:'Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir siparişini önünden geçerken kapar. Bant dolarsa oyun biter!',made:'Bir Mr. Anduv! yapımıdır.',win:'Sofra tamam!',lose:'Bant doldu!',next:'Sonraki bölüm',retry:'Tekrar',menu:'Menü',served:'misafir doyurdun',pts:'puan',lvl:'Bölüm',hint:'Bir rafa dokun',cont:'Kaldığın yerden devam et',now:'Rota durağı: '},
-en:{title:'Spinning Table',ded:'Happy 15th month, Melike ♥',free:'Free play',car:'Route',fDesc:'The belt never stops and guests keep coming. How many can you feed before the belt fills up?',best:'Best: ',play:'Play',sub:'A taste route of 1923 chapters',how:'Tap a shelf below: the top piece hops onto the belt. Guests grab their order as it rolls by. If the belt fills up, it is over!',made:'A Mr. Anduv! production.',win:'Table served!',lose:'Belt is full!',next:'Next chapter',retry:'Retry',menu:'Menu',served:'guests fed',pts:'points',lvl:'Chapter',hint:'Tap a shelf',cont:'Continue where you left off',now:'Route stop: '}};
+tr:{title:'Dönen Sofra',ded0:'Sevgilim Melike’ye ♥',free:'Serbest',car:'Rota',fDesc:'Bant hiç durmuyor, misafirler bitmiyor. Bant dolmadan kaç kişiyi doyurabilirsin?',best:'Rekor: ',play:'Oyna',sub:'1923 bölümlük lezzet rotası',how:'Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir siparişini önünden geçerken kapar. Bant dolarsa oyun biter!',made:'Bir Mr. Anduv! yapımıdır.',win:'Sofra tamam!',lose:'Bant doldu!',next:'Sonraki bölüm',retry:'Tekrar',menu:'Menü',served:'misafir doyurdun',pts:'puan',lvl:'Bölüm',hint:'Bir rafa dokun',cont:'Kaldığın yerden devam et',now:'Rota durağı: '},
+en:{title:'Spinning Table',ded0:'For my love, Melike ♥',free:'Free play',car:'Route',fDesc:'The belt never stops and guests keep coming. How many can you feed before the belt fills up?',best:'Best: ',play:'Play',sub:'A taste route of 1923 chapters',how:'Tap a shelf below: the top piece hops onto the belt. Guests grab their order as it rolls by. If the belt fills up, it is over!',made:'A Mr. Anduv! production.',win:'Table served!',lose:'Belt is full!',next:'Next chapter',retry:'Retry',menu:'Menu',served:'guests fed',pts:'points',lvl:'Chapter',hint:'Tap a shelf',cont:'Continue where you left off',now:'Route stop: '}};
 let lang='tr';const t=k=>T[lang][k];
 const st={get(k,d){try{const v=localStorage.getItem('ds_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
 let unlocked=st.get('lv',1),best=st.get('best',0),bank=st.get('coins',0);
@@ -359,9 +359,13 @@ function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;update(dt);render()
 /* ---------- menus ---------- */
 let tab='free';
 function setTab(v){tab=v;$('tFree').classList.toggle('on',v==='free');$('tCar').classList.toggle('on',v==='car');$('pFree').classList.toggle('hide',v!=='free');$('pCar').classList.toggle('hide',v!=='car');$('tFree').setAttribute('aria-selected',v==='free');$('tCar').setAttribute('aria-selected',v==='car')}
+function ded(){const d=new Date();let m=(d.getFullYear()-2025)*12+(d.getMonth()-8);if(d.getDate()<6)m--;
+ if(m<1)return t('ded0');const today=d.getDate()===6,yr=m%12===0,n=yr?m/12:m;
+ if(lang==='en'){const o=n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');return(today?'Today: ':'')+`Happy ${o} ${yr?'anniversary':'month'}, Melike ♥`}
+ return(today?'Bugün ':'')+`${n}. ${yr?'yılımız':'ayımız'} kutlu olsun Melike ♥`}
 function home(){G=null;$('back').classList.add('hide');$('res').classList.add('hide');
  document.documentElement.lang=lang;document.title=t('title');
- $('hT').textContent=t('title');$('hD').textContent=t('ded');$('tFree').textContent=t('free');$('tCar').textContent=t('car');
+ $('hT').textContent=t('title');$('hD').textContent=ded();$('tFree').textContent=t('free');$('tCar').textContent=t('car');
  $('fDesc').textContent=t('fDesc');$('fBest').textContent=t('best')+best+' · '+bank+' '+t('pts');$('bFree').textContent=t('play');
  $('cSub').textContent=t('sub');$('how').textContent=t('how');$('made').textContent=t('made');
  const top=Math.min(1923,Math.max(unlocked+7,12)),gr=$('grid'),sc=gr.scrollTop;
