@@ -153,9 +153,17 @@ def store():
         for _ in range(25):
             try: call("PATCH",f"/ageRatingDeclarations/{did}",{"data":{"type":"ageRatingDeclarations","id":did,"attributes":a}});return
             except RuntimeError as e:
-                m=str(e);bad=[k for k in list(a) if f"'{k}'" in m or f'"{k}"' in m or f"/{k}" in m]
+                m=str(e);import re as _re
+                req=_re.search(r"value for the attribute '(\w+)'",m)
+                if req:
+                    k=req.group(1);a[k]=False if a.get(k) is None else ("NONE" if a[k] is False else None)
+                    if a[k] is None: raise
+                    continue
+                bad=[k for k in list(a) if f"'{k}'" in m or f'"{k}"' in m or f"/{k}" in m]
                 if not bad: raise
-                for k in bad: a.pop(k)
+                for k in bad:
+                    if a[k] is False: a[k]="NONE"
+                    else: a.pop(k)
     step("Yaş derecesi (şiddet/kumar/yetişkin içerik yok)",age)
     vers=call("GET",f"/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
     v=next(x for x in vers if x["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION","DEVELOPER_REJECTED","REJECTED","METADATA_REJECTED"));vid=v["id"]
