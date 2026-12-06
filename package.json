@@ -1,0 +1,13 @@
+{
+  "name": "donen-sofra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dönen Sofra — bir Mr. Anduv! yapımıdır.",
+  "dependencies": {
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/ios": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

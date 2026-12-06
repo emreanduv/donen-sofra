@@ -1,0 +1,11 @@
+{
+  "appId": "com.anduv.donensofra",
+  "appName": "Dönen Sofra",
+  "webDir": "www",
+  "backgroundColor": "#efd3a4",
+  "ios": {
+    "scrollEnabled": false,
+    "contentInset": "never",
+    "backgroundColor": "#efd3a4"
+  }
+}
