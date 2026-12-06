@@ -6,9 +6,11 @@ testers : Dahili test grubunu kurar ve dahili testçileri ekler (ekip üyesi de�
 import os, sys, time, json, jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
-KEY_ID = os.environ["ASC_KEY_ID"]; ISSUER = os.environ["ASC_ISSUER_ID"]
+ISSUER = os.environ["ASC_ISSUER_ID"]
 BUNDLE = os.environ.get("BUNDLE_ID", "com.anduv.donensofra")
-KEY = open(os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{KEY_ID}.p8")).read()
+KDIR = os.path.expanduser("~/.appstoreconnect/private_keys")
+KEY = open(os.path.join(KDIR, "key.p8")).read()
+KEY_ID = os.environ.get("ASC_KEY_ID", "")
 INTERNAL = [e.strip() for e in os.environ.get("INTERNAL_TESTERS", "").split(",") if e.strip()]
 NAMES = {"emreanduv@hotmail.com": ("Emre", "Anduv")}
 
@@ -32,6 +34,18 @@ def gh_env(k, v):
 def app_id():
     d = call("GET", f"/apps?filter[bundleId]={BUNDLE}")["data"]
     return d[0]["id"] if d else None
+
+def detect():
+    global KEY_ID
+    for kid in [k.strip() for k in os.environ.get("ASC_KEY_CANDIDATES", "").split(",") if k.strip()]:
+        KEY_ID = kid
+        try:
+            call("GET", "/apps?limit=1")
+        except Exception as e:
+            print(f"{kid}: olmadı ({str(e)[:80]})"); continue
+        import shutil; shutil.copy(os.path.join(KDIR, "key.p8"), os.path.join(KDIR, f"AuthKey_{kid}.p8"))
+        gh_env("ASC_KEY_ID", kid); print(f"Anahtar bulundu: {kid}"); return
+    print("::error::ASC_KEY_P8 bu anahtarların hiçbiriyle eşleşmedi."); sys.exit(1)
 
 def prepare():
     d = call("GET", f"/bundleIds?filter[identifier]={BUNDLE}")["data"]
@@ -88,4 +102,4 @@ def testers():
         print(f"✓ {em} dahili testçi olarak eklendi.")
 
 if __name__ == "__main__":
-    {"prepare": prepare, "testers": testers}[sys.argv[1]]()
+    {"detect": detect, "prepare": prepare, "testers": testers}[sys.argv[1]]()

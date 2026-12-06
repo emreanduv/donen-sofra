@@ -15,8 +15,8 @@ jobs:
     timeout-minutes: 60
     env:
       BUNDLE_ID: com.anduv.donensofra
-      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_CANDIDATES: ${{ secrets.ASC_KEY_ID || 'DJSHKK6T3P,F2R845WQ26' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || 'f4943ef8-df6f-42c8-a561-58554097ea35' }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       INTERNAL_TESTERS: emreanduv@hotmail.com,mebayramcavus@icloud.com
     steps:
@@ -28,11 +28,9 @@ jobs:
         run: |
           miss=""
           [ -z "$ASC_KEY_P8" ] && miss="$miss ASC_KEY_P8"
-          [ -z "$ASC_KEY_ID" ] && miss="$miss ASC_KEY_ID"
-          [ -z "$ASC_ISSUER_ID" ] && miss="$miss ASC_ISSUER_ID"
           if [ -n "$miss" ]; then echo "::error::Eksik repository secret:$miss (Settings > Secrets and variables > Actions)"; exit 1; fi
           mkdir -p ~/.appstoreconnect/private_keys
-          printf '%s\n' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          printf '%s\n' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/key.p8
 
       - uses: actions/setup-node@v4
         with:
@@ -40,6 +38,9 @@ jobs:
 
       - name: Python araçları
         run: python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
+
+      - name: Doğru API anahtarını bul
+        run: python3 scripts/asc.py detect
 
       - name: App Store Connect hazırlığı
         run: python3 scripts/asc.py prepare
