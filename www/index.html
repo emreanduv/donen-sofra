@@ -409,7 +409,7 @@ function ded(){const d=new Date();let m=(d.getFullYear()-2025)*12+(d.getMonth()-
  return(today?'Bugün ':'')+`${n}. ${yr?'yılımız':'ayımız'} kutlu olsun`}
 function home(){G=null;$('back').classList.add('hide');$('res').classList.add('hide');
  document.documentElement.lang=lang;document.title=t('title');
- $('hT').textContent=t('title');$('hD').textContent=ded();$('tFree').textContent=t('free');$('tCar').textContent=t('car');$('tShop').textContent=t('shop');
+ $('hT').textContent=t('title');{const on=st.get('ann',false),tx=on?ded():'';$('hD').textContent=tx;$('hD').classList.toggle('hide',!tx)}$('tFree').textContent=t('free');$('tCar').textContent=t('car');$('tShop').textContent=t('shop');
  $('fDesc').textContent=t('fDesc');$('fBest').textContent=t('best')+best+' · '+bank+' '+t('pts');$('bFree').textContent=t('play');
  $('cSub').textContent=t('sub');$('how').textContent=t('how');$('made').textContent=t('made');
  const top=Math.min(1923,Math.max(unlocked+7,12)),gr=$('grid'),sc=gr.scrollTop;
@@ -422,6 +422,7 @@ function home(){G=null;$('back').classList.add('hide');$('res').classList.add('h
 function start(mode,lv){initAudio();st.set('run',null);newGame(mode,lv||1);$('home').classList.add('hide');$('res').classList.add('hide');$('back').classList.remove('hide')}
 function pickLang(l){initAudio();lang=l;$('langOv').classList.add('hide');home()}
 $('lTR').onclick=()=>pickLang('tr');$('lEN').onclick=()=>pickLang('en');
+{let lp=0;const h=$('hT');h.addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(()=>{st.set('ann',!st.get('ann',false));initAudio();snd(990,.2);home()},1500)});['pointerup','pointerleave','pointercancel'].forEach(e=>h.addEventListener(e,()=>clearTimeout(lp)));h.style.touchAction='none'}
 $('tFree').onclick=()=>setTab('free');$('tShop').onclick=()=>setTab('shop');$('tCar').onclick=()=>setTab('car');
 $('bFree').onclick=()=>start('free');
 $('bCont').onclick=()=>{initAudio();if(restore()){$('home').classList.add('hide');$('back').classList.remove('hide')}};
@@ -432,6 +433,7 @@ cv.addEventListener('pointerdown',e=>{initAudio();tap(e.clientX,e.clientY)});
 addEventListener('resize',layout);
 setInterval(()=>{const v=parseFloat(getComputedStyle($('sa')).paddingTop)||0;if(box&&v!==box.sT)layout()},600);
 layout();requestAnimationFrame(loop);
+window.__ds={g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
 if(document.fonts)document.fonts.ready.then(()=>{});
 }
 </script>

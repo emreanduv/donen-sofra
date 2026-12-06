@@ -20,7 +20,7 @@ def tok():
                       KEY, algorithm="ES256", headers={"kid": KEY_ID, "typ": "JWT"})
 
 def call(method, path, body=None, ok=(200, 201, 204)):
-    r = requests.request(method, API + path, json=body,
+    r = requests.request(method, (API[:-3] + path) if path.startswith("/v2/") else API + path, json=body,
                          headers={"Authorization": f"Bearer {tok()}", "Content-Type": "application/json"}, timeout=60)
     if r.status_code not in ok:
         raise RuntimeError(f"{method} {path} -> {r.status_code}: {r.text[:600]}")
@@ -118,5 +118,98 @@ def wait_build(aid):
             print("Derleme hazır."); return
         time.sleep(30)
 
+def paged(path):
+    out=[];url=path
+    while url:
+        d=call("GET",url);out+=d.get("data",[])
+        n=d.get("links",{}).get("next");url=n.replace(API,"") if n else None
+    return out
+
+def store():
+    import hashlib,glob
+    L=json.load(open("store/listing.json"));aid=app_id();rep=[]
+    def step(name,f):
+        try: f();rep.append(f"✓ {name}");print(f"✓ {name}")
+        except Exception as e: rep.append(f"✗ {name}: {str(e)[:300]}");print(f"✗ {name}: {str(e)[:600]}")
+    infos=call("GET",f"/apps/{aid}/appInfos")["data"]
+    info=next((i for i in infos if i["attributes"].get("appStoreState") in ("PREPARE_FOR_SUBMISSION","DEVELOPER_REJECTED","REJECTED",None)),infos[0]);iid=info["id"]
+    def cats():
+        rel={"primaryCategory":{"data":{"type":"appCategories","id":L["category"]}}}
+        for k,c in zip(["primarySubcategoryOne","primarySubcategoryTwo"],L["subcategories"]): rel[k]={"data":{"type":"appCategories","id":c}}
+        call("PATCH",f"/appInfos/{iid}",{"data":{"type":"appInfos","id":iid,"relationships":rel}})
+    step("Kategori: Oyunlar / Bulmaca, Gündelik",cats)
+    def infoloc():
+        ex={x["attributes"]["locale"]:x["id"] for x in call("GET",f"/appInfos/{iid}/appInfoLocalizations")["data"]}
+        for loc in ["tr","en-US"]:
+            a={"name":L[loc]["name"],"subtitle":L[loc]["subtitle"],"privacyPolicyUrl":L["privacy_url"]}
+            if loc in ex: call("PATCH",f"/appInfoLocalizations/{ex[loc]}",{"data":{"type":"appInfoLocalizations","id":ex[loc],"attributes":a}})
+            else: call("POST","/appInfoLocalizations",{"data":{"type":"appInfoLocalizations","attributes":{**a,"locale":loc},"relationships":{"appInfo":{"data":{"type":"appInfos","id":iid}}}}})
+    step("Ad, alt başlık, gizlilik bağlantısı (TR + EN)",infoloc)
+    def age():
+        d=call("GET",f"/appInfos/{iid}/ageRatingDeclaration")["data"];did=d["id"]
+        none=["alcoholTobaccoOrDrugUseOrReferences","contests","gamblingSimulated","horrorOrFearThemes","matureOrSuggestiveThemes","medicalOrTreatmentInformation","profanityOrCrudeHumor","sexualContentGraphicAndNudity","sexualContentOrNudity","violenceCartoonOrFantasy","violenceRealistic","violenceRealisticProlongedGraphicOrSadistic","gunsOrOtherWeapons"]
+        falses=["gambling","unrestrictedWebAccess","lootBox","messagingAndChat","parentalControls","ageAssurance","userGeneratedContent","advertising","healthOrWellnessTopics"]
+        a={k:"NONE" for k in none};a.update({k:False for k in falses})
+        for _ in range(25):
+            try: call("PATCH",f"/ageRatingDeclarations/{did}",{"data":{"type":"ageRatingDeclarations","id":did,"attributes":a}});return
+            except RuntimeError as e:
+                m=str(e);bad=[k for k in list(a) if f"'{k}'" in m or f'"{k}"' in m or f"/{k}" in m]
+                if not bad: raise
+                for k in bad: a.pop(k)
+    step("Yaş derecesi (şiddet/kumar/yetişkin içerik yok)",age)
+    vers=call("GET",f"/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
+    v=next(x for x in vers if x["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION","DEVELOPER_REJECTED","REJECTED","METADATA_REJECTED"));vid=v["id"]
+    step("Sürüm 1.0.0 ve telif",lambda: call("PATCH",f"/appStoreVersions/{vid}",{"data":{"type":"appStoreVersions","id":vid,"attributes":{"versionString":"1.0.0","copyright":L["copyright"]}}}))
+    vl={}
+    def verloc():
+        ex={x["attributes"]["locale"]:x["id"] for x in call("GET",f"/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]}
+        for loc in ["tr","en-US"]:
+            a={"description":L[loc]["description"],"keywords":L[loc]["keywords"],"promotionalText":L[loc]["promo"],"supportUrl":L["support_url"]}
+            if loc in ex: call("PATCH",f"/appStoreVersionLocalizations/{ex[loc]}",{"data":{"type":"appStoreVersionLocalizations","id":ex[loc],"attributes":a}});vl[loc]=ex[loc]
+            else: vl[loc]=call("POST","/appStoreVersionLocalizations",{"data":{"type":"appStoreVersionLocalizations","attributes":{**a,"locale":loc},"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})["data"]["id"]
+    step("Açıklama, anahtar kelimeler, tanıtım metni, destek bağlantısı (TR + EN)",verloc)
+    def shots():
+        for loc,pre in [("tr","tr"),("en-US","en")]:
+            lid=vl[loc];sets=call("GET",f"/appStoreVersionLocalizations/{lid}/appScreenshotSets")["data"]
+            st_=next((x for x in sets if x["attributes"]["screenshotDisplayType"]=="APP_IPHONE_67"),None)
+            if not st_: st_=call("POST","/appScreenshotSets",{"data":{"type":"appScreenshotSets","attributes":{"screenshotDisplayType":"APP_IPHONE_67"},"relationships":{"appStoreVersionLocalization":{"data":{"type":"appStoreVersionLocalizations","id":lid}}}}})["data"]
+            sid=st_["id"]
+            for old in call("GET",f"/appScreenshotSets/{sid}/appScreenshots")["data"]: call("DELETE",f"/appScreenshots/{old['id']}")
+            for f in sorted(glob.glob(f"store/screenshots/{pre}_*.png")):
+                b=open(f,"rb").read()
+                r=call("POST","/appScreenshots",{"data":{"type":"appScreenshots","attributes":{"fileName":os.path.basename(f),"fileSize":len(b)},"relationships":{"appScreenshotSet":{"data":{"type":"appScreenshotSets","id":sid}}}}})["data"]
+                for op in r["attributes"]["uploadOperations"]:
+                    h={x["name"]:x["value"] for x in op.get("requestHeaders",[])}
+                    q=requests.request(op["method"],op["url"],headers=h,data=b[op["offset"]:op["offset"]+op["length"]],timeout=120);q.raise_for_status()
+                call("PATCH",f"/appScreenshots/{r['id']}",{"data":{"type":"appScreenshots","id":r["id"],"attributes":{"uploaded":True,"sourceFileChecksum":hashlib.md5(b).hexdigest()}}})
+    step("Ekran görüntüleri (TR 5 + EN 5)",shots)
+    def build():
+        bs=call("GET",f"/builds?filter[app]={aid}&filter[processingState]=VALID&sort=-uploadedDate&limit=1")["data"]
+        if not bs: raise RuntimeError("işlenmiş derleme yok")
+        call("PATCH",f"/appStoreVersions/{vid}/relationships/build",{"data":{"type":"builds","id":bs[0]["id"]}});print("  derleme:",bs[0]["attributes"]["version"])
+    step("En son derleme sürüme bağlandı",build)
+    def price():
+        pts=paged(f"/apps/{aid}/appPricePoints?filter[territory]=USA&limit=200")
+        pp=next(x for x in pts if x["attributes"]["customerPrice"] in (L["price_usd"],L["price_usd"]+"0"))
+        call("POST","/appPriceSchedules",{"data":{"type":"appPriceSchedules","relationships":{"app":{"data":{"type":"apps","id":aid}},"baseTerritory":{"data":{"type":"territories","id":"USA"}},"manualPrices":{"data":[{"type":"appPrices","id":"${p1}"}]}}},
+            "included":[{"type":"appPrices","id":"${p1}","attributes":{"startDate":None},"relationships":{"appPricePoint":{"data":{"type":"appPricePoints","id":pp["id"]}}}}]})
+    step(f"Fiyat: {L['price_usd']} $ (diğer ülkeler Apple'ın eşdeğer fiyatı)",price)
+    def avail():
+        ts=paged("/territories?limit=200");inc=[];ids=[]
+        for i,t in enumerate(ts):
+            k=f"${{t{i}}}";ids.append({"type":"territoryAvailabilities","id":k})
+            inc.append({"type":"territoryAvailabilities","id":k,"attributes":{"available":t["id"] not in L["exclude_territories"]},"relationships":{"territory":{"data":{"type":"territories","id":t["id"]}}}})
+        call("POST","/v2/appAvailabilities",{"data":{"type":"appAvailabilities","attributes":{"availableInNewTerritories":True},"relationships":{"app":{"data":{"type":"apps","id":aid}},"territoryAvailabilities":{"data":ids}}},"included":inc})
+    step("Satış ülkeleri: Çin hariç tüm ülkeler",avail)
+    def review():
+        try: d=call("GET",f"/appStoreVersions/{vid}/appStoreReviewDetail")["data"]
+        except Exception: d=None
+        a={"notes":"Offline single-player puzzle game. No account, no login, no ads, no in-app purchases, no data collection. Tap a shelf to send its top dish to the belt; guests take matching dishes as they pass.","demoAccountRequired":False}
+        if d: call("PATCH",f"/appStoreReviewDetails/{d['id']}",{"data":{"type":"appStoreReviewDetails","id":d["id"],"attributes":a}})
+        else: call("POST","/appStoreReviewDetails",{"data":{"type":"appStoreReviewDetails","attributes":a,"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})
+    step("İnceleme notu",review)
+    s="\n".join(rep);print("\n"+s)
+    if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"],"a").write("## App Store hazırlığı\n\n"+"\n\n".join(rep)+"\n")
+
 if __name__ == "__main__":
-    {"detect": detect, "prepare": prepare, "testers": testers}[sys.argv[1]]()
+    {"detect": detect, "prepare": prepare, "testers": testers, "store": store}[sys.argv[1]]()
