@@ -197,7 +197,7 @@ function fillCol(c){const it=[];for(let i=R(9,12);i>0;i--)it.push(G.types[R(0,G.
 function avail(){const a={};G.cols.forEach(c=>c.forEach(k=>a[k]=(a[k]||0)+1));G.slots.forEach(s=>{if(s)a[s.type]=(a[s.type]||0)+1});G.seats.forEach(c=>{if(c&&c.left>0)a[c.type]=(a[c.type]||0)-c.left});return a}
 function spawn(i){let q;
  if(G.mode==='car'){if(!G.queue.length)return true;q=G.queue.shift()}
- else{const a=avail(),ks=Object.keys(a).filter(k=>a[k]>=2);if(!ks.length)return false;const k=+ks[R(0,ks.length-1)];q={type:k,need:Math.min(a[k],R(3,7))}}
+ else{const a=avail(),ks=Object.keys(a).filter(k=>a[k]>=2);if(!ks.length)return false;G.lr=G.lr||{};const w=ks.map(k=>a[k]*(1+(G.time-(G.lr[k]||0))/15));let x=Math.random()*w.reduce((p,v)=>p+v,0),j=0;while(j<ks.length-1&&(x-=w[j])>0)j++;const k=+ks[j];G.lr[k]=G.time;q={type:k,need:Math.min(a[k],R(3,7))}}
  const used=G.seats.filter(Boolean).map(c=>c.lk.id);let id;do{id=R(0,7)}while(used.includes(id));const lk=look();lk.id=id;
  G.seats[i]={type:q.type,need:q.need,left:q.need,lk,state:'in',t:0,eat:0};return true}
 const LOC=[{tr:'Üsküdar · Arka sokak',en:'Üsküdar · Back street',dtr:'Altı taburelik küçük, sıcak bir dükkan.',den:'A tiny, cozy six-stool shop.',p:0,m:1},
