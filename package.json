@@ -5,7 +5,8 @@
   "description": "Dönen Sofra — bir Mr. Anduv! yapımıdır.",
   "dependencies": {
     "@capacitor/core": "^7.4.0",
-    "@capacitor/ios": "^7.4.0"
+    "@capacitor/ios": "^7.4.0",
+    "cordova-plugin-purchase": "^13.12.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.0"

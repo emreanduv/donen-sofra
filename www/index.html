@@ -46,6 +46,7 @@ h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:#c8312f;text-shadow:0 
 .lv:disabled{background:#e3d3bd;color:#b39b7c;box-shadow:0 4px 0 #c7b294;cursor:default}
 .shopc{background:linear-gradient(#fff3dc,#f6dcae);border:2px solid #e3ad6c;border-radius:18px;padding:10px 12px;margin:2px 0 8px}.shopc b{display:block;font-size:20px;color:#c8312f}.shopc small{display:block;color:#7a4c24;font-size:14px}
 .sh{margin:10px 0 4px;font-size:17px;color:#7a4c24}.up{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:0 3px 0 #e2c9a3}.up span{flex:1;font-size:15px;line-height:1.25}.up button{flex:none;min-height:44px;min-width:86px;border:0;border-radius:12px;font:800 16px 'Baloo 2',sans-serif;background:linear-gradient(#ffd56b,#f2a922);color:#6b3a07;box-shadow:0 3px 0 #b97414}.up button:disabled{background:#e9dccb;color:#a8916f;box-shadow:none}.up .own{color:#3e9e2f;font-weight:800;flex:none}
+.feat{text-align:left;margin:4px 0 10px;padding-left:20px;font-weight:600;color:#6d4a2b}.feat li{margin:3px 0}.lv.lock{background:linear-gradient(#f1e2c8,#e2c99d);color:#8a6a43;box-shadow:0 4px 0 #c7a873}.lv.lock::after{content:"";display:block;width:10px;height:8px;margin:2px auto 0;border:2px solid currentColor;border-radius:2px;box-shadow:inset 0 0 0 1px transparent}
 .how{font-size:14px;color:#6d4a2b;margin:10px 0 4px}
 .made{font-size:14px;color:#9b6a3c;margin:10px 0 0;font-weight:700}
 .sub{font-size:14px;color:#9b6a3c;margin:0 0 6px}
@@ -66,10 +67,16 @@ h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:#c8312f;text-shadow:0 
   <button class="btn alt hide" id="bCont"></button>
   <div class="tabs" role="tablist"><button class="tab on" id="tFree" role="tab"></button><button class="tab" id="tCar" role="tab"></button><button class="tab" id="tShop" role="tab"></button></div>
   <div class="pane" id="pFree"><p id="fDesc"></p><p class="best" id="fBest"></p><button class="btn" id="bFree"></button></div>
-  <div class="pane hide" id="pCar"><p class="sub" id="cSub"></p><p class="best" id="cNow"></p><div class="grid" id="grid"></div></div>
+  <div class="pane hide" id="pCar"><p class="sub" id="cSub"></p><p class="best" id="cNow"></p><div class="grid" id="grid"></div><button class="btn alt hide" id="bFull"></button></div>
   <div class="pane hide" id="pShop"><div class="shopc" id="shopCur"></div><div id="shopNext"></div><h3 class="sh" id="upT"></h3><div id="ups"></div></div>
   <p class="how" id="how"></p>
   <p class="made" id="made"></p>
+</div></div>
+<div id="pay" class="ov hide"><div class="card">
+  <div class="row" id="sp3"></div><h1 id="pT"></h1><p class="ded" id="pD"></p>
+  <ul class="feat" id="pF"></ul>
+  <button class="btn alt" id="pBuy"></button><button class="btn ghost" id="pRes"></button><button class="btn ghost" id="pNo"></button>
+  <p class="how" id="pMsg"></p>
 </div></div>
 <div id="res" class="ov hide"><div class="card">
   <div class="big" id="rIc"></div><h1 id="rT"></h1><p class="ded" id="rD"></p>
@@ -81,8 +88,8 @@ h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:#c8312f;text-shadow:0 
 const $=id=>document.getElementById(id);
 const cv=$('c'),X=cv.getContext('2d');
 const T={
-tr:{title:'Dönen Sofra',ded0:'',free:'Serbest',car:'Rota',fDesc:'Bant hiç durmuyor, misafirler bitmiyor. Bant dolmadan kaç kişiyi doyurabilirsin?',best:'Rekor: ',play:'Oyna',sub:'1923 bölümlük lezzet rotası',how:'Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir siparişini önünden geçerken kapar. Bant dolarsa oyun biter! Hızlı servise bahşiş, bekletmeye ceza var.',made:'Bir Mr. Anduv! yapımıdır.',win:'Sofra tamam!',lose:'Bant doldu!',next:'Sonraki bölüm',retry:'Tekrar',menu:'Menü',served:'misafir doyurdun',pts:'puan',lvl:'Bölüm',hint:'Bir rafa dokun',shop:'Dükkanım',where:'Şu anki dükkan',move:'Taşın',upT:'Geliştirmeler',own:'Alındı ✓',top:'Zirvedesin! En lüks dükkan senin.',bank:'Kasa: ',tip:'Bahşiş! Ne hızlı servis!',thx:'Teşekkürler, eline sağlık!',late:'Biraz bekledim ama…',angry:'Çok bekledim, hiç memnun değilim!',cont:'Kaldığın yerden devam et',now:'Rota durağı: '},
-en:{title:'Spinning Table',ded0:'',free:'Free play',car:'Route',fDesc:'The belt never stops and guests keep coming. How many can you feed before the belt fills up?',best:'Best: ',play:'Play',sub:'A taste route of 1923 chapters',how:'Tap a shelf below: the top piece hops onto the belt. Guests grab their order as it rolls by. If the belt fills up, it is over! Fast service earns tips, slow service costs you.',made:'A Mr. Anduv! production.',win:'Table served!',lose:'Belt is full!',next:'Next chapter',retry:'Retry',menu:'Menu',served:'guests fed',pts:'points',lvl:'Chapter',hint:'Tap a shelf',shop:'My shop',where:'Current shop',move:'Move',upT:'Upgrades',own:'Owned ✓',top:'You made it! The finest shop is yours.',bank:'Savings: ',tip:'Tip! Super fast service!',thx:'Thank you, delicious!',late:'I waited a bit…',angry:'I waited way too long!',cont:'Continue where you left off',now:'Route stop: '}};
+tr:{title:'Dönen Sofra',ded0:'',free:'Serbest',car:'Rota',fDesc:'Bant hiç durmuyor, misafirler bitmiyor. Bant dolmadan kaç kişiyi doyurabilirsin?',best:'Rekor: ',play:'Oyna',sub:'1923 bölümlük lezzet rotası · ilk 2 bölüm ücretsiz',how:'Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir siparişini önünden geçerken kapar. Bant dolarsa oyun biter! Hızlı servise bahşiş, bekletmeye ceza var.',made:'Bir Mr. Anduv! yapımıdır.',win:'Sofra tamam!',lose:'Bant doldu!',next:'Sonraki bölüm',retry:'Tekrar',menu:'Menü',served:'misafir doyurdun',pts:'puan',lvl:'Bölüm',hint:'Bir rafa dokun',pT:'Tam Sürüm',pD:'Rotanın tamamını aç, tek seferlik ödeme.',pF:['1923 bölümlük rotanın tamamı: Türkiye’den Türk yurtlarına','Tüm rota durakları ve zorluk seviyeleri','Reklam yok, abonelik yok, bir kez al sonsuza dek senin'],buy:'Tam Sürümü Al',res:'Satın alımı geri yükle',no:'Şimdi değil',pErr:'Mağazaya şu an ulaşılamıyor. Biraz sonra tekrar dene.',pOk:'Tam Sürüm açıldı, iyi eğlenceler!',pWait:'İşleniyor…',shop:'Dükkanım',where:'Şu anki dükkan',move:'Taşın',upT:'Geliştirmeler',own:'Alındı ✓',top:'Zirvedesin! En lüks dükkan senin.',bank:'Kasa: ',tip:'Bahşiş! Ne hızlı servis!',thx:'Teşekkürler, eline sağlık!',late:'Biraz bekledim ama…',angry:'Çok bekledim, hiç memnun değilim!',cont:'Kaldığın yerden devam et',now:'Rota durağı: '},
+en:{title:'Spinning Table',ded0:'',free:'Free play',car:'Route',fDesc:'The belt never stops and guests keep coming. How many can you feed before the belt fills up?',best:'Best: ',play:'Play',sub:'A taste route of 1923 chapters · first 2 chapters free',how:'Tap a shelf below: the top piece hops onto the belt. Guests grab their order as it rolls by. If the belt fills up, it is over! Fast service earns tips, slow service costs you.',made:'A Mr. Anduv! production.',win:'Table served!',lose:'Belt is full!',next:'Next chapter',retry:'Retry',menu:'Menu',served:'guests fed',pts:'points',lvl:'Chapter',hint:'Tap a shelf',pT:'Full Version',pD:'Unlock the whole route with a one-time purchase.',pF:['The full route of 1923 chapters, from Türkiye to the Turkic world','Every route stop and difficulty level','No ads, no subscription: buy once, yours forever'],buy:'Get the Full Version',res:'Restore purchase',no:'Not now',pErr:'The store cannot be reached right now. Please try again later.',pOk:'Full Version unlocked. Enjoy!',pWait:'Processing…',shop:'My shop',where:'Current shop',move:'Move',upT:'Upgrades',own:'Owned ✓',top:'You made it! The finest shop is yours.',bank:'Savings: ',tip:'Tip! Super fast service!',thx:'Thank you, delicious!',late:'I waited a bit…',angry:'I waited way too long!',cont:'Continue where you left off',now:'Route stop: '}};
 let lang='tr';const t=k=>T[lang][k];
 const st={get(k,d){try{const v=localStorage.getItem('ds_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
 let unlocked=st.get('lv',1),best=st.get('best',0),bank=st.get('coins',0);
@@ -250,6 +257,23 @@ function save(){if(!G||G.over)return;const o={mode:G.mode,level:G.level,cap:G.ca
  slots:G.slots.map(x=>x?{type:x.type}:null),seats:G.seats.map(c=>c?{type:c.type,need:c.need,left:c.left,lk:c.lk,state:c.state==='in'?'sit':c.state,t:c.t,eat:0,w:c.w||0}:null),stars:G.stars};st.set('run',o)}
 function restore(){const o=st.get('run',null);if(!o)return false;newGame(o.mode,o.level);Object.assign(G,o);G.hint=0;return true}
 setInterval(save,1500);addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
+const PID='com.anduv.donensofra.tamsurum',FREE_LV=2;let NATIVE=false,PRICE='1,99 $';
+const full=()=>!NATIVE||st.get('full',false);
+function setFull(){if(st.get('full',false))return;st.set('full',true);$('pMsg').textContent=t('pOk');setTimeout(()=>{$('pay').classList.add('hide');if(!G)home()},900)}
+function storeInit(){const C=window.CdvPurchase;if(!C||NATIVE)return;NATIVE=true;const{store,ProductType,Platform}=C;
+ try{store.register([{id:PID,type:ProductType.NON_CONSUMABLE,platform:Platform.APPLE_APPSTORE}]);
+  store.when().productUpdated(p=>{if(p.id!==PID)return;if(p.pricing&&p.pricing.price)PRICE=p.pricing.price;if(p.owned)setFull();payUI()})
+   .approved(tr=>{if(tr.products.some(x=>x.id===PID))setFull();tr.finish()});
+  store.error(e=>{$('pMsg').textContent=t('pErr')});
+  store.initialize([Platform.APPLE_APPSTORE]).then(()=>{const p=store.get(PID);if(p&&p.owned)setFull()})}catch(e){}}
+document.addEventListener('deviceready',storeInit);setTimeout(storeInit,1500);
+function payUI(){$('pT').textContent=t('pT');$('pD').textContent=t('pD');$('pF').innerHTML='';t('pF').forEach(x=>{const li=document.createElement('li');li.textContent=x;$('pF').append(li)});
+ $('pBuy').textContent=t('buy')+' · '+PRICE;$('pRes').textContent=t('res');$('pNo').textContent=t('no')}
+function paywall(){payUI();$('pMsg').textContent='';$('pay').classList.remove('hide')}
+$('sp3')&&($('sp3').innerHTML=[1,5,7,0,3].map(k=>`<img alt="" src="img/s${k}.webp" style="object-fit:contain">`).join(''));
+$('pBuy').onclick=()=>{initAudio();const C=window.CdvPurchase;if(!C){$('pMsg').textContent=t('pErr');return}const p=C.store.get(PID),o=p&&p.getOffer();if(!o){$('pMsg').textContent=t('pErr');return}$('pMsg').textContent=t('pWait');o.order().then(r=>{if(r&&r.isError)$('pMsg').textContent=r.message||t('pErr');else if(!st.get('full',false))$('pMsg').textContent=''})};
+$('pRes').onclick=()=>{const C=window.CdvPurchase;if(!C){$('pMsg').textContent=t('pErr');return}$('pMsg').textContent=t('pWait');C.store.restorePurchases().then(()=>{const p=C.store.get(PID);if(p&&p.owned)setFull();else $('pMsg').textContent=''})};
+$('pNo').onclick=()=>$('pay').classList.add('hide');$('bFull').onclick=()=>{initAudio();paywall()};
 function end(r){st.set('run',null);G.over=r;const p=G.pts;bank+=p;st.set('coins',bank);
  if(r==='win'){unlocked=Math.max(unlocked,G.level+1);st.set('lv',unlocked);snd(660,.15);setTimeout(()=>snd(990,.25),160)}
  if(G.mode==='free'&&G.served>best){best=G.served;st.set('best',best)}
@@ -413,11 +437,12 @@ function home(){G=null;$('back').classList.add('hide');$('res').classList.add('h
  $('fDesc').textContent=t('fDesc');$('fBest').textContent=t('best')+best+' · '+bank+' '+t('pts');$('bFree').textContent=t('play');
  $('cSub').textContent=t('sub');$('how').textContent=t('how');$('made').textContent=t('made');
  const top=Math.min(1923,Math.max(unlocked+7,12)),gr=$('grid'),sc=gr.scrollTop;
- gr.innerHTML=Array.from({length:top},(_,i)=>i+1).map(n=>`<button class="lv${n<unlocked?' done':''}" data-l="${n}"${n>unlocked?' disabled':''}>${n}</button>`).join('');gr.scrollTop=sc;
+ gr.innerHTML=Array.from({length:top},(_,i)=>i+1).map(n=>`<button class="lv${n<unlocked?' done':''}${n>FREE_LV&&!full()?' lock':''}" data-l="${n}"${n>unlocked?' disabled':''}>${n}</button>`).join('');gr.scrollTop=sc;
  const run=st.get('run',null),bc=$('bCont');bc.classList.toggle('hide',!run);
  if(run)bc.textContent=t('cont')+(run.mode==='car'?` · ${t('lvl')} ${run.level}`:` · ${t('free')}`);
  $('cNow').textContent=t('now')+stop(Math.min(unlocked,1923));
  gr.querySelectorAll('.lv').forEach(b=>b.title=stop(+b.dataset.l));
+ $('bFull').classList.toggle('hide',full());$('bFull').textContent=t('pT')+' · '+PRICE;
  setTab(tab);$('home').classList.remove('hide')}
 function start(mode,lv){initAudio();st.set('run',null);newGame(mode,lv||1);$('home').classList.add('hide');$('res').classList.add('hide');$('back').classList.remove('hide')}
 function pickLang(l){initAudio();lang=l;$('langOv').classList.add('hide');home()}
@@ -425,10 +450,11 @@ $('lTR').onclick=()=>pickLang('tr');$('lEN').onclick=()=>pickLang('en');
 {let lp=0;const h=$('hT');h.addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(()=>{st.set('ann',!st.get('ann',false));initAudio();snd(990,.2);home()},1500)});['pointerup','pointerleave','pointercancel'].forEach(e=>h.addEventListener(e,()=>clearTimeout(lp)));h.style.touchAction='none'}
 $('tFree').onclick=()=>setTab('free');$('tShop').onclick=()=>setTab('shop');$('tCar').onclick=()=>setTab('car');
 $('bFree').onclick=()=>start('free');
-$('bCont').onclick=()=>{initAudio();if(restore()){$('home').classList.add('hide');$('back').classList.remove('hide')}};
-$('grid').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)start('car',+b.dataset.l)};
+$('bCont').onclick=()=>{initAudio();const r0=st.get('run',null);if(r0&&r0.mode==='car'&&r0.level>FREE_LV&&!full()){paywall();return}if(restore()){$('home').classList.add('hide');$('back').classList.remove('hide')}};
+const playLv=n=>{if(n>FREE_LV&&!full()){paywall();return}start('car',n)};
+$('grid').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)playLv(+b.dataset.l)};
 $('back').onclick=()=>{save();home()};
-$('rRetry').onclick=()=>start(G.mode,G.level);$('rNext').onclick=()=>start('car',G.level+1);$('rMenu').onclick=home;
+$('rRetry').onclick=()=>start(G.mode,G.level);$('rNext').onclick=()=>{const n=G.level+1;if(n>FREE_LV&&!full()){$('res').classList.add('hide');home();paywall();return}start('car',n)};$('rMenu').onclick=home;
 cv.addEventListener('pointerdown',e=>{initAudio();tap(e.clientX,e.clientY)});
 addEventListener('resize',layout);
 setInterval(()=>{const v=parseFloat(getComputedStyle($('sa')).paddingTop)||0;if(box&&v!==box.sT)layout()},600);

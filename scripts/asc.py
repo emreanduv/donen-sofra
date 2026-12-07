@@ -20,7 +20,7 @@ def tok():
                       KEY, algorithm="ES256", headers={"kid": KEY_ID, "typ": "JWT"})
 
 def call(method, path, body=None, ok=(200, 201, 204)):
-    r = requests.request(method, (API[:-3] + path) if path.startswith("/v2/") else API + path, json=body,
+    r = requests.request(method, (API[:-3] + path) if path.startswith(("/v2/","/v1/")) else API + path, json=body,
                          headers={"Authorization": f"Bearer {tok()}", "Content-Type": "application/json"}, timeout=60)
     if r.status_code not in ok:
         raise RuntimeError(f"{method} {path} -> {r.status_code}: {r.text[:600]}")
@@ -122,7 +122,7 @@ def paged(path):
     out=[];url=path
     while url:
         d=call("GET",url);out+=d.get("data",[])
-        n=d.get("links",{}).get("next");url=n.replace(API,"") if n else None
+        n=d.get("links",{}).get("next");url=n.replace(API[:-3],"") if n else None
     return out
 
 def store():
@@ -198,10 +198,11 @@ def store():
     step("En son derleme sürüme bağlandı",build)
     def price():
         pts=paged(f"/apps/{aid}/appPricePoints?filter[territory]=USA&limit=200")
-        pp=next(x for x in pts if x["attributes"]["customerPrice"] in (L["price_usd"],L["price_usd"]+"0"))
+        pp=next(x for x in pts if float(x["attributes"]["customerPrice"])==float(L["price_usd"]))
         call("POST","/appPriceSchedules",{"data":{"type":"appPriceSchedules","relationships":{"app":{"data":{"type":"apps","id":aid}},"baseTerritory":{"data":{"type":"territories","id":"USA"}},"manualPrices":{"data":[{"type":"appPrices","id":"${p1}"}]}}},
             "included":[{"type":"appPrices","id":"${p1}","attributes":{"startDate":None},"relationships":{"appPricePoint":{"data":{"type":"appPricePoints","id":pp["id"]}}}}]})
-    step(f"Fiyat: {L['price_usd']} $ (diğer ülkeler Apple'ın eşdeğer fiyatı)",price)
+    step("Uygulama fiyatı: "+("Ücretsiz" if float(L["price_usd"])==0 else L["price_usd"]+" $"),price)
+    step("Tam Sürüm uygulama içi satın alma (1,99 $)",lambda: iap(aid,L))
     def avail():
         ts=paged("/territories?limit=200");inc=[];ids=[]
         for i,t in enumerate(ts):
@@ -212,12 +213,47 @@ def store():
     def review():
         try: d=call("GET",f"/appStoreVersions/{vid}/appStoreReviewDetail")["data"]
         except Exception: d=None
-        a={"notes":"Offline single-player puzzle game. No account, no login, no ads, no in-app purchases, no data collection. Tap a shelf to send its top dish to the belt; guests take matching dishes as they pass.","demoAccountRequired":False}
+        a={"notes":"Offline single-player puzzle game. No account, no login, no ads, no data collection. Free Play and route chapters 1-2 are free; the one-time non-consumable in-app purchase \"Full Version\" (com.anduv.donensofra.tamsurum) unlocks chapters 3+ (tap a locked chapter or the Full Version button on the Route tab; Restore is on the same screen). Tap a shelf to send its top dish to the belt; guests take matching dishes as they pass.","demoAccountRequired":False}
         if d: call("PATCH",f"/appStoreReviewDetails/{d['id']}",{"data":{"type":"appStoreReviewDetails","id":d["id"],"attributes":a}})
         else: call("POST","/appStoreReviewDetails",{"data":{"type":"appStoreReviewDetails","attributes":a,"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})
     step("İnceleme notu",review)
     s="\n".join(rep);print("\n"+s)
     if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"],"a").write("## App Store hazırlığı\n\n"+"\n\n".join(rep)+"\n")
+
+def upload(path,create_path,rel,rel_type,rel_id,typ):
+    import hashlib
+    b=open(path,"rb").read()
+    r=call("POST",create_path,{"data":{"type":typ,"attributes":{"fileName":os.path.basename(path),"fileSize":len(b)},"relationships":{rel:{"data":{"type":rel_type,"id":rel_id}}}}})["data"]
+    for op in r["attributes"]["uploadOperations"]:
+        h={x["name"]:x["value"] for x in op.get("requestHeaders",[])}
+        requests.request(op["method"],op["url"],headers=h,data=b[op["offset"]:op["offset"]+op["length"]],timeout=120).raise_for_status()
+    call("PATCH",f"{create_path}/{r['id']}",{"data":{"type":typ,"id":r["id"],"attributes":{"uploaded":True,"sourceFileChecksum":hashlib.md5(b).hexdigest()}}})
+
+def iap(aid,L):
+    I=L["iap"];pid=I["productId"]
+    ex=call("GET",f"/apps/{aid}/inAppPurchasesV2?filter[productId]={pid}")["data"]
+    if ex: iid=ex[0]["id"];print("  IAP mevcut:",iid)
+    else:
+        iid=call("POST","/v2/inAppPurchases",{"data":{"type":"inAppPurchases","attributes":{"name":I["ref"],"productId":pid,"inAppPurchaseType":"NON_CONSUMABLE","familySharable":False,"reviewNote":"Unlocks route chapters 3-1923. Free Play and chapters 1-2 stay free."},"relationships":{"app":{"data":{"type":"apps","id":aid}}}}})["data"]["id"];print("  IAP oluşturuldu:",iid)
+    locs={x["attributes"]["locale"]:x["id"] for x in call("GET",f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations")["data"]}
+    for loc in ["tr","en-US"]:
+        a={"name":I[loc]["name"],"description":I[loc]["description"]}
+        if loc in locs: call("PATCH",f"/inAppPurchaseLocalizations/{locs[loc]}",{"data":{"type":"inAppPurchaseLocalizations","id":locs[loc],"attributes":a}})
+        else: call("POST","/inAppPurchaseLocalizations",{"data":{"type":"inAppPurchaseLocalizations","attributes":{**a,"locale":loc},"relationships":{"inAppPurchaseV2":{"data":{"type":"inAppPurchases","id":iid}}}}})
+    pts=paged(f"/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=USA&limit=200")
+    pp=next(x for x in pts if float(x["attributes"]["customerPrice"])==float(I["price_usd"]))
+    try:
+        call("POST","/inAppPurchasePriceSchedules",{"data":{"type":"inAppPurchasePriceSchedules","relationships":{"inAppPurchase":{"data":{"type":"inAppPurchases","id":iid}},"baseTerritory":{"data":{"type":"territories","id":"USA"}},"manualPrices":{"data":[{"type":"inAppPurchasePrices","id":"${p1}"}]}}},
+            "included":[{"type":"inAppPurchasePrices","id":"${p1}","attributes":{"startDate":None},"relationships":{"inAppPurchasePricePoint":{"data":{"type":"inAppPurchasePricePoints","id":pp["id"]}}}}]})
+    except RuntimeError as e: print("  fiyat:",str(e)[:200])
+    try:
+        ts=[t["id"] for t in paged("/territories?limit=200") if t["id"] not in L["exclude_territories"]]
+        call("POST","/inAppPurchaseAvailabilities",{"data":{"type":"inAppPurchaseAvailabilities","attributes":{"availableInNewTerritories":True},"relationships":{"inAppPurchase":{"data":{"type":"inAppPurchases","id":iid}},"availableTerritories":{"data":[{"type":"territories","id":t} for t in ts]}}}})
+    except RuntimeError as e: print("  ülkeler:",str(e)[:200])
+    try:
+        old=call("GET",f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot")["data"]
+    except Exception: old=None
+    if not old: upload("store/iap_review.png","/inAppPurchaseAppStoreReviewScreenshots","inAppPurchaseV2","inAppPurchases",iid,"inAppPurchaseAppStoreReviewScreenshots")
 
 if __name__ == "__main__":
     {"detect": detect, "prepare": prepare, "testers": testers, "store": store}[sys.argv[1]]()
