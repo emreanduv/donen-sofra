@@ -88,8 +88,8 @@ h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:#c8312f;text-shadow:0 
 const $=id=>document.getElementById(id);
 const cv=$('c'),X=cv.getContext('2d');
 const T={
-tr:{title:'Dönen Sofra',ded0:'',free:'Serbest',car:'Rota',fDesc:'Bant hiç durmuyor, misafirler bitmiyor. Bant dolmadan kaç kişiyi doyurabilirsin?',best:'Rekor: ',play:'Oyna',sub:'1923 bölümlük lezzet rotası · ilk 2 bölüm ücretsiz',how:'Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir siparişini önünden geçerken kapar. Bant dolarsa oyun biter! Hızlı servise bahşiş, bekletmeye ceza var.',made:'Bir Mr. Anduv! yapımıdır.',win:'Sofra tamam!',lose:'Bant doldu!',next:'Sonraki bölüm',retry:'Tekrar',menu:'Menü',served:'misafir doyurdun',pts:'puan',lvl:'Bölüm',hint:'Bir rafa dokun',pT:'Tam Sürüm',pD:'Rotanın tamamını aç, tek seferlik ödeme.',pF:['1923 bölümlük rotanın tamamı: Türkiye’den Türk yurtlarına','Tüm rota durakları ve zorluk seviyeleri','Reklam yok, abonelik yok, bir kez al sonsuza dek senin'],buy:'Tam Sürümü Al',res:'Satın alımı geri yükle',no:'Şimdi değil',pErr:'Mağazaya şu an ulaşılamıyor. Biraz sonra tekrar dene.',pOk:'Tam Sürüm açıldı, iyi eğlenceler!',pWait:'İşleniyor…',shop:'Dükkanım',where:'Şu anki dükkan',move:'Taşın',upT:'Geliştirmeler',own:'Alındı ✓',top:'Zirvedesin! En lüks dükkan senin.',bank:'Kasa: ',tip:'Bahşiş! Ne hızlı servis!',thx:'Teşekkürler, eline sağlık!',late:'Biraz bekledim ama…',angry:'Çok bekledim, hiç memnun değilim!',cont:'Kaldığın yerden devam et',now:'Rota durağı: '},
-en:{title:'Spinning Table',ded0:'',free:'Free play',car:'Route',fDesc:'The belt never stops and guests keep coming. How many can you feed before the belt fills up?',best:'Best: ',play:'Play',sub:'A taste route of 1923 chapters · first 2 chapters free',how:'Tap a shelf below: the top piece hops onto the belt. Guests grab their order as it rolls by. If the belt fills up, it is over! Fast service earns tips, slow service costs you.',made:'A Mr. Anduv! production.',win:'Table served!',lose:'Belt is full!',next:'Next chapter',retry:'Retry',menu:'Menu',served:'guests fed',pts:'points',lvl:'Chapter',hint:'Tap a shelf',pT:'Full Version',pD:'Unlock the whole route with a one-time purchase.',pF:['The full route of 1923 chapters, from Türkiye to the Turkic world','Every route stop and difficulty level','No ads, no subscription: buy once, yours forever'],buy:'Get the Full Version',res:'Restore purchase',no:'Not now',pErr:'The store cannot be reached right now. Please try again later.',pOk:'Full Version unlocked. Enjoy!',pWait:'Processing…',shop:'My shop',where:'Current shop',move:'Move',upT:'Upgrades',own:'Owned ✓',top:'You made it! The finest shop is yours.',bank:'Savings: ',tip:'Tip! Super fast service!',thx:'Thank you, delicious!',late:'I waited a bit…',angry:'I waited way too long!',cont:'Continue where you left off',now:'Route stop: '}};
+tr:{title:'Dönen Sofra',ded0:'',free:'Serbest',car:'Rota',fDesc:'Bant hiç durmuyor, misafirler bitmiyor. Bant dolmadan kaç kişiyi doyurabilirsin?',best:'Rekor: ',play:'Oyna',sub:'1923 bölümlük lezzet rotası · ilk 2 bölüm ücretsiz',how:'Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir siparişini önünden geçerken kapar. Bant dolarsa oyun biter! Hızlı servise bahşiş, bekletmeye ceza var.',made:'Bir Mr. Anduv! yapımıdır.',win:'Sofra tamam!',lose:'Bant doldu!',next:'Sonraki bölüm',retry:'Tekrar',menu:'Menü',served:'misafir doyurdun',pts:'puan',lvl:'Bölüm',hint:'Bir rafa dokun',leave:'Bu kadar beklenmez, gidiyorum!',gone:'Müşteriler kaçtı!',pT:'Tam Sürüm',pD:'Rotanın tamamını aç, tek seferlik ödeme.',pF:['1923 bölümlük rotanın tamamı: Türkiye’den Türk yurtlarına','Tüm rota durakları ve zorluk seviyeleri','Reklam yok, abonelik yok, bir kez al sonsuza dek senin'],buy:'Tam Sürümü Al',res:'Satın alımı geri yükle',no:'Şimdi değil',pErr:'Mağazaya şu an ulaşılamıyor. Biraz sonra tekrar dene.',pOk:'Tam Sürüm açıldı, iyi eğlenceler!',pWait:'İşleniyor…',shop:'Dükkanım',where:'Şu anki dükkan',move:'Taşın',upT:'Geliştirmeler',own:'Alındı ✓',top:'Zirvedesin! En lüks dükkan senin.',bank:'Kasa: ',tip:'Bahşiş! Ne hızlı servis!',thx:'Teşekkürler, eline sağlık!',late:'Biraz bekledim ama…',angry:'Çok bekledim, hiç memnun değilim!',cont:'Kaldığın yerden devam et',now:'Rota durağı: '},
+en:{title:'Spinning Table',ded0:'',free:'Free play',car:'Route',fDesc:'The belt never stops and guests keep coming. How many can you feed before the belt fills up?',best:'Best: ',play:'Play',sub:'A taste route of 1923 chapters · first 2 chapters free',how:'Tap a shelf below: the top piece hops onto the belt. Guests grab their order as it rolls by. If the belt fills up, it is over! Fast service earns tips, slow service costs you.',made:'A Mr. Anduv! production.',win:'Table served!',lose:'Belt is full!',next:'Next chapter',retry:'Retry',menu:'Menu',served:'guests fed',pts:'points',lvl:'Chapter',hint:'Tap a shelf',leave:'Too long a wait, I’m leaving!',gone:'Your guests walked out!',pT:'Full Version',pD:'Unlock the whole route with a one-time purchase.',pF:['The full route of 1923 chapters, from Türkiye to the Turkic world','Every route stop and difficulty level','No ads, no subscription: buy once, yours forever'],buy:'Get the Full Version',res:'Restore purchase',no:'Not now',pErr:'The store cannot be reached right now. Please try again later.',pOk:'Full Version unlocked. Enjoy!',pWait:'Processing…',shop:'My shop',where:'Current shop',move:'Move',upT:'Upgrades',own:'Owned ✓',top:'You made it! The finest shop is yours.',bank:'Savings: ',tip:'Tip! Super fast service!',thx:'Thank you, delicious!',late:'I waited a bit…',angry:'I waited way too long!',cont:'Continue where you left off',now:'Route stop: '}};
 let lang='tr';const t=k=>T[lang][k];
 const st={get(k,d){try{const v=localStorage.getItem('ds_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
 let unlocked=st.get('lv',1),best=st.get('best',0),bank=st.get('coins',0);
@@ -127,10 +127,10 @@ for(let k=0;k<8;k++){const mk=()=>{const c=document.createElement('canvas');c.wi
  const o=mk(),go=o.getContext('2d');for(let i=0;i<16;i++){const an=i*PI/8;go.drawImage(a,Math.cos(an)*5,Math.sin(an)*5)}go.globalCompositeOperation='source-in';go.fillStyle='#6a3416';go.fillRect(0,0,256,256);
  const c=mk(),g=c.getContext('2d');g.fillStyle=rg(g,128,204,90,['rgba(70,30,5,.35)','rgba(70,30,5,0)']);g.save();g.translate(128,204);g.scale(1,.28);g.beginPath();g.arc(0,0,92,0,PI*2);g.restore();g.fill();g.globalAlpha=.85;g.drawImage(o,0,0);g.globalAlpha=1;g.drawImage(a,0,0);SPR[k]=c}
 const IM={};function ld(n){const i=new Image();i.onload=()=>{IM[n]=i;if(n==='bg'&&W)drawBg()};i.src='img/'+n+'.webp'}
-['bg','chef0','chef1'].forEach(ld);
-for(let k=0;k<8;k++)ld('s'+k);for(let k=0;k<8;k++){ld('c'+k+'n');ld('c'+k+'e')}
-function sushi(k,x,y,s){const im=IM['s'+k];if(im){const w=s*1.12,h=w*im.height/im.width,hh=Math.min(h,s*.92),ww=hh*im.width/im.height;X.fillStyle='rgba(60,25,5,.22)';el(X,x,y+hh*.42,ww*.42,ww*.1);X.fill();X.drawImage(im,x-ww/2,y-hh*.55,ww,hh);return}const D=s*1.2;X.drawImage(SPR[k],x-D/2,y-D*.525,D,D)}
-const PL=['#e0393e','#2f7fd1','#f2a922','#3faa5a','#9b59b6','#ff7aa8','#20a8a0','#ef6c2f'];
+['bg','chef0','chef1','chef2'].forEach(ld);
+for(let k=0;k<16;k++)ld('s'+k);for(let k=0;k<8;k++){ld('c'+k+'n');ld('c'+k+'e')}
+function sushi(k,x,y,s){const im=IM['s'+k];if(im){const w=s*1.12,h=w*im.height/im.width,hh=Math.min(h,s*.92),ww=hh*im.width/im.height;X.fillStyle='rgba(60,25,5,.22)';el(X,x,y+hh*.42,ww*.42,ww*.1);X.fill();X.drawImage(im,x-ww/2,y-hh*.55,ww,hh);return}const D=s*1.2;X.drawImage(SPR[k%8],x-D/2,y-D*.525,D,D)}
+const PL=['#e0393e','#2f7fd1','#f2a922','#3faa5a','#9b59b6','#ff7aa8','#20a8a0','#ef6c2f','#7a4a2a','#e8743b','#2f9e6e','#c9a227','#b5562b','#8fb3d9','#d64f6b','#7cc46a'];
 function plate(k,x,y,s){X.fillStyle='rgba(40,30,30,.25)';el(X,x,y+s*.3,s*.6,s*.24);X.fill();X.fillStyle=has('plates')?lg(X,x-s*.6,0,x+s*.6,0,['#b8862b','#ffe08a','#b8862b']):PL[k];el(X,x,y+s*.24,s*.6,s*.24);X.fill();X.fillStyle=lg(X,0,y+s*.05,0,y+s*.4,['#ffffff','#e6e9ee']);el(X,x,y+s*.22,s*.47,s*.17);X.fill()}
 ['sp1','sp2'].forEach(id=>{$(id).innerHTML=[0,3,6,2,4].map(k=>`<img alt="" src="img/s${k}.webp" style="object-fit:contain">`).join('')});
 
@@ -187,10 +187,10 @@ const look=()=>({sk:SK[R(0,4)],ha:HA[R(0,5)],sh:SH[R(0,6)],st:R(0,4),fl:Math.ran
 function runs(list){const by={};list.forEach(k=>by[k]=(by[k]||0)+1);const out=[];for(const k in by){let n=by[k];while(n>0){const s=Math.min(n,R(1,3));out.push(Array(s).fill(+k));n-=s}}return shuffle(out)}
 function deal(cs,rs){rs.forEach(r=>{let mn=1e9,pick=[];cs.forEach((c,i)=>{if(c.length<mn){mn=c.length;pick=[i]}else if(c.length===mn)pick.push(i)});cs[pick[R(0,pick.length-1)]].push(...r)})}
 function newGame(mode,level){
- const car=mode==='car',nT=car?Math.min(4+Math.floor((level-1)/2),8):6,cap=(car?Math.max(26,40-level):36)+(has('cap')?4:0);
- const types=shuffle([0,1,2,3,4,5,6,7]).slice(0,nT),queue=[];
- G={mode,level,cap,types,slots:Array(cap).fill(null),off:0,cols:[[],[],[],[],[]],rf:[0,0,0,0,0],seats:[null,null,null,null],tm:[.4,1,1.6,2.2],queue,total:0,served:0,pts:0,fly:[],parts:[],txt:[],say:[],stars:[],hint:1,cheer:0,over:null,shake:0,time:0};
- if(car){const nc=6+level*2,items=[];for(let i=0;i<nc;i++){const q={type:types[R(0,nT-1)],need:R(3,Math.min(8,3+level))};queue.push(q);for(let j=0;j<q.need;j++)items.push(q.type)}G.total=nc;deal(G.cols,runs(items))}
+ const car=mode==='car',nT=car?Math.min(5+Math.floor((level-1)/2),12):8,cap=(car?Math.max(22,34-level):30)+(has('cap')?4:0);
+ const types=shuffle([...Array(16).keys()]).slice(0,nT),queue=[];
+ G={mode,level,cap,types,slots:Array(cap).fill(null),off:0,cols:[[],[],[],[],[]],rf:[0,0,0,0,0],seats:[null,null,null,null],tm:[.4,1,1.6,2.2],queue,total:0,served:0,pts:0,fly:[],parts:[],txt:[],say:[],stars:[],hint:1,cheer:0,sad:0,miss:0,over:null,shake:0,time:0};
+ if(car){const nc=8+Math.floor(level*2.5),items=[];for(let i=0;i<nc;i++){const q={type:types[R(0,nT-1)],need:R(3,Math.min(9,4+level))};queue.push(q);for(let j=0;j<q.need;j++)items.push(q.type)}G.total=nc;deal(G.cols,runs(items))}
  else G.cols.forEach(c=>fillCol(c));
 }
 function fillCol(c){const it=[];for(let i=R(9,12);i>0;i--)it.push(G.types[R(0,G.types.length-1)]);runs(it).forEach(r=>c.push(...r))}
@@ -201,19 +201,19 @@ function spawn(i){let q;
  const used=G.seats.filter(Boolean).map(c=>c.lk.id);let id;do{id=R(0,7)}while(used.includes(id));const lk=look();lk.id=id;
  G.seats[i]={type:q.type,need:q.need,left:q.need,lk,state:'in',t:0,eat:0};return true}
 const LOC=[{tr:'Üsküdar · Arka sokak',en:'Üsküdar · Back street',dtr:'Altı taburelik küçük, sıcak bir dükkan.',den:'A tiny, cozy six-stool shop.',p:0,m:1},
- {tr:'Kadıköy · Moda',en:'Kadıköy · Moda',dtr:'Moda’da öğrencilerin ve sanatçıların uğrak yeri.',den:'A favourite of students and artists in Moda.',p:1500,m:1.15},
- {tr:'Bebek · Sahil',en:'Bebek · Seaside',dtr:'Boğaz manzaralı, hafta sonları kuyruk olan bir dükkan.',den:'Bosphorus views and weekend queues.',p:4000,m:1.3},
- {tr:'Caddebostan',en:'Caddebostan',dtr:'Bağdat Caddesi’nde şık, aydınlık bir salon.',den:'A bright, stylish room on Bağdat Avenue.',p:9000,m:1.5},
- {tr:'Nişantaşı',en:'Nişantaşı',dtr:'Rezervasyonla girilen, ünlülerin sevdiği lüks bir mekân.',den:'Reservation-only luxury loved by celebrities.',p:20000,m:1.75},
- {tr:'Boğaz · Tarihi yalı',en:'Bosphorus · Historic waterside mansion',dtr:'Rotanın zirvesi: denize sıfır, efsane bir sofra.',den:'The summit: a legendary table right on the water.',p:45000,m:2}];
-const UPS=[{id:'cap',tr:'Geniş bant: banda 4 tabak daha sığar',en:'Wider belt: room for 4 more plates',p:800},
- {id:'chef',tr:'Şef yardımcısı: müşteriler %15 daha sabırlı',en:'Sous-chef: guests are 15% more patient',p:1200},
- {id:'plates',tr:'Altın yaldızlı tabaklar: +%10 kazanç',en:'Gilded plates: +10% earnings',p:2000},
- {id:'music',tr:'Mr. Anduv! FM ses sistemi: bahşiş daha kolay',en:'Mr. Anduv! FM sound system: tips come easier',p:3000},
- {id:'decor',tr:'Fenerler ve dekor: +%10 kazanç',en:'Lanterns and decor: +10% earnings',p:5000}];
+ {tr:'Kadıköy · Moda',en:'Kadıköy · Moda',dtr:'Moda’da öğrencilerin ve sanatçıların uğrak yeri.',den:'A favourite of students and artists in Moda.',p:6000,m:1.15},
+ {tr:'Bebek · Sahil',en:'Bebek · Seaside',dtr:'Boğaz manzaralı, hafta sonları kuyruk olan bir dükkan.',den:'Bosphorus views and weekend queues.',p:18000,m:1.3},
+ {tr:'Caddebostan',en:'Caddebostan',dtr:'Bağdat Caddesi’nde şık, aydınlık bir salon.',den:'A bright, stylish room on Bağdat Avenue.',p:45000,m:1.5},
+ {tr:'Nişantaşı',en:'Nişantaşı',dtr:'Rezervasyonla girilen, ünlülerin sevdiği lüks bir mekân.',den:'Reservation-only luxury loved by celebrities.',p:100000,m:1.75},
+ {tr:'Boğaz · Tarihi yalı',en:'Bosphorus · Historic waterside mansion',dtr:'Rotanın zirvesi: denize sıfır, efsane bir sofra.',den:'The summit: a legendary table right on the water.',p:220000,m:2}];
+const UPS=[{id:'cap',tr:'Geniş bant: banda 4 tabak daha sığar',en:'Wider belt: room for 4 more plates',p:2500},
+ {id:'chef',tr:'Şef yardımcısı: müşteriler %15 daha sabırlı',en:'Sous-chef: guests are 15% more patient',p:4000},
+ {id:'plates',tr:'Altın yaldızlı tabaklar: +%10 kazanç',en:'Gilded plates: +10% earnings',p:7000},
+ {id:'music',tr:'Mr. Anduv! FM ses sistemi: bahşiş daha kolay',en:'Mr. Anduv! FM sound system: tips come easier',p:10000},
+ {id:'decor',tr:'Fenerler ve dekor: +%10 kazanç',en:'Lanterns and decor: +10% earnings',p:15000}];
 let SHOP=st.get('shop',{loc:0,up:{}});const has=k=>!!SHOP.up[k];
 const payMul=()=>LOC[SHOP.loc].m*(has('plates')?1.1:1)*(has('decor')?1.1:1);
-const pat=c=>(16+c.need*4)*(G.mode==='car'?Math.max(.6,1-G.level*.02):.85)*(has('chef')?1.15:1);
+const pat=c=>(14+c.need*3.2)*(G.mode==='car'?Math.max(.5,1-G.level*.03):Math.max(.55,.9-G.served*.01))*(has('chef')?1.15:1);
 const mood=c=>Math.min(1.2,(c.w||0)/pat(c));
 const slotD=(i,o)=>(((i+o)%G.cap+G.cap)%G.cap)*L/G.cap;
 const crossed=(p,n,s)=>{const sp=((n-p)%L+L)%L,k=((s-p)%L+L)%L;return k>0&&k<=sp};
@@ -226,19 +226,20 @@ function update(dt){
   const p=slotD(i,po),n=slotD(i,G.off);
   for(let s=0;s<4;s++){const c=G.seats[s];if(c&&c.state==='sit'&&c.left>0&&c.type===it.type&&crossed(p,n,SEAT[s].d)){
    G.slots[i]=null;c.left--;c.eat=.35;const[x,y]=P(n);G.fly.push({k:it.type,x0:x,y0:y,s,t:0});snd(520+Math.random()*120,.07,'triangle');
-   if(c.left===0){c.state='done';c.t=0;G.cheer=1.3;const m=mood(c),tp=has('music')?.5:.35,R4=m<tp?[1.5,5,'tip']:m<Math.max(.6,tp+.15)?[1,4,'thx']:m<1?[.75,3,'late']:[.5,2,'angry'],pay=Math.round(c.need*10*R4[0]*payMul());
- G.pts+=pay;G.stars.push(R4[1]);G.txt.push({x:SEAT[s].x,y:SEAT[s].y-20,v:'+'+pay,l:1.2});G.say.push({s,k:R4[2],st:R4[1],l:2.2});
+   if(c.left===0){c.state='done';c.t=0;const m=mood(c),tp=has('music')?.5:.35,R4=m<tp?[1.5,5,'tip']:m<Math.max(.6,tp+.15)?[1,4,'thx']:m<1?[.75,3,'late']:[.5,2,'angry'],pay=Math.round(c.need*10*R4[0]*payMul());
+ if(R4[1]>=4){G.cheer=1.3;G.sad=0}else{G.sad=1.6;G.cheer=0}G.pts+=pay;G.stars.push(R4[1]);G.txt.push({x:SEAT[s].x,y:SEAT[s].y-20,v:'+'+pay,l:1.2});G.say.push({s,k:R4[2],st:R4[1],l:2.2});
  if(R4[1]>=4){snd(780,.18,'sine',.16);if(R4[1]===5)setTimeout(()=>snd(1180,.2,'sine',.14),140)}else snd(300,.25,'triangle',.12)}break}}});
  G.seats.forEach((c,i)=>{
   if(!c){G.tm[i]-=dt;if(G.tm[i]<=0){if(!spawn(i))G.tm[i]=1;else G.tm[i]=0}return}
-  c.t+=dt;if(c.eat>0)c.eat-=dt;if(c.state==='sit'){const b=mood(c);c.w=(c.w||0)+dt;const a=mood(c);if(b<.85&&a>=.85)snd(180,.3,'sawtooth',.07)}
+  c.t+=dt;if(c.eat>0)c.eat-=dt;if(c.state==='sit'){const b=mood(c);c.w=(c.w||0)+dt;const a=mood(c);if(b<.85&&a>=.85)snd(180,.3,'sawtooth',.07);
+   if(G.mode==='free'&&(c.w/pat(c))>=1.5){c.state='done';c.t=0;c.gone=1;G.miss++;G.stars.push(1);G.say.push({s:i,k:'leave',st:1,l:2.2});G.sad=1.8;G.cheer=0;G.shake=.3;snd(150,.35,'sawtooth',.12);if(G.miss>=3){end('gone');return}}}
   if(c.state==='in'&&c.t>=.4)c.state='sit';
-  if(c.state==='done'&&c.t>=.8){G.served++;burst(SEAT[i].x,SEAT[i].y,'#ffd34d',14,1);G.seats[i]=null;G.tm[i]=.7;
+  if(c.state==='done'&&c.t>=.8){if(!c.gone){G.served++;burst(SEAT[i].x,SEAT[i].y,'#ffd34d',14,1)}G.seats[i]=null;G.tm[i]=.7;
    if(G.mode==='car'&&G.served>=G.total)end('win')}});
  if(G.mode==='free')G.cols.forEach((c,i)=>{if(!c.length){G.rf[i]+=dt;if(G.rf[i]>.7){fillCol(c);G.rf[i]=0}}});
  G.fly=G.fly.filter(f=>(f.t+=dt*3)<1);
  G.parts=G.parts.filter(p=>{p.l-=dt;p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.l>0});
- G.txt=G.txt.filter(q=>(q.l-=dt)>0);G.say=G.say.filter(q=>(q.l-=dt)>0);if(G.shake>0)G.shake-=dt;if(G.cheer>0)G.cheer-=dt;
+ G.txt=G.txt.filter(q=>(q.l-=dt)>0);G.say=G.say.filter(q=>(q.l-=dt)>0);if(G.shake>0)G.shake-=dt;if(G.cheer>0)G.cheer-=dt;if(G.sad>0)G.sad-=dt;
 }
 function tap(x,y){
  if(!G||G.over||y<cols.top-24)return;const k=Math.floor((x-cols.x)/cols.w);if(k<0||k>4)return;
@@ -254,7 +255,7 @@ function tap(x,y){
 const STOPS=['Üsküdar','Kadıköy','Büyükada','Sığacık','Alaçatı','Bodrum','Kaş','Ölüdeniz','Pamukkale','Kapadokya','Safranbolu','Amasra','Uzungöl','Ayder','Artvin','Ani','Van Gölü','Nemrut','Mardin','Gaziantep','Hatay','Konya','Eskişehir','Bursa','Edirne','Girne','Bakü','Şuşa','Aşkabat','Hive','Buhara','Semerkant','Taşkent','Türkistan','Almatı','Bişkek','Issık Göl','Kazan','Ulan Batur','Ankara'];
 const stop=n=>STOPS[Math.min(STOPS.length-1,Math.floor((n-1)/Math.ceil(1923/STOPS.length)))];
 function save(){if(!G||G.over)return;const o={mode:G.mode,level:G.level,cap:G.cap,types:G.types,off:G.off,cols:G.cols,queue:G.queue,total:G.total,served:G.served,pts:G.pts,tm:G.tm,rf:G.rf,
- slots:G.slots.map(x=>x?{type:x.type}:null),seats:G.seats.map(c=>c?{type:c.type,need:c.need,left:c.left,lk:c.lk,state:c.state==='in'?'sit':c.state,t:c.t,eat:0,w:c.w||0}:null),stars:G.stars};st.set('run',o)}
+ slots:G.slots.map(x=>x?{type:x.type}:null),seats:G.seats.map(c=>c?{type:c.type,need:c.need,left:c.left,lk:c.lk,state:c.state==='in'?'sit':c.state,t:c.t,eat:0,w:c.w||0,gone:c.gone||0}:null),stars:G.stars,miss:G.miss};st.set('run',o)}
 function restore(){const o=st.get('run',null);if(!o)return false;newGame(o.mode,o.level);Object.assign(G,o);G.hint=0;return true}
 setInterval(save,1500);addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
 const PID='com.anduv.donensofra.tamsurum',FREE_LV=2;let NATIVE=false,PRICE='1,99 $';
@@ -284,14 +285,15 @@ function end(r){st.set('run',null);G.over=r;const p=G.pts;bank+=p;st.set('coins'
 
 /* ---------- drawing ---------- */
 const eB=k=>1+2.70158*(k-1)**3+1.70158*(k-1)**2;
+const RED=new Map();function redOf(im){let c=RED.get(im);if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#ff2a1a';g.fillRect(0,0,c.width,c.height);RED.set(im,c);return c}
 function drawCust(c,x,y,r){const L2=c.lk;let a=1,dy=0,sc=1;
  if(c.state==='in')sc=Math.max(.01,eB(Math.min(1,c.t/.4)));
  if(c.state==='done'){const k=Math.min(1,c.t/.8);dy=-k*22;a=1-k*k}
  const ci=IM['c'+L2.id+((c.eat>0||c.state==='done')?'e':'n')];
  if(ci){X.save();X.globalAlpha=a;X.translate(x,y+dy);X.scale(sc,sc);const h=r*3.5,w=h*ci.width/ci.height;X.drawImage(ci,-w/2,r*2.35-h,w,h);
   if(c.state==='sit'){const md=mood(c);
-   if(md>=.85){X.globalCompositeOperation='source-atop';X.fillStyle=`rgba(255,40,30,${.12+.08*Math.sin(G.time*8)})`;X.fillRect(-w/2,r*2.35-h,w,h);X.globalCompositeOperation='source-over';
-    const ax=r*.75,ay=-r*1.05,q=r*.22;X.strokeStyle='#e0262b';X.lineWidth=r*.11;X.lineCap='round';for(let k=0;k<4;k++){const an=k*PI/2+PI/4;X.beginPath();X.moveTo(ax+Math.cos(an)*q*.35,ay+Math.sin(an)*q*.35);X.quadraticCurveTo(ax+Math.cos(an+.6)*q,ay+Math.sin(an+.6)*q,ax+Math.cos(an)*q*1.2,ay+Math.sin(an)*q*1.2);X.stroke()}}
+   if(md>=.85){X.globalAlpha=a*(.35+.15*Math.sin(G.time*8));X.drawImage(redOf(ci),-w/2,r*2.35-h,w,h);X.globalAlpha=a;
+    for(let k=0;k<2;k++){const sx=(k?1:-1)*r*.55,ph=(G.time*1.2+k*.5)%1,sy=-r*1.0-ph*r*.7,sr=r*(.13+ph*.12);X.globalAlpha=a*(1-ph)*.9;X.fillStyle='#f4f1ee';[[0,0,1],[-.6,.3,.7],[.6,.3,.75]].forEach(([dx,dy,m])=>{el(X,sx+dx*sr,sy+dy*sr,sr*m,sr*m);X.fill()})}X.globalAlpha=a}
    else if(md>=.5){const dx=-r*.8,dy=-r*.75+Math.sin(G.time*3)*2;X.fillStyle=rg(X,dx-2,dy,r*.25,['#e6f6ff','#6cc4f5','#2f8fd8']);X.beginPath();X.moveTo(dx,dy-r*.28);X.quadraticCurveTo(dx+r*.2,dy,dx,dy+r*.14);X.quadraticCurveTo(dx-r*.2,dy,dx,dy-r*.28);X.fill()}}
   X.restore()}
  else{
@@ -341,7 +343,7 @@ function drawBelt(){
  X.fillStyle=lg(X,0,iy,0,iy+ih,['#c43a36','#9c2a27']);X.fillRect(ix,iy,iw,ih*.55);
  X.fillStyle=lg(X,0,iy+ih*.55,0,iy+ih,['#7a8aa0','#56647a']);X.fillRect(ix,iy+ih*.55,iw,ih*.45);
  X.fillStyle=lg(X,0,iy,0,iy+14,['rgba(0,0,0,.3)','rgba(0,0,0,0)']);X.fillRect(ix,iy,iw,14);
- const ch=IM[G.cheer>0?'chef1':'chef0'];
+ const ch=IM[G.cheer>0?'chef1':G.sad>0&&IM.chef2?'chef2':'chef0'];
  if(ch){const h=ih*.86,w=h*ch.width/ch.height,b=G.cheer>0?Math.abs(Math.sin(G.time*10))*ih*.03:0;X.drawImage(ch,ix+iw/2-w/2,iy+ih-h+ih*.02-b,w,h)}
  else{
  const cx=ix+iw/2,cy=iy+ih*.62,s=Math.min(ih*.3,iw*.17);
@@ -403,6 +405,7 @@ function render(){
  X.fillStyle='rgba(90,50,20,.25)';rr(X,W/2-pw/2,ty+4,pw,40,20);X.fill();X.fillStyle='#fff8ec';rr(X,W/2-pw/2,ty,pw,40,20);X.fill();
  X.fillStyle=lg(X,0,ty+4,0,ty+36,['#7fdc5e','#3e9e2f']);rr(X,W/2-pw/2+5,ty+5,30,30,9);X.fill();X.strokeStyle='#fff';X.lineWidth=4;X.lineCap='round';X.beginPath();X.moveTo(W/2-pw/2+12,ty+20);X.lineTo(W/2-pw/2+18,ty+27);X.lineTo(W/2-pw/2+29,ty+13);X.stroke();
  X.font=`800 22px 'Baloo 2',sans-serif`;X.fillStyle='#5a3418';X.textAlign='center';X.fillText(txt,W/2+16,ty+22);
+ if(G.mode==='free'){for(let i=0;i<3;i++){const cx=W/2-22+i*22,cy=ty+58,on=G.miss>i;X.fillStyle=on?'#e23b2e':'rgba(255,248,236,.85)';el(X,cx,cy,8,8);X.fill();X.strokeStyle=on?'#fff':'rgba(120,70,30,.45)';X.lineWidth=2.2;X.beginPath();X.moveTo(cx-3.5,cy-3.5);X.lineTo(cx+3.5,cy+3.5);X.moveTo(cx+3.5,cy-3.5);X.lineTo(cx-3.5,cy+3.5);X.stroke()}}
  if(G.mode==='car'){X.font=`700 13px 'Baloo 2',sans-serif`;X.fillStyle='#7a4c24';X.fillText(`${t('lvl')} ${G.level} · ${stop(G.level)}`,W/2,ty+56)}
  const ct=String(G.over?bank:bank+G.pts);X.font=`800 18px 'Baloo 2',sans-serif`;const cw=X.measureText(ct).width+44,cx=W-12-cw;
  X.fillStyle='#fff8ec';rr(X,cx,ty+2,cw,36,18);X.fill();X.fillStyle=rg(X,cx+16,ty+16,14,['#fff3a8','#f5c518','#c98d00']);el(X,cx+19,ty+20,11,11);X.fill();X.strokeStyle='#b07a00';X.lineWidth=1.5;el(X,cx+19,ty+20,7,7);X.stroke();
