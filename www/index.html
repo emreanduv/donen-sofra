@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
+<script src="ses-kurtarici.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Dönen Sofra</title>
 <style>
@@ -471,6 +472,7 @@ cv.addEventListener('pointerdown',e=>{initAudio();tap(e.clientX,e.clientY)});
 addEventListener('resize',layout);
 setInterval(()=>{const v=parseFloat(getComputedStyle($('sa')).paddingTop)||0;if(box&&v!==box.sT)layout()},600);
 layout();requestAnimationFrame(loop);
+try{SesKurtarici.yenidenKur(()=>{AC=null})}catch(e){}
 window.__ds={ac:()=>AC,g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
 if(document.fonts)document.fonts.ready.then(()=>{});
 }

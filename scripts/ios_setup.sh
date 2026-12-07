@@ -17,3 +17,19 @@ $PB -c "Delete :UIStatusBarHidden" "$PL" 2>/dev/null || true
 $PB -c "Add :UIStatusBarHidden bool true" "$PL"
 $PB -c "Delete :UIViewControllerBasedStatusBarAppearance" "$PL" 2>/dev/null || true
 $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PL"
+
+# Mr. Anduv! ses koruyucu (kaynak: emreanduv/kervan-yolu): arka plandan dönünce ses geri gelsin + ekran uyanık
+AD=ios/App/App/AppDelegate.swift
+if ! grep -q 'SesKoruyucu.shared.baslat' "$AD"; then
+  python3 - "$AD" <<'PY'
+import sys,re
+p=sys.argv[1];s=open(p,encoding='utf-8').read()
+i=s.index('didFinishLaunchingWithOptions'); j=s.index('return true',i)
+s=s[:j]+'SesKoruyucu.shared.baslat() // ses koruyucu\n        application.isIdleTimerDisabled = true // ekran uyanık\n        '+s[j:]
+open(p,'w',encoding='utf-8').write(s)
+PY
+  cat scripts/ios/SesKoruyucu.swift.part >> "$AD"
+fi
+# Yayın kontrolü: üç parça da yerinde değilse derleme durur
+grep -q 'ses-kurtarici.js' www/index.html && grep -q 'W.sesKurtar = later' www/ses-kurtarici.js && grep -q 'SesKoruyucu.shared.baslat' "$AD" && grep -q 'window.sesKurtar' "$AD" || { echo "::error::Ses koruyucu eksik"; exit 1; }
+echo "✓ ses koruyucu (JS + iOS)"
