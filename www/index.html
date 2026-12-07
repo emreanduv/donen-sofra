@@ -232,7 +232,7 @@ function update(dt){
  G.seats.forEach((c,i)=>{
   if(!c){G.tm[i]-=dt;if(G.tm[i]<=0){if(!spawn(i))G.tm[i]=1;else G.tm[i]=0}return}
   c.t+=dt;if(c.eat>0)c.eat-=dt;if(c.state==='sit'){const b=mood(c);c.w=(c.w||0)+dt;const a=mood(c);if(b<.85&&a>=.85)snd(180,.3,'sawtooth',.07);
-   if(G.mode==='free'&&(c.w/pat(c))>=1.8){c.state='done';c.t=0;c.gone=1;G.miss++;G.stars.push(1);G.say.push({s:i,k:'leave',st:1,l:2.2});G.sad=1.8;G.cheer=0;G.shake=.3;snd(150,.35,'sawtooth',.12);if(G.miss>=3){end('gone');return}}}
+   if((c.w/pat(c))>=1.8){c.state='done';c.t=0;c.gone=1;G.stars.push(1);G.say.push({s:i,k:'leave',st:1,l:2.2});G.sad=1.8;G.cheer=0;G.shake=.3;snd(150,.35,'sawtooth',.12);if(G.mode==='car'){G.queue.push({type:c.type,need:c.left})}else{G.miss++;if(G.miss>=3){end('gone');return}}}}
   if(c.state==='in'&&c.t>=.4)c.state='sit';
   if(c.state==='done'&&c.t>=.8){if(!c.gone){G.served++;burst(SEAT[i].x,SEAT[i].y,'#ffd34d',14,1)}G.seats[i]=null;G.tm[i]=.7;
    if(G.mode==='car'&&G.served>=G.total)end('win')}});
