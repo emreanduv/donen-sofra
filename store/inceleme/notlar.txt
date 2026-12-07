@@ -1,0 +1,22 @@
+Hello App Review Team,
+
+Thank you for your feedback. The requested information is below. A screen recording captured on a physical iPhone (latest iOS) is attached to the App Review Information of this version.
+
+1. Screen recording: attached. It starts at the Home Screen with launching the app, then shows language selection, the main menu, Free Mode gameplay, and Chapter mode (Chapters 4 and 5, which are part of the paid Full Version, unlocked on the test device).
+
+2. Purpose and audience: Donen Sofra is a casual conveyor-belt restaurant game for all ages. The player serves dishes from a rotating belt to customers before their patience runs out, earns tips and stars, and upgrades and relocates the restaurant. It offers a short, relaxing time-management experience.
+
+3. Instructions: No login or account is needed. Open the app, choose a language, and play immediately in Free Mode (first tab). Tap a shelf at the bottom to put its top dish on the belt; customers take the dishes they ordered. Chapter mode is on the second tab ("Rota"). Progress is saved automatically on the device.
+
+4. External services: None. The game runs fully offline. The only external service is Apple's StoreKit for the optional In-App Purchase. There are no analytics, ads, AI services or third-party SDKs.
+
+5. Regional differences: None. The app works the same in all regions. It is available in Turkish and English.
+
+6. Regulated industry / third-party material: Not applicable. All artwork, sounds and text are original or created for this app.
+
+7. In-App Purchase: "Tam Surum" (Full Version) is a one-time, non-consumable purchase. Free Mode and the first 3 chapters are free; the purchase unlocks all remaining chapters. A Restore Purchases button is available.
+
+The attached build (27) is the latest tested build.
+
+Best regards,
+Emre Anduv

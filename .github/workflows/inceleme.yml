@@ -1,0 +1,26 @@
+name: App Review bilgi hazırlığı
+on:
+  push:
+    branches: [inceleme]
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUNDLE_ID: com.anduv.donensofra
+      ASC_KEY_CANDIDATES: ${{ secrets.ASC_KEY_ID || 'DJSHKK6T3P,F2R845WQ26' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || 'f4943ef8-df6f-42c8-a561-58554097ea35' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anahtar
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s\n' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/key.p8
+      - run: pip install --quiet pyjwt cryptography requests
+      - run: python3 scripts/asc.py detect
+      - name: Yapı + notlar + ekran kaydı
+        run: python3 scripts/inceleme.py
+      - if: always()
+        run: rm -rf ~/.appstoreconnect/private_keys
