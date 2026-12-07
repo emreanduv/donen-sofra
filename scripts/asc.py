@@ -213,7 +213,7 @@ def store():
     def review():
         try: d=call("GET",f"/appStoreVersions/{vid}/appStoreReviewDetail")["data"]
         except Exception: d=None
-        a={"notes":"Offline single-player puzzle game. No account, no login, no ads, no data collection. Free Play and route chapters 1-2 are free; the one-time non-consumable in-app purchase \"Full Version\" (com.anduv.donensofra.tamsurum) unlocks chapters 3+ (tap a locked chapter or the Full Version button on the Route tab; Restore is on the same screen). Tap a shelf to send its top dish to the belt; guests take matching dishes as they pass.","demoAccountRequired":False}
+        a={"notes":"Offline single-player puzzle game. No account, no login, no ads, no data collection. Free Play and route chapters 1-3 are free; the one-time non-consumable in-app purchase \"Full Version\" (com.anduv.donensofra.tamsurum) unlocks chapters 4+ (tap a locked chapter or the Full Version button on the Route tab; Restore is on the same screen). Tap a shelf to send its top dish to the belt; guests take matching dishes as they pass.","demoAccountRequired":False}
         if d: call("PATCH",f"/appStoreReviewDetails/{d['id']}",{"data":{"type":"appStoreReviewDetails","id":d["id"],"attributes":a}})
         else: call("POST","/appStoreReviewDetails",{"data":{"type":"appStoreReviewDetails","attributes":a,"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})
     step("İnceleme notu",review)
@@ -234,7 +234,7 @@ def iap(aid,L):
     ex=call("GET",f"/apps/{aid}/inAppPurchasesV2?filter[productId]={pid}")["data"]
     if ex: iid=ex[0]["id"];print("  IAP mevcut:",iid)
     else:
-        iid=call("POST","/v2/inAppPurchases",{"data":{"type":"inAppPurchases","attributes":{"name":I["ref"],"productId":pid,"inAppPurchaseType":"NON_CONSUMABLE","familySharable":False,"reviewNote":"Unlocks route chapters 3-1923. Free Play and chapters 1-2 stay free."},"relationships":{"app":{"data":{"type":"apps","id":aid}}}}})["data"]["id"];print("  IAP oluşturuldu:",iid)
+        iid=call("POST","/v2/inAppPurchases",{"data":{"type":"inAppPurchases","attributes":{"name":I["ref"],"productId":pid,"inAppPurchaseType":"NON_CONSUMABLE","familySharable":False,"reviewNote":"Unlocks route chapters 4-1923. Free Play and chapters 1-3 stay free."},"relationships":{"app":{"data":{"type":"apps","id":aid}}}}})["data"]["id"];print("  IAP oluşturuldu:",iid)
     locs={x["attributes"]["locale"]:x["id"] for x in call("GET",f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations")["data"]}
     for loc in ["tr","en-US"]:
         a={"name":I[loc]["name"],"description":I[loc]["description"]}
