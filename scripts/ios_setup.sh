@@ -28,7 +28,7 @@ i=s.index('didFinishLaunchingWithOptions'); j=s.index('return true',i)
 s=s[:j]+'SesKoruyucu.shared.baslat() // ses koruyucu\n        application.isIdleTimerDisabled = true // ekran uyanık\n        '+s[j:]
 open(p,'w',encoding='utf-8').write(s)
 PY
-  cat scripts/ios/SesKoruyucu.swift.part >> "$AD"
+  cat scripts/SesKoruyucu.swift.part >> "$AD"
 fi
 # Yayın kontrolü: üç parça da yerinde değilse derleme durur
 grep -q 'ses-kurtarici.js' www/index.html && grep -q 'W.sesKurtar = later' www/ses-kurtarici.js && grep -q 'SesKoruyucu.shared.baslat' "$AD" && grep -q 'window.sesKurtar' "$AD" || { echo "::error::Ses koruyucu eksik"; exit 1; }
