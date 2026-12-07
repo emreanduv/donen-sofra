@@ -94,8 +94,17 @@ let lang='tr';const t=k=>T[lang][k];
 const st={get(k,d){try{const v=localStorage.getItem('ds_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
 let unlocked=st.get('lv',1),best=st.get('best',0),bank=st.get('coins',0);
 let AC=null;
-function initAudio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
-function snd(f,d=.08,ty='sine',v=.12){if(!AC)return;try{const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.6,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d+.06);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.08)}catch(e){}}
+/* Ses koruması: iOS uygulama arka plana gidince (WhatsApp, arama, kilit) ses motorunu askıya alır;
+   dönüşte uyandır, uyanmazsa yeniden kur. Her dokunuşta ve uygulamaya her dönüşte çalışır. */
+const ACtor=window.AudioContext||window.webkitAudioContext;let acFix=0;
+function initAudio(){try{
+ if(!AC||AC.state==='closed')AC=new ACtor();
+ if(AC.state!=='running'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{});clearTimeout(acFix);
+  acFix=setTimeout(()=>{if(AC&&AC.state!=='running'){try{AC.close()}catch(e){}AC=new ACtor();try{AC.resume()}catch(e){}}},400)}
+}catch(e){}}
+['visibilitychange','pageshow','focus','resume'].forEach(ev=>(ev==='visibilitychange'||ev==='resume'?document:window).addEventListener(ev,()=>{if(!document.hidden&&AC)initAudio()}));
+['touchstart','pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(AC&&AC.state!=='running')initAudio()},{capture:true,passive:true}));
+function snd(f,d=.08,ty='sine',v=.12){if(!AC)return;if(AC.state!=='running'){initAudio();if(AC.state!=='running')return}try{const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.6,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d+.06);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.08)}catch(e){}}
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const PI=Math.PI;
@@ -462,7 +471,7 @@ cv.addEventListener('pointerdown',e=>{initAudio();tap(e.clientX,e.clientY)});
 addEventListener('resize',layout);
 setInterval(()=>{const v=parseFloat(getComputedStyle($('sa')).paddingTop)||0;if(box&&v!==box.sT)layout()},600);
 layout();requestAnimationFrame(loop);
-window.__ds={g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
+window.__ds={ac:()=>AC,g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
 if(document.fonts)document.fonts.ready.then(()=>{});
 }
 </script>
