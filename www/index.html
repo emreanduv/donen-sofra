@@ -259,7 +259,8 @@ const LOC=[{tr:'Üsküdar · Arka sokak',en:'Üsküdar · Back street',dtr:'Alt�
  {tr:'Caddebostan',en:'Caddebostan',dtr:'Bağdat Caddesi’nde şık, aydınlık bir salon.',den:'A bright, stylish room on Bağdat Avenue.',p:45000,m:1.5},
  {tr:'Nişantaşı',en:'Nişantaşı',dtr:'Rezervasyonla girilen, ünlülerin sevdiği lüks bir mekân.',den:'Reservation-only luxury loved by celebrities.',p:100000,m:1.75},
  {tr:'Boğaz · Tarihi yalı',en:'Bosphorus · Historic waterside mansion',dtr:'Rotanın zirvesi: denize sıfır, efsane bir sofra.',den:'The summit: a legendary table right on the water.',p:220000,m:2}];
-const UPS=[{id:'seat',tr:'Ek sandalye: tezgâha bir misafir daha oturur',en:'Extra seat: one more guest at the counter',p:8000,max:2},{id:'cap',tr:'Geniş bant: banda daha çok tabak sığar',en:'Wider belt: more plates fit on the belt',p:2500},
+const UPS=[{id:'seat',tr:'Ek sandalye: tezgâha bir misafir daha oturur',en:'Extra seat: one more guest at the counter',p:8000,max:2},{id:'speed',tr:'Hızlı bant motoru: bant her seviyede biraz daha hızlı döner',en:'Faster belt motor: the belt spins a bit faster every level',p:5000},
+ {id:'cap',tr:'Geniş bant: banda daha çok tabak sığar',en:'Wider belt: more plates fit on the belt',p:2500},
  {id:'chef',tr:'Şef yardımcısı: müşteriler daha sabırlı',en:'Sous-chef: guests are more patient',p:4000},
  {id:'plates',tr:'Altın yaldızlı tabaklar: her seviye +%10 kazanç',en:'Gilded plates: +10% earnings per level',p:7000},
  {id:'music',tr:'Mr. Anduv! FM ses sistemi: bahşiş daha kolay',en:'Mr. Anduv! FM sound system: tips come easier',p:10000},
@@ -273,7 +274,7 @@ const crossed=(p,n,s)=>{const sp=((n-p)%L+L)%L,k=((s-p)%L+L)%L;return k>0&&k<=sp
 function burst(x,y,col,n,heart){for(let i=0;i<n;i++){const a=Math.random()*PI*2,v=60+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:.9,c:col,h:heart&&i%3===0})}}
 function update(dt){
  if(!G||G.over)return;G.time+=dt;
- const po=G.off;G.off+=2.6*dt;
+ const po=G.off;G.off+=2.6*(1+asy('speed',.6,.82))*dt;
  G.slots.forEach((it,i)=>{if(!it)return;
   if(it.fly){it.fly.t+=dt*2.8;if(it.fly.t>=1)it.fly=null;return}
   const p=slotD(i,po),n=slotD(i,G.off);
