@@ -115,15 +115,25 @@ let sfxOn=st.get('sfx',true),musOn=st.get('mus',true),MUS=null,MBUF=null,MRAW=nu
 function bell(f,d=.5,v=.08,dl=0){if(!sfxOn||!aok())return;try{const n=AC.currentTime+dl;[[1,1],[2.76,.32],[5.4,.1]].forEach(([k,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v*a,n+.004);g.gain.exponentialRampToValueAtTime(.0004,n+d/Math.pow(k,.4));o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.05)})}catch(e){}}
 function glide(f1,f2,d,ty,v,dl=0){if(!sfxOn||!aok())return;try{const n=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.03)}catch(e){}}
 function hiss(d,v,fq,dl=0){if(!sfxOn||!aok())return;try{const n=AC.currentTime+dl,len=Math.ceil(AC.sampleRate*d),b=AC.createBuffer(1,len,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<len;i++)c[i]=(Math.random()*2-1)*(1-i/len);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fq;f.Q.value=1.2;g.gain.value=v;s.connect(f).connect(g).connect(AC.destination);s.start(n)}catch(e){}}
+/* Gerçek ses efektleri (ElevenLabs Sound Effects, 8 Aralık 2026; ses/*.mp3) */
+const SFXF=['tabak1','tabak2','catal1','para1','para2','kasa1','kasa2','kapi1','mmm1','mmm2'],SB={};let SBctx=null,AMB=null,ABUF=null;
+function sbLoad(){if(!AC||AC.state!=='running'||SBctx===AC)return;SBctx=AC;SFXF.forEach(n=>fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{SB[n]={buf,ctx:AC}}).catch(()=>{}))}
+function smp(list,v=.8,dl=0){if(!sfxOn||!aok())return false;const ok=list.filter(n=>SB[n]&&SB[n].ctx===AC);if(!ok.length)return false;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SB[ok[Math.floor(Math.random()*ok.length)]].buf;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=v;s.connect(g).connect(AC.destination);s.start(AC.currentTime+dl)}catch(e){}return true}
+function ortam(){const on=!!G&&sfxOn&&AC&&AC.state==='running';
+ if(!on){if(AMB){try{AMB.g.gain.setTargetAtTime(0,AC.currentTime,.4);const s=AMB.s;setTimeout(()=>{try{s.stop()}catch(e){}},1500)}catch(e){}AMB=null}return}
+ if(AMB&&AMB.ctx===AC)return;AMB={ctx:AC,s:null,g:null};
+ const go=buf=>{try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.loop=true;s.loopStart=.05;s.loopEnd=buf.duration-.05;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.55,AC.currentTime+2.5);s.connect(g).connect(AC.destination);s.start();AMB.s=s;AMB.g=g}catch(e){}};
+ if(ABUF&&ABUF.ctx===AC)go(ABUF.buf);else fetch('ses/ortam.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{ABUF={buf,ctx:AC};if(AMB&&AMB.ctx===AC)go(buf)}).catch(()=>{})}
+setInterval(()=>{sbLoad();ortam()},700);
 function sfx(k){switch(k){
- case 'put':bell(2350+Math.random()*200,.13,.045);hiss(.03,.05,4000);break;
- case 'eat':glide(480,300,.1,'sine',.07);break;
- case 'pay':hiss(.05,.06,7000);bell(1568,.6,.05,.02);bell(2093,.7,.045,.09);break;
- case 'pay5':hiss(.05,.06,7000);bell(1568,.6,.05,.02);bell(2093,.7,.045,.09);bell(2637,.9,.04,.17);break;
+ case 'put':if(!smp(['tabak1','tabak2'],.7)){bell(2350+Math.random()*200,.13,.045);hiss(.03,.05,4000)}break;
+ case 'eat':if(Math.random()<.55)smp(['catal1'],.45);else glide(480,300,.1,'sine',.05);break;
+ case 'pay':if(!smp(['para1','para2'],.75)){hiss(.05,.06,7000);bell(1568,.6,.05,.02);bell(2093,.7,.045,.09)}if(Math.random()<.5)smp(['mmm1','mmm2'],.7,.25);break;
+ case 'pay5':if(!smp(['kasa1','kasa2'],.8)){hiss(.05,.06,7000);bell(1568,.6,.05,.02);bell(2093,.7,.045,.09)}bell(2637,.9,.035,.3);if(Math.random()<.6)smp(['mmm1','mmm2'],.7,.35);break;
  case 'meh':glide(330,280,.22,'triangle',.05);break;
  case 'angry':glide(210,150,.3,'triangle',.06);break;
  case 'leave':bell(659,.5,.05);bell(494,.7,.05,.18);break;
- case 'door':bell(2637,.9,.022);bell(3136,1,.018,.08);bell(3520,1.1,.014,.16);break;
+ case 'door':if(!smp(['kapi1'],.5)){bell(2637,.9,.022);bell(3136,1,.018,.08);bell(3520,1.1,.014,.16)}break;
  case 'lose':[523,440,349,262].forEach((f,i)=>bell(f,.7,.05,i*.16));break;
  case 'win':[523,659,784,1047].forEach((f,i)=>bell(f,.9,.05,i*.11));setTimeout(()=>vox('harika',1),500);break}}
 /* Şefin sesi: geliştiricinin kendi ses klonu (ElevenLabs, Eleven v4), ses/<dil>_<ad>.mp3 */
@@ -515,7 +525,7 @@ addEventListener('resize',layout);
 setInterval(()=>{const v=parseFloat(getComputedStyle($('sa')).paddingTop)||0;if(box&&v!==box.sT)layout()},600);
 layout();requestAnimationFrame(loop);
 try{SesKurtarici.yenidenKur(()=>{AC=null})}catch(e){}
-window.__ds={mus:()=>[!!MUS,MBUF&&MBUF.duration,MCTX===AC,AC&&AC.state],sfx,ac:()=>AC,g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
+window.__ds={sb:()=>[Object.keys(SB).length,!!(AMB&&AMB.s)],mus:()=>[!!MUS,MBUF&&MBUF.duration,MCTX===AC,AC&&AC.state],sfx,ac:()=>AC,g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
 if(document.fonts)document.fonts.ready.then(()=>{});
 }
 </script>
