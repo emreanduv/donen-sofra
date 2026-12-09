@@ -4,6 +4,7 @@ Bu repo Mr. Anduv! evreninin ortak standartlarına uyar. **Kaynak: emreanduv/ker
 
 ## Ses koruyucu (bütün oyun ve uygulamalar)
 - `www/ses-kurtarici.js` (v3, kervan-yolu'dan birebir) `index.html` `<head>`'inde bütün betiklerden önce.
+- **Kesin kural (Emre, 9 Aralık 2026):** Oyunu oynarken durdurup WhatsApp bildirimine bakmak, yanıtlamak, arama açmak ya da kilit ekranına gidip dönmek **müziği, ortam sesini, efektleri ve konuşmaları** hiçbir zaman götürmez. Bu, evrenin pazarlık edilmeyen kurallarındandır: tutmayan derleme mağazaya gitmez. Denetim: emreanduv/kervan-yolu `araclar/testler/ses-donus-denetimi.py <www> [dil] [başlat düğmesi]` (sayfayı gizler, ses motorlarını askıya alır, 8 sn sonra döner; bütün motorlar çalışmalı, duran müzik yeniden çalmalı). Yerel kabuk ayrıca her TestFlight/kapalı test derlemesinde cihazda denenir: oyna → bildirimi aç, yanıtla → oyuna dön → ses var mı. Oyun kendi ses motorunu yeniden kuruyorsa müzik ve ortam döngüleri de yeniden bağlanır (örnek: Dönen Sofra `musik()`/`ortam()` aralıklı yeniden bağlama).
 - iOS: `ios/` CI'da üretilir; `scripts/ios_setup.sh`, `scripts/SesKoruyucu.swift.part`'ı AppDelegate'e ekler ve `SesKoruyucu.shared.baslat()` çağrısını koyar. Üç parçadan biri eksikse derleme durur.
 - Oyunun kendi ses motoru `SesKurtarici.yenidenKur(()=>{AC=null})` ile bağlıdır.
 
