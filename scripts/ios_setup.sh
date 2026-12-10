@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Capacitor iOS projesini oyuna göre ayarlar: ikon, dikey ekran, iPhone, şifreleme beyanı.
 set -euo pipefail
+# Tanımsız isim (10 Aralık 2026; Malazgirt dersi: silinen bir tanım 696 bölümü açılmaz yapmıştı): varsa derleme durur
+bash araclar/tanimsiz-denetimi.sh www || { echo "::error::Tanımsız isim var (araclar/tanimsiz-denetimi.sh)"; exit 1; }
 PL=ios/App/App/Info.plist
 PB=/usr/libexec/PlistBuddy
 cp resources/icon-1024.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
