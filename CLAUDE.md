@@ -35,3 +35,5 @@ Emre: "pause düğmesiz, ana sayfaya dön düğmesiz piyasaya çıkmayalım." Bu
 - **Denetim:** telefon ölçüsünde (390×844 ve 844×390) mola düğmesi görünüyor mu; molada 10 sn bekle, hiçbir sayaç ilerlemiyor mu; `document.hidden` taklidi + `visibilitychange` ile mola ekranı açılıyor mu; Ana menü kaydedip dönüyor mu. Cihazda: oyna, bildirime bak, dön.
 - Örnekler: Dönen Sofra `www/index.html` (`mola`, `molaYaz`, `#pau`), Kurt Yolu `src/rehber.js` `mola` + `src/kumanda.js`, Tamga Yolu `src/menuler.js` START → ANA MENÜ.
 
+### Google Play dahili testçi (Emre'nin kuralı, 10 Aralık 2026; bütün oyun ve uygulamalar)
+Her oyun/uygulamada Emre (`emreanduvart@gmail.com`) Google Play'de varsayılan **dahili testçi**dir: Play Console → Test edin ve yayınlayın → Dahili test → Test kullanıcıları'nda **"Mr. Anduv! Testçiler"** e-posta listesi (Emre + aile testçileri) işaretli olur ve kaydedilir. Liste hesap düzeyindedir, bütün uygulamalarda ortaktır; yeni uygulama Play Console'da açılınca ilk işte işaretlenir. TestFlight'taki "Mr. Anduv! İç Test" kuralının Play karşılığıdır. (10 Aralık 2026: Play'deki 12 uygulamanın hepsinde işaretli.)
