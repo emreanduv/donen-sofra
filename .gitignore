@@ -3,3 +3,4 @@ ios/
 android/
 *.p8
 build/
+__pycache__/

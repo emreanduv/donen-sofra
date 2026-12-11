@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Yayın öncesi kontrol (Dönen Sofra): dal, standart özellikler, imza, sürüm numarası. Biri tutmazsa durur.
+set -u; H=0; W=www/index.html
+ok(){ echo "✓ $1"; }; no(){ echo "✗ $1"; H=1; }
+D=${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}; [ "$D" = main ] && ok "dal main" || no "dal main değil ($D)"
+grep -q "Bir Mr. Anduv! yapımıdır" $W && ok "imza ana ekranda" || no "imza yok"
+for k in "id=\"pau\"" "visibilitychange" "ses-kurtarici.js" "id=\"bVox\"" "id=\"bMus\"" "id=\"bSfx\"" "tamsurum" "1923"; do
+  grep -rq "$k" www && ok "$k" || no "eksik: $k"; done
+V=$(cat store/SURUM); S=$(cat store/SON-SURUM)
+[ "$(printf '%s\n%s\n' "$S" "$V" | sort -V | tail -1)" = "$V" ] && [ "$V" != "$S" ] && ok "sürüm $V > $S" || no "sürüm $V son yayınlanandan ($S) büyük değil"
+exit $H

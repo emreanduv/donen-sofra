@@ -255,5 +255,58 @@ def iap(aid,L):
     except Exception: old=None
     if not old: upload("store/iap_review.png","/inAppPurchaseAppStoreReviewScreenshots","inAppPurchaseV2","inAppPurchases",iid,"inAppPurchaseAppStoreReviewScreenshots")
 
+def guncelle():
+    """Yayındaki uygulamanın yeni sürümü: store/SURUM numarasıyla App Store sürümü açar, yenilikler ve metinleri yazar,
+    o sürümün işlenmiş derlemesini bağlar; GONDER=1 ise incelemeye gönderir."""
+    L=json.load(open("store/listing.json"));aid=app_id();V=open("store/SURUM").read().strip();rep=[]
+    def step(name,f):
+        try: f();rep.append(f"✓ {name}");print(f"✓ {name}")
+        except Exception as e: rep.append(f"✗ {name}: {str(e)[:300]}");print(f"✗ {name}: {str(e)[:600]}");raise
+    vers=call("GET",f"/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=20")["data"]
+    v=next((x for x in vers if x["attributes"]["versionString"]==V),None)
+    if v and v["attributes"]["appStoreState"] not in ("PREPARE_FOR_SUBMISSION","DEVELOPER_REJECTED","REJECTED","METADATA_REJECTED"):
+        print(f"Sürüm {V} zaten {v['attributes']['appStoreState']} durumunda; dokunulmadı.");return
+    if not v:
+        v=call("POST","/appStoreVersions",{"data":{"type":"appStoreVersions","attributes":{"platform":"IOS","versionString":V,"releaseType":"AFTER_APPROVAL"},"relationships":{"app":{"data":{"type":"apps","id":aid}}}}})["data"];print("Sürüm açıldı:",V)
+    vid=v["id"]
+    step(f"Sürüm {V}, telif",lambda: call("PATCH",f"/appStoreVersions/{vid}",{"data":{"type":"appStoreVersions","id":vid,"attributes":{"copyright":L["copyright"],"releaseType":"AFTER_APPROVAL"}}}))
+    def verloc():
+        ex={x["attributes"]["locale"]:x["id"] for x in call("GET",f"/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]}
+        for loc in ["tr","en-US"]:
+            a={"description":L[loc]["description"],"keywords":L[loc]["keywords"],"promotionalText":L[loc]["promo"],"supportUrl":L["support_url"],"whatsNew":L[loc]["whats_new"]}
+            if loc in ex: call("PATCH",f"/appStoreVersionLocalizations/{ex[loc]}",{"data":{"type":"appStoreVersionLocalizations","id":ex[loc],"attributes":a}})
+            else: call("POST","/appStoreVersionLocalizations",{"data":{"type":"appStoreVersionLocalizations","attributes":{**a,"locale":loc},"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})
+    step("Yenilikler, açıklama, anahtar kelimeler (TR + EN)",verloc)
+    def build():
+        for _ in range(60):
+            bs=call("GET",f"/builds?filter[app]={aid}&filter[preReleaseVersion.version]={V}&sort=-uploadedDate&limit=1")["data"]
+            if bs and bs[0]["attributes"]["processingState"]=="VALID": break
+            print("  derleme bekleniyor…");time.sleep(30)
+        else: raise RuntimeError(f"{V} için işlenmiş derleme yok")
+        b=bs[0]
+        if b["attributes"].get("usesNonExemptEncryption") is None:
+            call("PATCH",f"/builds/{b['id']}",{"data":{"type":"builds","id":b["id"],"attributes":{"usesNonExemptEncryption":False}}})
+        call("PATCH",f"/appStoreVersions/{vid}/relationships/build",{"data":{"type":"builds","id":b["id"]}});print("  derleme:",b["attributes"]["version"])
+    step(f"{V} derlemesi bağlandı",build)
+    def review():
+        try: d=call("GET",f"/appStoreVersions/{vid}/appStoreReviewDetail")["data"]
+        except Exception: d=None
+        a={"notes":"Update. Offline single-player game; no account, no ads, no data collection. New: pause button (top left during play, also Esc/P) with Resume and Main menu; the game pauses itself when sent to the background. Separate Music / Effects / Voices toggles on the home and pause screens. New upgrades in the shop (extra seats, faster belt motor). Free Play and route chapters 1-3 are free; the one-time non-consumable in-app purchase \"Full Version\" (com.anduv.donensofra.tamsurum) unlocks chapters 4+, Restore is on the same screen.","demoAccountRequired":False}
+        if d: call("PATCH",f"/appStoreReviewDetails/{d['id']}",{"data":{"type":"appStoreReviewDetails","id":d["id"],"attributes":a}})
+        else: call("POST","/appStoreReviewDetails",{"data":{"type":"appStoreReviewDetails","attributes":a,"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})
+    step("İnceleme notu",review)
+    if os.environ.get("GONDER")=="1":
+        def submit():
+            subs=call("GET",f"/reviewSubmissions?filter[app]={aid}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW")["data"]
+            sid=subs[0]["id"] if subs else call("POST","/reviewSubmissions",{"data":{"type":"reviewSubmissions","attributes":{"platform":"IOS"},"relationships":{"app":{"data":{"type":"apps","id":aid}}}}})["data"]["id"]
+            try: call("POST","/reviewSubmissionItems",{"data":{"type":"reviewSubmissionItems","relationships":{"reviewSubmission":{"data":{"type":"reviewSubmissions","id":sid}},"appStoreVersion":{"data":{"type":"appStoreVersions","id":vid}}}}})
+            except RuntimeError as e:
+                if "already" not in str(e).lower(): raise
+            call("PATCH",f"/reviewSubmissions/{sid}",{"data":{"type":"reviewSubmissions","id":sid,"attributes":{"submitted":True}}})
+        step(f"{V} incelemeye gönderildi",submit)
+    else: rep.append("… İncelemeye gönderilmedi (GONDER=1 değil); sürüm hazır bekliyor.")
+    s="\n".join(rep);print("\n"+s)
+    if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"],"a").write(f"## Güncelleme {V}\n\n"+"\n\n".join(rep)+"\n")
+
 if __name__ == "__main__":
-    {"detect": detect, "prepare": prepare, "testers": testers, "store": store}[sys.argv[1]]()
+    {"detect": detect, "prepare": prepare, "testers": testers, "store": store, "guncelle": guncelle}[sys.argv[1]]()

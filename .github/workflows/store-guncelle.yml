@@ -1,0 +1,34 @@
+name: App Store güncellemesi
+
+on:
+  workflow_dispatch:
+    inputs:
+      gonder:
+        description: "İncelemeye gönder"
+        type: boolean
+        default: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BUNDLE_ID: com.anduv.donensofra
+      ASC_KEY_CANDIDATES: ${{ secrets.ASC_KEY_ID || 'DJSHKK6T3P,F2R845WQ26' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || 'f4943ef8-df6f-42c8-a561-58554097ea35' }}
+      GONDER: ${{ inputs.gonder && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yayın öncesi kontrol
+        run: bash scripts/yayin-kontrol.sh
+      - name: Anahtar
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s\n' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/key.p8
+      - run: pip install --quiet pyjwt cryptography requests
+      - run: python3 scripts/asc.py detect
+      - run: python3 scripts/asc.py guncelle
+      - if: always()
+        run: rm -rf ~/.appstoreconnect/private_keys
