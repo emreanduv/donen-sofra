@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: pip install --quiet pillow
+      - name: Görüş adresi ve sürüm (repo değişkeni FEEDBACK_MAIL)
+        env: { FM: "${{ vars.FEEDBACK_MAIL }}" }
+        run: printf "window.FEEDBACK_MAIL='%s';window.APP_SURUM='%s';\n" "$FM" "$(cat store/SURUM)" > www/iletisim.js
       - name: Android projesi (Capacitor)
         run: |
           npm install --no-audit --no-fund

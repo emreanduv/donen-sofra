@@ -54,6 +54,9 @@ jobs:
       - name: App Store Connect hazırlığı
         run: python3 scripts/asc.py prepare
 
+      - name: Görüş adresi ve sürüm (repo değişkeni FEEDBACK_MAIL)
+        env: { FM: "${{ vars.FEEDBACK_MAIL }}" }
+        run: printf "window.FEEDBACK_MAIL='%s';window.APP_SURUM='%s';\n" "$FM" "$(cat store/SURUM)" > www/iletisim.js
       - name: iOS projesi (Capacitor)
         run: |
           npm install --no-audit --no-fund

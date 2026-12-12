@@ -4,3 +4,4 @@ android/
 *.p8
 build/
 __pycache__/
+www/iletisim.js
