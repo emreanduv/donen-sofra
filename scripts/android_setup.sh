@@ -73,4 +73,7 @@ public class MainActivity extends BridgeActivity {
 }
 JAVA
 grep -q 'window.sesKurtar' "$J" && grep -q FLAG_KEEP_SCREEN_ON "$J" || { echo "::error::Ses koruyucu / ekran uyanık eksik"; exit 1; }
+# Google Play otomatik koruma en az SDK 24 ister
+sed -i -E 's/minSdkVersion *= *[0-9]+/minSdkVersion = 24/' android/variables.gradle
+grep -q 'minSdkVersion = 24' android/variables.gradle || { echo "::error::minSdkVersion 24 yapılamadı"; exit 1; }
 echo "✓ Android ayarlandı"
