@@ -76,4 +76,9 @@ grep -q 'window.sesKurtar' "$J" && grep -q FLAG_KEEP_SCREEN_ON "$J" || { echo ":
 # Google Play otomatik koruma en az SDK 24 ister
 sed -i -E 's/minSdkVersion *= *[0-9]+/minSdkVersion = 24/' android/variables.gradle
 grep -q 'minSdkVersion = 24' android/variables.gradle || { echo "::error::minSdkVersion 24 yapılamadı"; exit 1; }
+# Google Play en düşük hedef API 36 ister (Capacitor 7 varsayılanı 35); iOS'a dokunmadan yalnız Android yükseltilir
+sed -i -E 's/compileSdkVersion *= *[0-9]+/compileSdkVersion = 36/; s/targetSdkVersion *= *[0-9]+/targetSdkVersion = 36/' android/variables.gradle
+sed -i -E "s#com.android.tools.build:gradle:[0-9.]+#com.android.tools.build:gradle:8.13.0#" android/build.gradle
+sed -i -E 's#distributionUrl=.*#distributionUrl=https\\://services.gradle.org/distributions/gradle-8.13-all.zip#' android/gradle/wrapper/gradle-wrapper.properties
+grep -q 'targetSdkVersion = 36' android/variables.gradle && grep -q 'gradle:8.13.0' android/build.gradle || { echo "::error::SDK 36 / AGP 8.13 yapılamadı"; exit 1; }
 echo "✓ Android ayarlandı"
