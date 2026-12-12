@@ -1,0 +1,13 @@
+[
+{"ad":"kanca","bars":2,"kur":{"shop":{"loc":5,"up":{"seat":2,"plates":3,"decor":3,"speed":2,"cap":2,"chef":2,"music":2}},"coins":48000},"bas":"free","once":260,"nk":130,"bot":true,"hiz":7,"tohum":7},
+{"ad":"dokun","bars":2,"kur":{"lv":2},"bas":["car",1],"once":12,"nk":130,"bot":true,"hiz":11,"tohum":1},
+{"ad":"kapar","bars":2,"kur":{"lv":3},"bas":["car",2],"once":330,"nk":130,"bot":true,"tohum":2},
+{"ad":"bahsis","bars":2,"kur":{"shop":{"loc":2,"up":{"seat":1,"chef":1,"music":2}}},"bas":"free","once":420,"nk":130,"bot":true,"tohum":5},
+{"ad":"kizgin","bars":2,"kur":{"shop":{"loc":2,"up":{"seat":1}}},"bas":"free","js":"window.__haric=[0]","once":120,"kare_js":"f=>{if(f==0){const c=__O.G.seats[0];c.w=__O.pat(c)*1.745}}","nk":130,"bot":true,"tohum":1924},
+{"ad":"kazan","bars":2,"kur":{"lv":41},"bas":["car",3],"once":1284,"nk":130,"bot":true,"tohum":3},
+{"ad":"rota","bars":2,"kur":{"lv":41,"coins":7400,"best":212,"shop":{"loc":1,"up":{"seat":1,"cap":2}}},"bas":"home:car","kare_js":"f=>{const g=document.getElementById('grid');g.scrollTop=Math.max(0,(f-20)*2.2)}","nk":130},
+{"ad":"dukkan","bars":2,"kur":{"lv":41,"coins":21400,"best":212,"shop":{"loc":1,"up":{"seat":1,"cap":2,"speed":1}}},"bas":"home:shop","kare_js":"f=>{const v=Math.max(0,(f-25)*3.2);for(const e of [document.getElementById('home'),document.querySelector('#home .card')])e.scrollTop=v}","nk":130},
+{"ad":"ses","bars":2,"kur":{"shop":{"loc":5,"up":{"seat":2,"plates":3,"decor":3,"speed":2,"cap":2,"chef":2,"music":2}},"coins":48000},"bas":"free","once":520,"nk":130,"bot":true,"hiz":7,"tohum":11},
+{"ad":"mola","bars":2,"kur":{"shop":{"loc":3,"up":{"seat":2,"chef":1}}},"bas":"free","once":240,"kare_js":"f=>{if(f==28){const b=document.getElementById('back').getBoundingClientRect();__dokun(b.x+b.width/2,b.y+b.height/2)}if(f==32)__O.mola(true)}","nk":130,"bot":true,"tohum":9},
+{"ad":"son","bars":2.5,"kur":{"lv":41,"coins":21400,"best":212},"bas":"home:free","nk":160}
+]
