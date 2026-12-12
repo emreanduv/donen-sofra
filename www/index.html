@@ -320,12 +320,12 @@ setInterval(save,1500);addEventListener('visibilitychange',()=>{if(document.hidd
 const PID='com.anduv.donensofra.tamsurum',FREE_LV=3;let NATIVE=false,PRICE='1,99 $';
 const full=()=>!NATIVE||st.get('full',false);
 function setFull(){if(st.get('full',false))return;st.set('full',true);$('pMsg').textContent=t('pOk');setTimeout(()=>{$('pay').classList.add('hide');if(!G)home()},900)}
-function storeInit(){const C=window.CdvPurchase;if(!C||NATIVE)return;NATIVE=true;const{store,ProductType,Platform}=C;
- try{store.register([{id:PID,type:ProductType.NON_CONSUMABLE,platform:Platform.APPLE_APPSTORE}]);
+function storeInit(){const C=window.CdvPurchase;if(!C||NATIVE)return;NATIVE=true;const{store,ProductType,Platform}=C;const PF=(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android')?Platform.GOOGLE_PLAY:Platform.APPLE_APPSTORE;
+ try{store.register([{id:PID,type:ProductType.NON_CONSUMABLE,platform:PF}]);
   store.when().productUpdated(p=>{if(p.id!==PID)return;if(p.pricing&&p.pricing.price)PRICE=p.pricing.price;if(p.owned)setFull();payUI()})
    .approved(tr=>{if(tr.products.some(x=>x.id===PID))setFull();tr.finish()});
   store.error(e=>{$('pMsg').textContent=t('pErr')});
-  store.initialize([Platform.APPLE_APPSTORE]).then(()=>{const p=store.get(PID);if(p&&p.owned)setFull()})}catch(e){}}
+  store.initialize([PF]).then(()=>{const p=store.get(PID);if(p&&p.owned)setFull()})}catch(e){}}
 document.addEventListener('deviceready',storeInit);setTimeout(storeInit,1500);
 function payUI(){$('pT').textContent=t('pT');$('pD').textContent=t('pD');$('pF').innerHTML='';t('pF').forEach(x=>{const li=document.createElement('li');li.textContent=x;$('pF').append(li)});
  $('pBuy').textContent=t('buy')+' · '+PRICE;$('pRes').textContent=t('res');$('pNo').textContent=t('no')}

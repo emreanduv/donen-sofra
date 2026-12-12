@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Capacitor Android projesini oyuna göre ayarlar: ikon, dikey ekran, imza, sürüm, ekran uyanık, ses koruyucu.
+set -euo pipefail
+bash araclar/tanimsiz-denetimi.sh www || { echo "::error::Tanımsız isim var"; exit 1; }
+A=android/app; M=$A/src/main
+# İkon (her yoğunluk, kare ve yuvarlak)
+python3 - <<'PY'
+from PIL import Image, ImageDraw
+import os,shutil
+src=Image.open("resources/icon-1024.png").convert("RGBA")
+R="android/app/src/main/res"
+shutil.rmtree(f"{R}/mipmap-anydpi-v26",ignore_errors=True)
+for d,s in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
+    os.makedirs(f"{R}/mipmap-{d}",exist_ok=True)
+    for f in os.listdir(f"{R}/mipmap-{d}"): os.remove(f"{R}/mipmap-{d}/{f}")
+    im=src.resize((s,s),Image.LANCZOS); im.save(f"{R}/mipmap-{d}/ic_launcher.png")
+    m=Image.new("L",(s,s),0); ImageDraw.Draw(m).ellipse((0,0,s-1,s-1),fill=255)
+    r=im.copy(); r.putalpha(m); r.save(f"{R}/mipmap-{d}/ic_launcher_round.png")
+print("✓ ikonlar")
+PY
+# Dikey ekran
+sed -i 's/android:name=".MainActivity"/android:name=".MainActivity"\n            android:screenOrientation="portrait"/' $M/AndroidManifest.xml
+grep -q 'allowBackup="true"' $M/AndroidManifest.xml
+# İmza + sürüm
+python3 - <<'PY'
+p="android/app/build.gradle";s=open(p).read()
+s=s.replace('versionCode 1','versionCode((System.getenv("VERSION_CODE") ?: "1") as Integer)')
+s=s.replace('versionName "1.0"','versionName(System.getenv("VERSION_NAME") ?: "1.0")')
+sign='''    signingConfigs {
+        release {
+            if (System.getenv("ANDROID_KEYSTORE_PATH")) {
+                storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {'''
+s=s.replace("    buildTypes {",sign,1)
+s=s.replace("        release {\n            minifyEnabled false","        release {\n            if (System.getenv(\"ANDROID_KEYSTORE_PATH\")) { signingConfig signingConfigs.release }\n            minifyEnabled false",1)
+assert 'VERSION_CODE' in s and 'signingConfig signingConfigs.release' in s, s
+open(p,"w").write(s)
+PY
+# Ekran uyanık + ses koruyucu
+J=$(find $M/java -name MainActivity.java)
+cat > "$J" <<'JAVA'
+package com.anduv.donensofra;
+
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    // Ekran uyanık kalsın (G75)
+    @Override
+    public void onCreate(android.os.Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+    // Ses koruyucu (G90): uygulamaya dönünce web sesini uyandır
+    @Override
+    public void onResume() {
+        super.onResume();
+        try {
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                final android.webkit.WebView w = getBridge().getWebView();
+                w.onResume();
+                w.resumeTimers();
+                w.postDelayed(() -> w.evaluateJavascript("window.sesKurtar&&window.sesKurtar()", null), 250);
+                w.postDelayed(() -> w.evaluateJavascript("window.sesKurtar&&window.sesKurtar()", null), 1000);
+            }
+        } catch (Exception e) { }
+    }
+}
+JAVA
+grep -q 'window.sesKurtar' "$J" && grep -q FLAG_KEEP_SCREEN_ON "$J" || { echo "::error::Ses koruyucu / ekran uyanık eksik"; exit 1; }
+echo "✓ Android ayarlandı"
