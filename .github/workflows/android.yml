@@ -37,11 +37,19 @@ jobs:
           if [ -z "$KS" ]; then echo "::error::ANDROID_KEYSTORE_B64 gizli ayarı yok (Emre ekleyecek)"; exit 1; fi
           printf '%s' "$KS" | base64 -d > $RUNNER_TEMP/upload.jks
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV
+      - name: Anahtar şifresini doğrula
+        env: { PW: "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" }
+        run: |
+          # Yapıştırırken gelen boşluk, satır sonu, "Şifre:" gibi etiketleri ayıkla (şifrenin kendisi yazdırılmaz)
+          P=$(printf '%s' "$PW" | tr -d '\r' | head -n1 | sed -E 's/^[^:]*: *//; s/^[[:space:]]+//; s/[[:space:]]+$//')
+          echo "::add-mask::$P"
+          echo "Şifre uzunluğu: ${#P} (beklenen 32), ham uzunluk: ${#PW}"
+          keytool -list -keystore $RUNNER_TEMP/upload.jks -storepass "$P" -alias donensofra >/dev/null || { echo "::error::Şifre anahtarla eşleşmiyor: ANDROID_KEYSTORE_PASSWORD yalnız SIFRE-OKU.txt'deki 32 karakterlik şifre olmalı"; exit 1; }
+          { echo "ANDROID_KEYSTORE_PASSWORD<<SIFRE_SONU"; echo "$P"; echo "SIFRE_SONU"; } >> $GITHUB_ENV
       - name: AAB derle
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: donensofra
         run: |
           export VERSION_NAME=$(cat ../store/SURUM)
