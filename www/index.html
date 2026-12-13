@@ -268,7 +268,8 @@ const SK=['#f8d7bd','#eebd95','#d39a6e','#a86b45','#7a4a2e'],HA=['#2a1a12','#5a3
 const look=()=>({sk:SK[R(0,4)],ha:HA[R(0,5)],sh:SH[R(0,6)],st:R(0,4),fl:Math.random()<.35,ey:['#3b2a1a','#2d6a8f','#3f7a3a'][R(0,2)]});
 function runs(list){const by={};list.forEach(k=>by[k]=(by[k]||0)+1);const out=[];for(const k in by){let n=by[k];while(n>0){const s=Math.min(n,R(1,3));out.push(Array(s).fill(+k));n-=s}}return shuffle(out)}
 function deal(cs,rs){rs.forEach(r=>{let mn=1e9,pick=[];cs.forEach((c,i)=>{if(c.length<mn){mn=c.length;pick=[i]}else if(c.length===mn)pick.push(i)});cs[pick[R(0,pick.length-1)]].push(...r)})}
-const capEk=()=>has('cap')?Math.round(4+8*(1-Math.pow(.75,lv('cap')-1))):0;
+const CAP_MAX=8,capEk=()=>has('cap')?4+2*(Math.min(lv('cap'),CAP_MAX)-1):0;
+const bS=()=>Math.min(beltS,L/Math.max(40,G?G.cap:40)*1.3);
 const bantCap=(mode,level)=>(mode==='car'?Math.max(26,Math.round(39-level*.7)):34)+capEk();
 function newGame(mode,level){
  const car=mode==='car',nT=car?Math.min(4+Math.floor((level-1)/2),12):7,cap=bantCap(mode,level);
@@ -291,7 +292,7 @@ const LOC=[{tr:'Üsküdar · Arka sokak',en:'Üsküdar · Back street',dtr:'Alt�
  {tr:'Nişantaşı',en:'Nişantaşı',dtr:'Rezervasyonla girilen, ünlülerin sevdiği lüks bir mekân.',den:'Reservation-only luxury loved by celebrities.',p:100000,m:1.75},
  {tr:'Boğaz · Tarihi yalı',en:'Bosphorus · Historic waterside mansion',dtr:'Rotanın zirvesi: denize sıfır, efsane bir sofra.',den:'The summit: a legendary table right on the water.',p:220000,m:2}];
 const UPS=[{id:'seat',tr:'Ek sandalye: tezgâha bir misafir daha oturur',en:'Extra seat: one more guest at the counter',p:8000,max:2},{id:'speed',tr:'Hızlı bant motoru: bant her seviyede biraz daha hızlı döner',en:'Faster belt motor: the belt spins a bit faster every level',p:5000},
- {id:'cap',tr:'Geniş bant: banda daha çok tabak sığar',en:'Wider belt: more plates fit on the belt',p:2500},
+ {id:'cap',tr:'Geniş bant: banda daha çok tabak sığar',en:'Wider belt: more plates fit on the belt',p:2500,max:8},
  {id:'chef',tr:'Şef yardımcısı: müşteriler daha sabırlı',en:'Sous-chef: guests are more patient',p:4000},
  {id:'plates',tr:'Altın yaldızlı tabaklar: her seviye +%10 kazanç',en:'Gilded plates: +10% earnings per level',p:7000},
  {id:'music',tr:'Mr. Anduv! FM ses sistemi: bahşiş daha kolay',en:'Mr. Anduv! FM sound system: tips come easier',p:10000},
@@ -460,10 +461,10 @@ function render(){
  G.seats.forEach((c,i)=>{if(c&&SEAT[i].top)drawCust(c,SEAT[i].x,SEAT[i].y,hr)});
  drawBelt();
  G.slots.forEach((it,i)=>{if(!it)return;const[x,y]=P(slotD(i,G.off));
-  if(it.fly){const k=Math.max(0,it.fly.t),e=k*k*(3-2*k);sushi(it.type,it.fly.x0+(x-it.fly.x0)*e,it.fly.y0+(y-it.fly.y0)*e-Math.sin(PI*k)*50,itemS+(beltS-itemS)*e)}
-  else{plate(it.type,x,y,beltS);sushi(it.type,x,y-beltS*.05,beltS)}});
+  if(it.fly){const k=Math.max(0,it.fly.t),e=k*k*(3-2*k);sushi(it.type,it.fly.x0+(x-it.fly.x0)*e,it.fly.y0+(y-it.fly.y0)*e-Math.sin(PI*k)*50,itemS+(bS()-itemS)*e)}
+  else{plate(it.type,x,y,bS());sushi(it.type,x,y-bS()*.05,bS())}});
  G.seats.forEach((c,i)=>{if(c&&!SEAT[i].top)drawCust(c,SEAT[i].x,SEAT[i].y,hr)});
- G.fly.forEach(f=>{const S=SEAT[f.s],k=f.t;sushi(f.k,f.x0+(S.x-f.x0)*k,f.y0+(S.y+hr*.4-f.y0)*k-Math.sin(PI*k)*30,beltS*(1-k*.6))});
+ G.fly.forEach(f=>{const S=SEAT[f.s],k=f.t;sushi(f.k,f.x0+(S.x-f.x0)*k,f.y0+(S.y+hr*.4-f.y0)*k-Math.sin(PI*k)*30,bS()*(1-k*.6))});
  const occ=G.slots.filter(Boolean).length,ra=occ/G.cap;if(ra>=.7&&!G.over)REH.goster('bant');
  X.fillStyle='#4a2a14';rr(X,bar.x,bar.y,bar.w,bar.h,13);X.fill();
  X.fillStyle=lg(X,0,bar.y,0,bar.y+bar.h,ra<.6?['#8be07a','#3f9e34']:ra<.85?['#ffd66b','#e0a100']:['#ff7b6b','#c72a20']);
