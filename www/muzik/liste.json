@@ -1,0 +1,451 @@
+{
+"uzak": "https://emreanduv.github.io/muzik/",
+"parcalar": [
+{
+"d": "parca/anatolian-funk-groove.m4a",
+"ad": "Anatolian Funk Groove"
+},
+{
+"d": "parca/don-bana-ey-ruzgar.m4a",
+"ad": "Dön Bana Ey Rüzgar"
+}
+],
+"uzakParcalar": [
+{
+"d": "karar-senin.m4a",
+"ad": "Karar Senin"
+},
+{
+"d": "soru-sorma.m4a",
+"ad": "Soru Sorma"
+},
+{
+"d": "kadim-ritim.m4a",
+"ad": "Kadim Ritim"
+},
+{
+"d": "birak-bu-ayaklari.m4a",
+"ad": "Bırak Bu Ayakları"
+},
+{
+"d": "leylim-leylalim.m4a",
+"ad": "Leylim Leylalım"
+},
+{
+"d": "islak-sokaklar.m4a",
+"ad": "Islak Sokaklar"
+},
+{
+"d": "kalbinin-ritmi.m4a",
+"ad": "Kalbinin Ritmi"
+},
+{
+"d": "dilsiz-col.m4a",
+"ad": "Dilsiz Çöl"
+},
+{
+"d": "sehir-yaniyor.m4a",
+"ad": "Şehir Yanıyor"
+},
+{
+"d": "sevda-suyundan.m4a",
+"ad": "Sevda Suyundan"
+},
+{
+"d": "koca-bigudiler.m4a",
+"ad": "Koca Bigudiler"
+},
+{
+"d": "yangin-yeri.m4a",
+"ad": "Yangın Yeri"
+},
+{
+"d": "oyna-canim-oyna.m4a",
+"ad": "Oyna Canım Oyna"
+},
+{
+"d": "hadi-baska-kapiya.m4a",
+"ad": "Hadi Başka Kapıya"
+},
+{
+"d": "evrese-yollari-dar.m4a",
+"ad": "Evreşe Yolları Dar"
+},
+{
+"d": "bu-gece-bizim.m4a",
+"ad": "Bu Gece Bizim"
+},
+{
+"d": "deli-olurum.m4a",
+"ad": "Deli Olurum"
+},
+{
+"d": "goz-hapsindesin.m4a",
+"ad": "Göz Hapsindesin"
+},
+{
+"d": "aklin-nerede.m4a",
+"ad": "Aklın Nerede"
+},
+{
+"d": "beneath-the-taurus-sun.m4a",
+"ad": "Beneath the Taurus Sun"
+},
+{
+"d": "bazaar-mirage.m4a",
+"ad": "Bazaar Mirage"
+},
+{
+"d": "seven-winding-strings.m4a",
+"ad": "Seven Winding Strings"
+},
+{
+"d": "nightfall-over-the-golden-horn.m4a",
+"ad": "Nightfall Over the Golden Horn"
+},
+{
+"d": "dunya-kendi-ekseninde.m4a",
+"ad": "Dünya Kendi Ekseninde"
+},
+{
+"d": "soru-sorma-alternatif-versiyon.m4a",
+"ad": "Soru Sorma (Alternatif Versiyon)"
+},
+{
+"d": "son-kez-saril.m4a",
+"ad": "Son Kez Sarıl"
+},
+{
+"d": "yansin-dunyamiz.m4a",
+"ad": "Yansın Dünyamız"
+},
+{
+"d": "geceyi-calan-melodi.m4a",
+"ad": "Geceyi Çalan Melodi"
+},
+{
+"d": "mechul-limanda-bekleyis.m4a",
+"ad": "Meçhul Limanda Bekleyiş"
+},
+{
+"d": "bambaska-bir-gozle.m4a",
+"ad": "Bambaşka Bir Gözle"
+},
+{
+"d": "oyunun-kurali.m4a",
+"ad": "Oyunun Kuralı"
+},
+{
+"d": "aksamin-golgeleri.m4a",
+"ad": "Akşamın Gölgeleri"
+},
+{
+"d": "gozlerin-bir-yangin-yeri.m4a",
+"ad": "Gözlerin Bir Yangın Yeri"
+},
+{
+"d": "vur-sazin-teline.m4a",
+"ad": "Vur Sazın Teline"
+},
+{
+"d": "bitmeyen-soz.m4a",
+"ad": "Bitmeyen Söz"
+},
+{
+"d": "bastan-kuruldum.m4a",
+"ad": "Baştan Kuruldum"
+},
+{
+"d": "gonul-ferman-dinlemiyor.m4a",
+"ad": "Gönül Ferman Dinlemiyor"
+},
+{
+"d": "tastan-yollar-alternatif-versiyon.m4a",
+"ad": "Taştan Yollar (Alternatif Versiyon)"
+},
+{
+"d": "ac-yolu.m4a",
+"ad": "Aç Yolu"
+},
+{
+"d": "bitmez-bu-dans.m4a",
+"ad": "Bitmez Bu Dans"
+},
+{
+"d": "bu-gece-bizim-alternatif-versiyon.m4a",
+"ad": "Bu Gece Bizim (Alternatif Versiyon)"
+},
+{
+"d": "sonmeyen-ates.m4a",
+"ad": "Sönmeyen Ateş"
+},
+{
+"d": "deli-hava.m4a",
+"ad": "Deli Hava"
+},
+{
+"d": "dunya-dursun.m4a",
+"ad": "Dünya Dursun"
+},
+{
+"d": "gonlum-genis.m4a",
+"ad": "Gönlüm Geniş"
+},
+{
+"d": "don-bana-bu-gece.m4a",
+"ad": "Dön Bana Bu Gece"
+},
+{
+"d": "sokaklarda-ucar.m4a",
+"ad": "Sokaklarda Uçar"
+},
+{
+"d": "akiyor-askin.m4a",
+"ad": "Akıyor Aşkın"
+},
+{
+"d": "karabasan.m4a",
+"ad": "Karabasan"
+},
+{
+"d": "ara-beni-gece-yarisi.m4a",
+"ad": "Ara Beni Gece Yarısı"
+},
+{
+"d": "bize-kalsin.m4a",
+"ad": "Bize Kalsın"
+},
+{
+"d": "bu-gece-bir-baska.m4a",
+"ad": "Bu Gece Bir Başka"
+},
+{
+"d": "dar-sokakta-dans.m4a",
+"ad": "Dar Sokakta Dans"
+},
+{
+"d": "kumsalda-kalan-izler.m4a",
+"ad": "Kumsalda Kalan İzler"
+},
+{
+"d": "kurali-ben-yazarim.m4a",
+"ad": "Kuralı Ben Yazarım"
+},
+{
+"d": "midnight-on-the-bosphorus.m4a",
+"ad": "Midnight on the Bosphorus"
+},
+{
+"d": "plak-donuyor.m4a",
+"ad": "Plak Dönüyor"
+},
+{
+"d": "ayip-oluyor.m4a",
+"ad": "Ayıp Oluyor"
+},
+{
+"d": "seven-hills-sunset.m4a",
+"ad": "Seven Hills Sunset"
+},
+{
+"d": "halic-te-altin-safak.m4a",
+"ad": "Haliç'te Altın Şafak"
+},
+{
+"d": "karanlik-kollar.m4a",
+"ad": "Karanlık Kollar"
+},
+{
+"d": "ruzgarda-kayboldum.m4a",
+"ad": "Rüzgarda Kayboldum"
+},
+{
+"d": "istanbul-after-dark.m4a",
+"ad": "Istanbul After Dark"
+},
+{
+"d": "aska-yelken-acalim.m4a",
+"ad": "Aşka Yelken Açalım"
+},
+{
+"d": "saril-bana-vefasiz.m4a",
+"ad": "Sarıl Bana Vefasız"
+},
+{
+"d": "seven-hills-of-gold.m4a",
+"ad": "Seven Hills of Gold"
+},
+{
+"d": "ayni-ruzgarda.m4a",
+"ad": "Aynı Rüzgarda"
+},
+{
+"d": "askin-ritmi.m4a",
+"ad": "Aşkın Ritmi"
+},
+{
+"d": "ankara-nightshade.m4a",
+"ad": "Ankara Nightshade"
+},
+{
+"d": "kirik-aynada-sari-isik.m4a",
+"ad": "Kırık Aynada Sarı Işık"
+},
+{
+"d": "gonlun-ferman.m4a",
+"ad": "Gönlün Ferman"
+},
+{
+"d": "wild-heart-ritual.m4a",
+"ad": "Wild Heart Ritual"
+},
+{
+"d": "midnight-in-istanbul.m4a",
+"ad": "Midnight in Istanbul"
+},
+{
+"d": "yarim-kalmis-bir-hikaye.m4a",
+"ad": "Yarım Kalmış Bir Hikaye"
+},
+{
+"d": "sehir-uyurken.m4a",
+"ad": "Şehir Uyurken"
+},
+{
+"d": "seven-hills-swagger.m4a",
+"ad": "Seven Hills Swagger"
+},
+{
+"d": "golden-horn-pursuit.m4a",
+"ad": "Golden Horn Pursuit"
+},
+{
+"d": "midnight-ferry.m4a",
+"ad": "Midnight Ferry"
+},
+{
+"d": "galata-after-midnight.m4a",
+"ad": "Galata After Midnight"
+},
+{
+"d": "velvet-midnight.m4a",
+"ad": "Velvet Midnight"
+},
+{
+"d": "midnight-bazaar.m4a",
+"ad": "Midnight Bazaar"
+},
+{
+"d": "grand-bazaar-groove.m4a",
+"ad": "Grand Bazaar Groove"
+},
+{
+"d": "floges-sto-vlemma.m4a",
+"ad": "Φλόγες στο Βλέμμα"
+},
+{
+"d": "nychtes-tou-aigaiou.m4a",
+"ad": "Νύχτες του Αιγαίου"
+},
+{
+"d": "sustu-daglar.m4a",
+"ad": "Sustu Dağlar"
+},
+{
+"d": "suskun-duvarlar.m4a",
+"ad": "Suskun Duvarlar"
+},
+{
+"d": "yanaklarin-mercan.m4a",
+"ad": "Yanakların Mercan"
+},
+{
+"d": "sonmeyen-mesale.m4a",
+"ad": "Sönmeyen Meşale"
+},
+{
+"d": "el-ele-omuz-omuza.m4a",
+"ad": "El Ele Omuz Omuza"
+},
+{
+"d": "eski-meydanda-don.m4a",
+"ad": "Eski Meydanda Dön"
+},
+{
+"d": "ayni-meydan.m4a",
+"ad": "Aynı Meydan"
+},
+{
+"d": "bir-adim-sen-bir-adim-ben.m4a",
+"ad": "Bir Adım Sen, Bir Adım Ben"
+},
+{
+"d": "donup-duralim.m4a",
+"ad": "Dönüp Duralım"
+},
+{
+"d": "kokum-yerde-aklim-gokte.m4a",
+"ad": "Köküm Yerde Aklım Gökte"
+},
+{
+"d": "beni-boyle-birakma.m4a",
+"ad": "Beni Böyle Bırakma"
+},
+{
+"d": "kirik-saat.m4a",
+"ad": "Kırık Saat"
+},
+{
+"d": "saz-and-guitar-duel.m4a",
+"ad": "Saz and Guitar Duel"
+},
+{
+"d": "ritme-teslim-ol.m4a",
+"ad": "Ritme Teslim Ol"
+},
+{
+"d": "adini-koyalim-bu-gecenin.m4a",
+"ad": "Adını Koyalım Bu Gecenin"
+},
+{
+"d": "coz-dugumu.m4a",
+"ad": "Çöz Düğümü"
+},
+{
+"d": "yaniyor-buralar.m4a",
+"ad": "Yanıyor Buralar"
+},
+{
+"d": "kacisin-yok-bu-defa.m4a",
+"ad": "Kaçışın Yok Bu Defa"
+},
+{
+"d": "dertler-savrulsun.m4a",
+"ad": "Dertler Savrulsun"
+},
+{
+"d": "mavi-mendil.m4a",
+"ad": "Mavi Mendil"
+},
+{
+"d": "don-hele.m4a",
+"ad": "Dön Hele"
+},
+{
+"d": "gonul-kapida.m4a",
+"ad": "Gönül Kapıda"
+},
+{
+"d": "gul-gul-aman-olurum.m4a",
+"ad": "Gül Gül Aman Ölürüm"
+},
+{
+"d": "toprak-canlanir.m4a",
+"ad": "Toprak Canlanır"
+},
+{
+"d": "eski-cinar.m4a",
+"ad": "Eski Çınar"
+}
+]
+}
