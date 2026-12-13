@@ -220,7 +220,7 @@ for(let k=0;k<16;k++)ld('s'+k);for(let k=0;k<8;k++){ld('c'+k+'n');ld('c'+k+'e')}
 function sushi(k,x,y,s){const im=IM['s'+k];if(im){const w=s*1.12,h=w*im.height/im.width,hh=Math.min(h,s*.92),ww=hh*im.width/im.height;X.fillStyle='rgba(60,25,5,.22)';el(X,x,y+hh*.42,ww*.42,ww*.1);X.fill();X.drawImage(im,x-ww/2,y-hh*.55,ww,hh);return}const D=s*1.2;X.drawImage(SPR[k%8],x-D/2,y-D*.525,D,D)}
 const PL=['#e0393e','#2f7fd1','#f2a922','#3faa5a','#9b59b6','#ff7aa8','#20a8a0','#ef6c2f','#7a4a2a','#e8743b','#2f9e6e','#c9a227','#b5562b','#8fb3d9','#d64f6b','#7cc46a'];
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-function plate(k,x,y,s){X.fillStyle='rgba(40,30,30,.25)';el(X,x,y+s*.3,s*.6,s*.24);X.fill();X.fillStyle=has('plates')?lg(X,x-s*.6,0,x+s*.6,0,['#b8862b','#ffe08a','#b8862b']):PL[k];el(X,x,y+s*.24,s*.6,s*.24);X.fill();X.fillStyle=lg(X,0,y+s*.05,0,y+s*.4,['#ffffff','#e6e9ee']);el(X,x,y+s*.22,s*.47,s*.17);X.fill();X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=Math.max(.6,s*.035);el(X,x,y+s*.22,s*.53,s*.20);X.stroke();X.strokeStyle='rgba(70,55,40,.13)';X.lineWidth=Math.max(.5,s*.022);el(X,x,y+s*.23,s*.39,s*.135);X.stroke()}
+function plate(k,x,y,s){X.fillStyle=rg(X,x,y+s*.31,s*.68,['rgba(35,24,18,.38)','rgba(35,24,18,0)']);el(X,x,y+s*.31,s*.68,s*.30);X.fill();X.fillStyle=has('plates')?lg(X,x-s*.6,0,x+s*.6,0,['#b8862b','#ffe08a','#b8862b']):PL[k];el(X,x,y+s*.24,s*.6,s*.24);X.fill();X.fillStyle=lg(X,0,y+s*.05,0,y+s*.4,['#fffdf8','#f4f5f6','#cbd2dc']);el(X,x,y+s*.22,s*.47,s*.17);X.fill();X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=Math.max(.6,s*.035);el(X,x,y+s*.22,s*.53,s*.20);X.stroke();X.strokeStyle='rgba(70,55,40,.13)';X.lineWidth=Math.max(.5,s*.022);el(X,x,y+s*.23,s*.39,s*.135);X.stroke()}
 ['sp1','sp2'].forEach(id=>{$(id).innerHTML=[0,3,6,2,4].map(k=>`<img alt="" src="img/s${k}.webp" style="object-fit:contain">`).join('')});
 
 /* ---------- layout ---------- */
@@ -380,7 +380,7 @@ function end(r){st.set('run',null);G.over=r;const p=G.pts;bank+=p;st.set('coins'
 /* ---------- drawing ---------- */
 const eB=k=>1+2.70158*(k-1)**3+1.70158*(k-1)**2;
 const RED=new Map();function redOf(im){let c=RED.get(im);if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#ff2a1a';g.fillRect(0,0,c.width,c.height);RED.set(im,c);return c}
-function drawCust(c,x,y,r){const L2=c.lk;let a=1,dy=0,sc=1;
+function drawCust(c,x,y,r){const L2=c.lk;let a=1,dy=0,sc=1;if(c.state==='sit'&&!reducedMotion.matches)dy=Math.sin(G.time*2.1+x*.047)*r*.018;
  if(c.state==='in'&&!reducedMotion.matches)sc=Math.max(.01,eB(Math.min(1,c.t/.4)));if(c.eat>0&&!reducedMotion.matches){const chew=Math.sin(Math.PI*Math.min(1,c.eat/.35));dy-=r*.045*chew;sc*=1+.035*chew}
  if(c.state==='done'){const k=Math.min(1,c.t/.8);dy=reducedMotion.matches?0:-k*22;a=1-k*k}
  const ci=IM['c'+L2.id+((c.eat>0||c.state==='done')?'e':'n')];
@@ -438,7 +438,7 @@ function drawBelt(){
  X.fillStyle=lg(X,0,iy+ih*.55,0,iy+ih,['#7a8aa0','#56647a']);X.fillRect(ix,iy+ih*.55,iw,ih*.45);
  X.fillStyle=lg(X,0,iy,0,iy+14,['rgba(0,0,0,.3)','rgba(0,0,0,0)']);X.fillRect(ix,iy,iw,14);
  const ch=IM[G.cheer>0?'chef1':G.sad>0&&IM.chef2?'chef2':'chef0'];
- if(ch){const h=ih*.86,w=h*ch.width/ch.height,b=G.cheer>0?Math.abs(Math.sin(G.time*10))*ih*.03:0;X.drawImage(ch,ix+iw/2-w/2,iy+ih-h+ih*.02-b,w,h)}
+ if(ch){const h=ih*.86,w=h*ch.width/ch.height,b=reducedMotion.matches?0:G.cheer>0?Math.abs(Math.sin(G.time*10))*ih*.03:Math.sin(G.time*2)*ih*.007;X.fillStyle=rg(X,ix+iw/2,iy+ih*.94,Math.max(1,w*.48),['rgba(25,15,12,.35)','rgba(25,15,12,0)']);el(X,ix+iw/2,iy+ih*.94,w*.48,ih*.055);X.fill();X.drawImage(ch,ix+iw/2-w/2,iy+ih-h+ih*.02-b,w,h)}
  else{
  const cx=ix+iw/2,cy=iy+ih*.62,s=Math.min(ih*.3,iw*.17);
  X.fillStyle=lg(X,0,cy,0,cy+s*2,['#2f4a7a','#1d3157']);X.beginPath();X.moveTo(cx-s*1.5,cy+s*2);X.quadraticCurveTo(cx-s*1.45,cy+s*.35,cx,cy+s*.3);X.quadraticCurveTo(cx+s*1.45,cy+s*.35,cx+s*1.5,cy+s*2);X.fill();
@@ -455,7 +455,7 @@ function drawBelt(){
  X.fillStyle='rgba(255,255,255,.5)';X.fillRect(gx+6,gy+3,gw*.35,2.5);}
  X.restore();
  X.save();rr(X,x0,y0,w,h,r);X.lineWidth=m*1.7;X.strokeStyle='#7d8693';X.stroke();X.lineWidth=m*1.45;X.strokeStyle='#b4bcc6';X.stroke();
- X.lineWidth=m*.7;X.strokeStyle='rgba(255,255,255,.22)';X.stroke();
+ X.lineWidth=m*.92;X.strokeStyle=lg(X,0,y0,0,y0+h,['rgba(255,255,255,.62)','rgba(255,255,255,.12)','rgba(255,255,255,.38)']);X.stroke();
  const sp=L/G.cap;X.setLineDash([2.5,sp-2.5]);X.lineDashOffset=-G.off*sp;X.lineWidth=m*1.45;X.strokeStyle='rgba(80,90,105,.45)';X.stroke();
  X.lineDashOffset=-G.off*sp-2.5;X.setLineDash([1.5,sp-1.5]);X.strokeStyle='rgba(255,255,255,.35)';X.stroke();X.restore();
  X.strokeStyle='#f4f6f9';X.lineWidth=3;rr(X,ix-1.5,iy-1.5,iw+3,ih+3,ir+1.5);X.stroke();X.strokeStyle='rgba(60,70,85,.5)';X.lineWidth=1.2;rr(X,ix,iy,iw,ih,ir);X.stroke();
