@@ -148,8 +148,8 @@ function hiss(d,v,fq,dl=0){if(!sfxOn||!aok())return;try{const n=AC.currentTime+d
 /* Gerçek ses efektleri (ElevenLabs Sound Effects, 8 Aralık 2026; ses/*.mp3) */
 const SFXF=['tabak1','tabak2','catal1','para1','para2','kasa1','kasa2','kapi1','mmm1','mmm2'],SB={};let SBctx=null,AMB=null,ABUF=null;
 function sbLoad(){if(!AC||AC.state!=='running'||SBctx===AC)return;SBctx=AC;SFXF.forEach(n=>fetch('ses/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(buf=>{SB[n]={buf,ctx:AC}}).catch(()=>{}))}
-const lastSample=new Map();let activeSamples=0;
-function smp(list,v=.8,dl=0){if(!sfxOn||!aok())return false;const ok=list.filter(n=>SB[n]&&SB[n].ctx===AC);if(!ok.length)return false;if(activeSamples>=14)return true;try{const key=list.join('|'),choices=ok.length>1?ok.filter(n=>n!==lastSample.get(key)):ok,pick=choices[Math.floor(Math.random()*choices.length)];lastSample.set(key,pick);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SB[pick].buf;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=v;s.connect(g).connect(AC.destination);s.start(AC.currentTime+dl);activeSamples++;s.onended=()=>{activeSamples=Math.max(0,activeSamples-1);s.disconnect();g.disconnect()}}catch(e){return false}return true}
+const lastSample=new Map();let activeSamples=0,smpCtx=null;
+function smp(list,v=.8,dl=0){if(!sfxOn||!aok())return false;const ok=list.filter(n=>SB[n]&&SB[n].ctx===AC);if(!ok.length)return false;if(smpCtx!==AC){smpCtx=AC;activeSamples=0}if(activeSamples>=14)return true;try{const key=list.join('|'),choices=ok.length>1?ok.filter(n=>n!==lastSample.get(key)):ok,pick=choices[Math.floor(Math.random()*choices.length)];lastSample.set(key,pick);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SB[pick].buf;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=v;s.connect(g).connect(AC.destination);s.start(AC.currentTime+dl);activeSamples++;const sc=AC;s.onended=()=>{if(smpCtx===sc)activeSamples=Math.max(0,activeSamples-1);s.disconnect();g.disconnect()}}catch(e){return false}return true}
 function ortam(){const on=!!G&&sfxOn&&AC&&AC.state==='running';
  if(!on){if(AMB){try{AMB.g.gain.setTargetAtTime(0,AC.currentTime,.4);const s=AMB.s;setTimeout(()=>{try{s.stop()}catch(e){}},1500)}catch(e){}AMB=null}return}
  if(AMB&&AMB.ctx===AC)return;AMB={ctx:AC,s:null,g:null};const pending=AMB,ctx=AC;
@@ -310,7 +310,7 @@ const pat=c=>(17+c.need*3.8)*(G.mode==='car'?Math.max(.55,1.05-G.level*.015):Mat
 const mood=c=>Math.min(1.2,(c.w||0)/pat(c));
 const slotD=(i,o)=>(((i+o)%G.cap+G.cap)%G.cap)*L/G.cap;
 const crossed=(p,n,s)=>{const sp=((n-p)%L+L)%L,k=((s-p)%L+L)%L;return k>0&&k<=sp};
-function burst(x,y,col,n,heart){if(matchMedia('(prefers-reduced-motion: reduce)').matches)n=Math.min(n,3);n=Math.min(n,Math.max(0,160-G.parts.length));for(let i=0;i<n;i++){const a=Math.random()*PI*2,v=60+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:.9,c:col,h:heart&&i%3===0})}}
+function burst(x,y,col,n,heart){if(!G)return;if(reducedMotion.matches)n=Math.min(n,3);n=Math.min(n,Math.max(0,160-G.parts.length));for(let i=0;i<n;i++){const a=Math.random()*PI*2,v=60+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:.9,c:col,h:heart&&i%3===0})}}
 function update(dt){
  if(!G||G.over||PAUSE||REH.acik)return;G.time+=dt;
  const po=G.off;G.off+=2.6*(1+asy('speed',.6,.82))*dt;
