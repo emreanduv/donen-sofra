@@ -53,3 +53,11 @@ Emre: "Böyle açık kaynaklar varsa bir işe başlamadan önce bunların bir ta
 - Yalnız ürün içinde kullanılabilen (Mixamo, Sonniss GDC, Pixabay): ham dosya public repoya **konmaz**, `mranduv-studio/assets/...` özel deposunda durur, oyuna derlemede işlenmiş haliyle girer.
 - NC (ticari olmayan) ve ND (türetilemez) lisanslar kullanılmaz; lisansı belirsiz varlık girmez.
 - Yeni bir kaynak bulununca önce deftere satır olur; kullanılan her varlık ürünün lisans dosyasına ve Yardım → "Lisanslar ve kaynaklar"a yazılır.
+
+### Ortak çalışma: ChatGPT + Claude (Emre'nin kuralı, 13 Aralık 2026; bütün oyun, uygulama ve projeler)
+ChatGPT ve Claude, Mr. Anduv! Studio'nun ortak geliştirme ekibidir; GitHub ortak hafıza ve koordinasyon merkezidir. Tam protokol: emreanduv/mranduv-studio `AGENTS.md`; bu deponun kökündeki `AGENTS.md` özetidir ve ChatGPT'nin okuduğu dosyadır.
+- Her işe başlamadan önce bu deponun `main`'i, ilgili dalları, açık PR'ları, Issue'ları ve son PR yorumları okunur; ChatGPT'nin son geliştirmeleri kontrol edilir.
+- Görev Issue'da sahiplenilir (`Sorumlu: Claude` / `Sorumlu: ChatGPT`); iş `claude/<konu>` ya da `chatgpt/<konu>` dalında, güncel `main`'den yapılır.
+- Öbür ajanın kodu sessizce ezilmez; hata bulunursa düzeltme ayrı commit olarak eklenir ve PR'a yazılır. İnceleme bu dosyadaki denetimlerle yapılır, çıktısı PR'a yazılır.
+- `main`'e birleştirme, mağaza gönderimi ve PR kapatma Emre'nin açık onayıyla. Oturum biterken Issue/PR'a durum yazılır (dal, commit, test, kalan iş, sonraki adım).
+- Bu `CLAUDE.md`'deki bütün kurallar ChatGPT için de bağlayıcıdır.
