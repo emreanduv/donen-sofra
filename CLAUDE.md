@@ -46,3 +46,10 @@ Emre: "mağazada her zaman en son güncel sürüm olur." Oyuncu App Store'da ve 
 - **Yeni ürün:** App Store'a ilk başvurular tek tek yapılır (4.3 spam kuralı); bu kural yayındaki ve başvurusu yapılmış ürünlerin güncel tutulması içindir.
 - **Kayıt:** yayınlanınca `store/SON-SURUM` güncellenir. Bütün ürünlerin repo sürümü ↔ App Store ↔ Google Play durumu tek tabloda: emreanduv/emreanduv-tamga-yolu `evren/MAGAZA-DURUM.md`. Bu üründe işe başlarken o tablodaki satırına bakılır; mağaza geride kalmışsa önce o kapatılır.
 - Gönderimi Claude yürütür ("Onaydan sonra Emre'ye iş kalmaz"); yasal beyan (App Privacy, içerik derecelendirme), ödeme, şifre ve kimlik doğrulama kilidi Emre'nindir.
+
+### Önce açık kaynak taraması (Emre'nin kuralı, 13 Aralık 2026; bütün oyun, uygulama ve projeler)
+Emre: "Böyle açık kaynaklar varsa bir işe başlamadan önce bunların bir taramasını yap." Bir model, hareket, doku, ses, yazı tipi, ikon ya da veri üretmeden önce Açık Kaynak Defteri okunur: emreanduv/emreanduv-tamga-yolu `evren/KAYNAKLAR.md`. Hazır, lisansı uygun ve kaliteli bir varlık varsa sıfırdan üretilmez; üstüne kendi dokunuşumuz eklenir. Gelişim Defteri G138, HUKUK 16. madde.
+- Public repoya ham konabilir: CC0, CC BY (atıfla), OFL, MIT/BSD/ISC, ODbL (atıfla).
+- Yalnız ürün içinde kullanılabilen (Mixamo, Sonniss GDC, Pixabay): ham dosya public repoya **konmaz**, `mranduv-studio/assets/...` özel deposunda durur, oyuna derlemede işlenmiş haliyle girer.
+- NC (ticari olmayan) ve ND (türetilemez) lisanslar kullanılmaz; lisansı belirsiz varlık girmez.
+- Yeni bir kaynak bulununca önce deftere satır olur; kullanılan her varlık ürünün lisans dosyasına ve Yardım → "Lisanslar ve kaynaklar"a yazılır.
