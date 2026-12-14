@@ -1,5 +1,6 @@
 // MARK: Mr. Anduv! ses koruyucu başı (22 Kas 2026; kaynak: emreanduv/kervan-yolu)
 // Arka plandan (başka uygulama, bildirim, kilit ekranı, arama) dönünce ses geri gelsin.
+// v4 (14 Ara 2026): dışarıda müzik (Spotify, YouTube) çalıyorsa web'e bildirir; oyun müziğini kısar, karışarak çalar.
 // Bildirim tabanlı: sahne (SceneDelegate) yaşam döngüsünde applicationDidBecomeActive çağrılmadığı için.
 import AVFoundation
 import WebKit
@@ -10,11 +11,27 @@ final class SesKoruyucu: NSObject {
         guard !basladi else { return }
         basladi = true
         oturumuAc()
+        webeDisSes()
         let nc = NotificationCenter.default
         nc.addObserver(self, selector: #selector(dondu), name: UIApplication.didBecomeActiveNotification, object: nil)
         nc.addObserver(self, selector: #selector(dondu), name: UIApplication.willEnterForegroundNotification, object: nil)
         nc.addObserver(self, selector: #selector(dondu), name: AVAudioSession.mediaServicesWereResetNotification, object: nil)
         nc.addObserver(self, selector: #selector(kesinti(_:)), name: AVAudioSession.interruptionNotification, object: nil)
+        nc.addObserver(self, selector: #selector(disSesDegisti), name: AVAudioSession.silenceSecondaryAudioHintNotification, object: nil)
+    }
+    // Dışarıda (başka uygulamada) ses çalıyor mu?
+    func disSesVar() -> Bool {
+        let o = AVAudioSession.sharedInstance()
+        return o.isOtherAudioPlaying || o.secondaryAudioShouldBeSilencedHint
+    }
+    @objc func disSesDegisti() { webeDisSes() }
+    func webeDisSes() {
+        for gecikme in [0.0, 0.8, 2.5] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + gecikme) {
+                let v = self.disSesVar() ? "true" : "false"
+                self.webViews().forEach { $0.evaluateJavaScript("window.sesKurtarDisSes&&window.sesKurtarDisSes(\(v))", completionHandler: nil) }
+            }
+        }
     }
     func oturumuAc() {
         let o = AVAudioSession.sharedInstance()
@@ -24,6 +41,7 @@ final class SesKoruyucu: NSObject {
     @objc func dondu() {
         UIApplication.shared.isIdleTimerDisabled = true // ekran uyanık kalsın
         oturumuAc()
+        webeDisSes()
         webeHaberVer()
     }
     @objc func kesinti(_ n: Notification) {
