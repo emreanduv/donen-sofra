@@ -18,9 +18,13 @@ from playwright.sync_api import sync_playwright
 
 kok = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'www')
 s = socket.socket(); s.bind(('', 0)); port = s.getsockname()[1]; s.close()
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port)], cwd=kok,
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '--bind', '127.0.0.1', str(port)], cwd=kok,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-time.sleep(1)
+def _hazir():
+    for _ in range(100):
+        try: socket.create_connection(('127.0.0.1', port), 0.3).close(); return
+        except OSError: time.sleep(0.1)
+_hazir()
 sonuc = []
 
 def kontrol(ad, kosul, ayrinti=''):
@@ -45,7 +49,7 @@ try:
             if kod.startswith('async'): kod = '(' + kod + ')()'
             elif kod.startswith('()=>'): kod = '(' + kod + ')()'
             return pg.evaluate('k=>window.__ev(k)', kod)
-        pg.goto(f'http://localhost:{port}/index.html')
+        pg.goto(f'http://127.0.0.1:{port}/index.html', wait_until='domcontentloaded', timeout=90000)
         pg.wait_for_timeout(2000)
         try: pg.click('#lTR', timeout=3000)
         except Exception: pass
