@@ -15,8 +15,12 @@ from playwright.sync_api import sync_playwright
 
 kok = os.path.abspath(sys.argv[1]); dil = sys.argv[2] if len(sys.argv) > 2 else 'Türkçe'; basla = sys.argv[3] if len(sys.argv) > 3 else ''
 s = socket.socket(); s.bind(('', 0)); port = s.getsockname()[1]; s.close()
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port)], cwd=kok, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-time.sleep(1)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '--bind', '127.0.0.1', str(port)], cwd=kok, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def _hazir():
+    for _ in range(100):
+        try: socket.create_connection(('127.0.0.1', port), 0.3).close(); return
+        except OSError: time.sleep(0.1)
+_hazir()
 ok = True
 try:
     with sync_playwright() as p:
@@ -25,7 +29,7 @@ try:
         hatalar = []; pg.on('pageerror', lambda e: hatalar.append(str(e)))
         pg.add_init_script("""(()=>{window.__ctx=[];for(const n of ['AudioContext','webkitAudioContext']){const O=window[n];if(!O)continue;
           const W=function(o){const c=o?new O(o):new O();window.__ctx.push(c);return c};W.prototype=O.prototype;Object.setPrototypeOf(W,O);window[n]=W}})()""")
-        pg.goto(f'http://localhost:{port}/index.html'); pg.wait_for_timeout(2500)
+        pg.goto(f'http://127.0.0.1:{port}/index.html', wait_until='domcontentloaded', timeout=90000); pg.wait_for_timeout(2500)
         try:
             pg.locator('button:visible', has_text=dil).first.click(timeout=3000)
         except Exception: pass
