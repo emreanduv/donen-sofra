@@ -24,6 +24,16 @@ jobs:
 
       - name: Yayın öncesi kontrol
         run: bash scripts/yayin-kontrol.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Davranış ve ses dönüş denetimleri
+        shell: bash
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python araclar/testler/pr1-denetimi.py
+          python araclar/testler/ses-donus-denetimi.py www
 
       - name: Gizli anahtarları kontrol et
         env:
