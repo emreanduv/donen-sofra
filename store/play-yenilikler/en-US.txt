@@ -1,0 +1,4 @@
+- Wide belt now has 12 levels: more plates on the belt.
+- Shop decor you buy now shows up: lantern, tiles, tulips, sconce and rug, with lighting to match.
+- Play with your own music: when music is playing from another app, the game no longer stops it; the game's music goes quiet and sound effects mix in. Settings > My own music: Automatic or Always.
+- Mr. Anduv! FM updated.

@@ -1,0 +1,4 @@
+- Geniş bant 12 seviyeye çıktı: bantta daha çok tabak.
+- Dükkân süsleri artık görünüyor: fener, çini, lale, aplik ve kilim; mekâna göre ışık.
+- Kendi müziğinle oyna: telefonda başka bir uygulamadan müzik dinlerken oyun onu durdurmaz; oyunun müziği susar, efektler karışarak çalar. Ayarlar > Kendi müziğim: Otomatik ya da Her zaman.
+- Mr. Anduv! FM yenilendi.
