@@ -1,4 +1,1 @@
-- Geniş bant 12 seviyeye çıktı: bantta daha çok tabak.
-- Dükkân süsleri artık görünüyor: fener, çini, lale, aplik ve kilim; mekâna göre ışık.
-- Kendi müziğinle oyna: telefonda başka bir uygulamadan müzik dinlerken oyun onu durdurmaz; oyunun müziği susar, efektler karışarak çalar. Ayarlar > Kendi müziğim: Otomatik ya da Her zaman.
-- Mr. Anduv! FM yenilendi.
+İlk 23 bölüm artık ücretsiz: Tam Sürüm'den önce lokantayı daha uzun işlet. 23'ü çoktan geçtiysen kaldığın yerin üstündeki ilk 23 katına kadar sürersin. Tam Sürüm'ü alanlar için hiçbir şey değişmedi.

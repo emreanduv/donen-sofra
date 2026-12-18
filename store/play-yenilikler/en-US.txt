@@ -1,4 +1,1 @@
-- Wide belt now has 12 levels: more plates on the belt.
-- Shop decor you buy now shows up: lantern, tiles, tulips, sconce and rug, with lighting to match.
-- Play with your own music: when music is playing from another app, the game no longer stops it; the game's music goes quiet and sound effects mix in. Settings > My own music: Automatic or Always.
-- Mr. Anduv! FM updated.
+The first 23 chapters are now free: run the restaurant for longer before the Full Version. If you are already past 23, you can play on to the next multiple of 23. Nothing changes if you already own the Full Version.
