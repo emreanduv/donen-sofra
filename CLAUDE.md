@@ -61,3 +61,9 @@ ChatGPT ve Claude, Mr. Anduv! Studio'nun ortak geliştirme ekibidir; GitHub orta
 - Öbür ajanın kodu sessizce ezilmez; hata bulunursa düzeltme ayrı commit olarak eklenir ve PR'a yazılır. İnceleme bu dosyadaki denetimlerle yapılır, çıktısı PR'a yazılır.
 - `main` yalnız Claude'dadır (Emre, 13 Aralık 2026): ChatGPT dal + PR açar, Claude inceler, denetler, birleştirir (TestFlight derlemesi başlar) ve PR'ı kapatır. Mağaza gönderimi ayrıca Emre'nin onayıyla. Oturum biterken Issue/PR'a durum yazılır (dal, commit, test, kalan iş, sonraki adım).
 - Bu `CLAUDE.md`'deki bütün kurallar ChatGPT için de bağlayıcıdır.
+
+### 23 kuralı: ilk 23 bölüm ücretsiz (Emre'nin kuralı, 19 Aralık 2026; mevcut ve gelecekteki bütün oyun ve uygulamalar)
+Emre: "her oyunumuz 1923 bölüm olduğu için ilk 23 bölüm ücretsiz olsun her oyun ve uygulamamızda." Tam Sürüm kilidinin yeri budur (eski "ilk bölüm sonuna kadar" ve oyuna özel sınırların yerine geçer). Evren kitabı 15. bölüm, Gelişim Defteri G146.
+- **Yeni oyuncu:** ilk 23 bölüm (sefer, maç, gece; oyun neyi sayıyorsa) ücretsiz; 23. bölüm bitince bölüm sonunda kibar Tam Sürüm ekranı ("{n} bölüm ücretsizdi, hepsini bitirdin"); ilerleme kayıtlı kalır.
+- **23'ü geçmiş, satın almamış eski oyuncu:** bulunduğu yerin üstündeki ilk 23 katında durur: 25. bölümdeki 46'da (23 × 2), 50'deki 69'da, 80'deki 92'de. Formül `sinir = 23 * max(1, ceil(h / 23))` (h = ulaşılan en yüksek bölüm); sınır bir kez hesaplanıp kayda yazılır (`sinir23`), sonra büyümez.
+- Ortak çekirdek: emreanduv/emreanduv-tamga-yolu `ortak/tam-surum.js` → `TamSurum.kilitVar(n, h)` ve `TamSurum.sinir(h)`; kendi kilidi olan oyun aynı formülü kullanır. Mağaza ve oyun içi metinler "ilk 23 bölüm ücretsiz" der. Fiyat değişmez: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm). Yaşam Rehberi ve Nutuk Salonu tamamen ücretsizdir.
