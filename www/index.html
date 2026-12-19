@@ -610,7 +610,7 @@ function home(){G=null;PAUSE=false;radyo();$('pau').classList.add('hide');$('bac
  const run=st.get('run',null),bc=$('bCont');bc.classList.toggle('hide',!run);
  if(run)bc.textContent=t('cont')+(run.mode==='car'?` · ${t('lvl')} ${run.level}`:` · ${t('free')}`);
  $('cNow').textContent=t('now')+stop(Math.min(unlocked,1923));
- $('bFull').classList.toggle('hide',full());$('bFull').textContent=t('pT')+' · '+PRICE;
+ $('bFull').classList.toggle('hide',WEBK()||full());$('bFull').textContent=t('pT')+' · '+PRICE;
  setTab(tab);$('home').classList.remove('hide')}
 function start(mode,lv){initAudio();st.set('run',null);newGame(mode,lv||1);$('home').classList.add('hide');$('res').classList.add('hide');$('back').classList.remove('hide');REH.basla(mode)}
 function pickLang(l){initAudio();lang=l;$('langOv').classList.add('hide');home()}
