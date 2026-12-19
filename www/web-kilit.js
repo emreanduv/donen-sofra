@@ -1,11 +1,11 @@
-/* Mr. Anduv! ortak web kilidi (Emre'nin kararı, 19 Aralık 2026; Gelişim Defteri G146 23 kuralının web ayağı).
+/* Mr. Anduv! ortak web kilidi (Emre'nin kararı, 19 Aralık 2026; Gelişim Defteri G146 38 kuralının web ayağı).
    Kendi Tam Sürüm kodu olan oyunlar için (ortak/tam-surum.js kullananlarda bu iş zaten çekirdekte).
-   Başka bilgisayardaki web sürümünde de 23 kuralı geçerlidir; web'de satın alma olmadığından kilit ekranı
+   Başka bilgisayardaki web sürümünde de 38 kuralı geçerlidir; web'de satın alma olmadığından kilit ekranı
    App Store, (yayındaysa) Google Play ve MrAnduvOS bağlantılarını gösterir. MrAnduvOS'ta (yerel sunucunun eklediği
    window.MRANDUVOS işareti), Steam/masaüstü (Electron), Meta Quest ve mağaza uygulamasında bu dosya hiçbir şey yapmaz.
    Tek kaynak: emreanduv-tamga-yolu ortak/web-kilit.js (birebir kopyalanır). Kullanım, oyunun kendi Tam Sürüm kodunda:
      mağaza mı?  -> (eskiKosul || WebKilit.var())
-     panel açılırken: if (WebKilit.var()) { WebKilit.ac({ n: 23, dil: 'tr', ios: '68...', play: 'com.anduv...', sonra: geriDon }); return; }
+     panel açılırken: if (WebKilit.var()) { WebKilit.ac({ n: 38, dil: 'tr', ios: '68...', play: 'com.anduv...', sonra: geriDon }); return; }
    Emre ileride web'i yeniden kilitsiz yapmak isterse: AKTIF = false. */
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
     perde = document.createElement('div'); perde.className = 'wkPerde';
     var k = document.createElement('div'); k.className = 'wkKutu'; k.setAttribute('role', 'dialog'); k.setAttribute('aria-modal', 'true');
     var h = document.createElement('h2'); h.textContent = T.baslik; k.appendChild(h);
-    var p = document.createElement('p'); p.textContent = T.metin.replace('{n}', o.n || 23); k.appendChild(p);
+    var p = document.createElement('p'); p.textContent = T.metin.replace('{n}', o.n || 38); k.appendChild(p);
     var ilk = true;
     var dugme = function (yazi, adres) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = yazi; if (ilk) { b.className = 'wkAna'; ilk = false; }
