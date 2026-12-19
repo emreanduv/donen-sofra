@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8">
+<html lang="tr"><head><meta charset="utf-8"><script src="web-kilit.js"></script>
 <script src="ses-kurtarici.js?v=5"></script>
 <script src="iletisim.js"></script>
 <script src="muzik/mranduv-fm.js"></script>
@@ -399,7 +399,7 @@ setInterval(save,1500);addEventListener('visibilitychange',()=>{if(document.hidd
 const PID='com.anduv.donensofra.tamsurum';
 /* G142 23 kuralı: ilk 23 bölüm ücretsiz; 23'ü geçmiş, satın almamış oyuncuya bir sonraki 23 katında kilit (sınır bir kez kaydedilir) */
 const freeLv=()=>{let s=st.get('sinir23',0);if(!s){s=23*Math.max(1,Math.ceil((unlocked||1)/23));st.set('sinir23',s)}return s};let NATIVE=false,PRICE='1,99 $';
-const full=()=>!NATIVE||st.get('full',false);
+/* web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js) */ const WEBK=()=>!NATIVE&&!!(window.WebKilit&&WebKilit.var()); const full=()=>!(NATIVE||WEBK())||st.get('full',false);
 function setFull(){if(st.get('full',false))return;st.set('full',true);$('pMsg').textContent=t('pOk');setTimeout(()=>{$('pay').classList.add('hide');if(!G)home()},900)}
 function storeInit(){const C=window.CdvPurchase;if(!C||NATIVE)return;NATIVE=true;const{store,ProductType,Platform}=C;const PF=(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android')?Platform.GOOGLE_PLAY:Platform.APPLE_APPSTORE;
  try{store.register([{id:PID,type:ProductType.NON_CONSUMABLE,platform:PF}]);
@@ -410,7 +410,7 @@ function storeInit(){const C=window.CdvPurchase;if(!C||NATIVE)return;NATIVE=true
 document.addEventListener('deviceready',storeInit);setTimeout(storeInit,1500);
 function payUI(){$('pT').textContent=t('pT');$('pD').textContent=t('pD');$('pF').innerHTML='';t('pF').forEach(x=>{const li=document.createElement('li');li.textContent=x;$('pF').append(li)});
  $('pBuy').textContent=t('buy')+' · '+PRICE;$('pRes').textContent=t('res');$('pNo').textContent=t('no')}
-function paywall(){payUI();$('pMsg').textContent='';$('pay').classList.remove('hide')}
+function paywall(){if(WEBK()){WebKilit.ac({n:freeLv(),dil:lang,ios:'6843790198'});return}payUI();$('pMsg').textContent='';$('pay').classList.remove('hide')}
 $('sp3')&&($('sp3').innerHTML=[1,5,7,0,3].map(k=>`<img alt="" src="img/s${k}.webp" style="object-fit:contain">`).join(''));
 $('pBuy').onclick=()=>{initAudio();const C=window.CdvPurchase;if(!C){$('pMsg').textContent=t('pErr');return}const p=C.store.get(PID),o=p&&p.getOffer();if(!o){$('pMsg').textContent=t('pErr');return}$('pMsg').textContent=t('pWait');o.order().then(r=>{if(r&&r.isError)$('pMsg').textContent=r.message||t('pErr');else if(!st.get('full',false))$('pMsg').textContent=''})};
 $('pRes').onclick=()=>{const C=window.CdvPurchase;if(!C){$('pMsg').textContent=t('pErr');return}$('pMsg').textContent=t('pWait');C.store.restorePurchases().then(()=>{const p=C.store.get(PID);if(p&&p.owned)setFull();else $('pMsg').textContent=''})};
