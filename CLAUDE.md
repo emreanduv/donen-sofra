@@ -25,6 +25,14 @@ Dönen Sofra'ya tahta, kaşık, tabak, yemek, para sesi ve şefin sesi; Malazgir
 - **Lisans:** her kaydın kaynağı `sesler/LISANSLAR-SES.md`'de ve Yardım → "Lisanslar ve kaynaklar"da. Kaynaksız ses girmez.
 - **Denetim:** yayından önce oyun baştan sona oynanır ve "sessiz kalan eylem" listesi çıkarılır; boş kalan eylem kalmaz. Örnek uygulamalar: emreanduv/donen-sofra `www/index.html` (`sfx`, `ortam`, `vox`, `musik`), emreanduv/malazgirt-akincilari.
 
+### Ses ayarları: Müzik / Ses efektleri / Konuşmalar ayrı ayrı (Emre'nin kuralı, 19 Aralık 2026; bütün oyun ve uygulamalar, mevcut ve yeni)
+Emre: "bütün oyun ve uygulamalarımızda ayarlara müzik aç kapa, efekt aç kapa, konuşma aç kapa mutlaka olsun… oyun oynarken Spotify dinlemek isteyen ayarlardan müziği kapatır, arkadan Spotify dinler." Kaynak: Malazgirt güncellemesinden sonra arka fon müziği çalmaz oldu (dış müziği kendiliğinden sezme yanlış "Spotify çalıyor" deyip takılıyordu). Gelişim Defteri G150.
+- **Ayarlar'da üç ayrı aç/kapa:** Müzik, Ses efektleri, Konuşmalar (oyunda olmayan satır çıkmaz). Molada da erişilir. Seçim cihazda kalır; "Verilerimi sil" varsayılana (hepsi açık) döndürür.
+- **Müzik kapalı = yalnız oyunun müziği susar** (açılış teması, fon müziği, kendiliğinden açılan Mr. Anduv! FM); efektler ve konuşmalar çalmaya devam eder, oyuncu Spotify'ı dinler. Oyuncunun elle açtığı radyo çalar.
+- **Tek kaynak:** emreanduv/emreanduv-tamga-yolu `ortak/ses-ayar.js` (`SesAyar.kur({ayarSatiri, konusma, muzik, efekt, dil})`, `SesAyar.muzik()/efekt()/konusma()`), `ses-kurtarici.js`'ten hemen sonra yüklenir; birebir kopyalanır. `ornek-ses.js` v3 ve `mranduv-fm.js` v2.4 kendiliğinden uyar. Oyunun kendi ses motoru müzik notalarını `SesAyar.muzik()`, efektleri `SesAyar.efekt()`, replikleri `SesAyar.konusma()` ile sınar.
+- **Dış müziği kendiliğinden sezme varsayılan değil:** `ses-kurtarici.js` v6'da ayar 'el'; iOS yerel kabuğu yalnız `secondaryAudioShouldBeSilencedHint` bildirir. Oyun müziğini yalnız oyuncunun Müzik ayarı susturur.
+- **Denetim:** yayın öncesi kontrol `ses-ayar.js`'in yüklendiğini arar; telefonda Ayarlar'da üç satır görünür, Müzik Kapalı'da fon müziği susar, efektler çalar.
+
 ### Mola ve ana menüye dönüş (Emre'nin kuralı, 9 Aralık 2026; bütün oyun ve uygulamalar, mevcut ve yeni)
 Emre: "pause düğmesiz, ana sayfaya dön düğmesiz piyasaya çıkmayalım." Bu evrenin pazarlık edilmeyen kurallarındandır; eksik olan derleme mağazaya gitmez. Gelişim Defteri G128, evren kitabı 11. bölüm.
 - **Mola düğmesi:** oyun sırasında ekranda her zaman görünür (iki dik çubuk CSS ile ya da `❚❚`; iOS emojiye çevirmesin). Klavyede Esc / P, oyun kolunda Start, klasik kumandada MENÜ aynı molayı açar.
