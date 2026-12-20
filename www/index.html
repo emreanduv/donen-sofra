@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><script src="web-kilit.js"></script>
-<script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script>
+<script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script>
 <script src="iletisim.js"></script>
 <script src="muzik/mranduv-fm.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -597,7 +597,7 @@ $('bSfx').onclick=()=>{togSfx();home()};
 /* Verilerimi sil (KVKK, evren standardı): iki dokunuşla onay; ilerleme, rekor, kasa, dükkan, yarım oyun ve ayarlar silinir.
    Tam Sürüm hak kaydı silinmez (mağazada kayıtlıdır, silinse de geri yüklemeyle döner). */
 var delArm=0;$('bDel').onclick=()=>{initAudio();const b=$('bDel');
- if(delArm&&Date.now()-delArm<4000){const f=st.get('full',false);try{Object.keys(localStorage).filter(k=>k.indexOf('ds_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ if(delArm&&Date.now()-delArm<4000){const f=st.get('full',false);try{Object.keys(localStorage).filter(k=>k.indexOf('ds_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}try{window.GrafikAyar&&GrafikAyar.ayarla('oto')}catch(e){}
   if(f)st.set('full',true);b.textContent=t('delOk');setTimeout(()=>location.reload(),700);return}
  delArm=Date.now();b.textContent=t('delQ');setTimeout(()=>{if(delArm&&Date.now()-delArm>=3900){delArm=0;b.textContent=t('del')}},4000)};
 function home(){G=null;PAUSE=false;radyo();$('pau').classList.add('hide');$('back').classList.add('hide');$('res').classList.add('hide');
@@ -671,6 +671,7 @@ function setAc(){const rows=$('sRows');rows.innerHTML='';
  seg(t('ipucu'),[[1,t('on')],[0,t('off')]],ipucuAcik()?1:0,v=>st.set('ipucu',v));
  seg(t('sfx'),[[1,t('on')],[0,t('off')]],sfxOn?1:0,v=>{if(!!v!==sfxOn)togSfx()});
  seg(t('vox'),[[1,t('on')],[0,t('off')]],voxOn?1:0,v=>{if(!!v!==voxOn)togVox()});
+ if(window.GrafikAyar){GrafikAyar.kur({dil:()=>lang,kendiliginden:false});seg('🖼 '+(lang==='en'?'Graphics':'Grafik'),['oto','dusuk','orta','yuksek'].map(v=>[v,v==='oto'?GrafikAyar.deger('oto'):GrafikAyar.etiket(v)]),GrafikAyar.secim(),v=>GrafikAyar.ayarla(v))}   // G152
  seg(t('theme'),[['sistem',t('thS')],['aydinlik',t('thL')],['koyu',t('thD')]],st.get('tema','aydinlik'),v=>{st.set('tema',v);temaUygula()});
  seg(t('langL'),[['tr','Türkçe'],['en','English']],lang,v=>{lang=v;molaYaz()});
  $('sT').textContent=t('set').replace('⚙ ','');$('sRate').textContent=t('rate');$('sRate').classList.toggle('hide',!YEREL());$('sShare').textContent=t('shareB');$('sFeed').textContent=t('feed');$('sHelp').textContent=t('help');$('sOk').textContent=t('ok');delArm=0;$('bDel').textContent=t('del');
