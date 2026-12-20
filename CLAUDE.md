@@ -33,6 +33,15 @@ Emre: "bütün oyun ve uygulamalarımızda ayarlara müzik aç kapa, efekt aç k
 - **Dış müziği kendiliğinden sezme varsayılan değil:** `ses-kurtarici.js` v6'da ayar 'el'; iOS yerel kabuğu yalnız `secondaryAudioShouldBeSilencedHint` bildirir. Oyun müziğini yalnız oyuncunun Müzik ayarı susturur.
 - **Denetim:** yayın öncesi kontrol `ses-ayar.js`'in yüklendiğini arar; telefonda Ayarlar'da üç satır görünür, Müzik Kapalı'da fon müziği susar, efektler çalar.
 
+### Grafik ayarı: Otomatik / Düşük / Orta / Yüksek (Emre'nin kuralı, 21 Aralık 2026; bütün oyun ve uygulamalar, mevcut ve yeni)
+Emre: "nasıl ki müzik aç kapa efekt aç kapa gibi seçenekler eklediysek mevcut ve gelecekteki tüm oyun ve uygulamalarımıza grafik düşük orta yüksek ve otomatik seçeneklerini de eklemeliyiz mutlaka." G150'nin (ses ayarları) görüntü karşılığıdır. Gelişim Defteri G152.
+- **Ayarlar'da Grafik satırı:** Otomatik / Düşük / Orta / Yüksek. Varsayılan Otomatik; satırda seçilen kademe de görünür ("Otomatik (Orta)"). Seçim cihazda kalır; "Verilerimi sil" Otomatik'e döndürür.
+- **Otomatik:** cihaza bakar (ekran kartı, çekirdek, bellek, telefon/masaüstü: masaüstü Yüksek, iPhone Orta, yazılımla çizim Düşük); oyun sırasında iki kez üst üste 3 sn 40 FPS altına düşerse bir kademe iner (7 gün hatırlanır).
+- **Tek kaynak:** emreanduv/emreanduv-tamga-yolu `ortak/grafik-ayar.js` (`GrafikAyar.kur({dil, kendiliginden})`, `seviye()`, `secim()`, `ayarla(v)`, `dongu()`, `etiket()`, `deger()`, `profil()`, `threeBagla(renderer)`, olay `mranduv-grafik`), `ses-ayar.js`'ten hemen sonra yüklenir; birebir kopyalanır, yayma `ortak/grafik-ayar-yay.py`.
+- **Kendiliğinden işleyen kollar:** piksel oranı sınırı (Düşük 1,5, Orta 2, Yüksek cihazın kendisi), `<html class="grafik-dusuk|orta|yuksek">` (Düşük'te bulanık cam kapanır), Düşük'te 2B tuvalde gölge ve bulanıklık kapanır. Oyun kendi kollarını `profil()` ile ayarlar (gölge, parçacık, efekt, görüş uzaklığı); 3B oyunlarda gölge haritası ve çözünürlük (Kervan Yolu `www/js/grafik.js`, KM3 `ana.gd` `grafik_uygula`).
+- **Satır yeri:** oyunun kendi Ayarlar ekranı varsa satır orada, oyunun çizgisinde (`kendiliginden:false`); yoksa ortak çekirdek satırı ses satırlarının hemen altına kendisi ekler.
+- **Denetim:** yayın öncesi kontrol `grafik-ayar.js`'in yüklendiğini arar; telefonda (390×844, 844×390) Ayarlar'da Grafik satırı görünür, dokununca kademe değişir, oyun takılmadan uyar.
+
 ### Mola ve ana menüye dönüş (Emre'nin kuralı, 9 Aralık 2026; bütün oyun ve uygulamalar, mevcut ve yeni)
 Emre: "pause düğmesiz, ana sayfaya dön düğmesiz piyasaya çıkmayalım." Bu evrenin pazarlık edilmeyen kurallarındandır; eksik olan derleme mağazaya gitmez. Gelişim Defteri G128, evren kitabı 11. bölüm.
 - **Mola düğmesi:** oyun sırasında ekranda her zaman görünür (iki dik çubuk CSS ile ya da `❚❚`; iOS emojiye çevirmesin). Klavyede Esc / P, oyun kolunda Start, klasik kumandada MENÜ aynı molayı açar.
