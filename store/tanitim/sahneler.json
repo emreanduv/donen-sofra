@@ -1,0 +1,115 @@
+[
+{
+"ad": "01-bant",
+"kur": {
+"shop": {
+"loc": 5,
+"up": {
+"seat": 2,
+"plates": 3,
+"decor": 3,
+"speed": 2,
+"cap": 2,
+"chef": 2,
+"music": 2
+}
+},
+"coins": 48000,
+"rhKapali": true
+},
+"bas": "free",
+"once": 260,
+"bot": true,
+"hiz": 7,
+"tohum": 7
+},
+{
+"ad": "02-bahsis",
+"kur": {
+"shop": {
+"loc": 2,
+"up": {
+"seat": 1,
+"chef": 1,
+"music": 2
+}
+},
+"rhKapali": true
+},
+"bas": "free",
+"once": 420,
+"bot": true,
+"tohum": 5
+},
+{
+"ad": "04-rota",
+"kur": {
+"lv": 41,
+"coins": 7400,
+"best": 212,
+"shop": {
+"loc": 1,
+"up": {
+"seat": 1,
+"cap": 2
+}
+},
+"rhKapali": true
+},
+"bas": "home:car"
+},
+{
+"ad": "05-dukkan",
+"kur": {
+"lv": 41,
+"coins": 21400,
+"best": 212,
+"shop": {
+"loc": 1,
+"up": {
+"seat": 1,
+"cap": 2,
+"speed": 1
+}
+},
+"rhKapali": true
+},
+"bas": "home:shop"
+},
+{
+"ad": "06-mola",
+"kur": {
+"rhKapali": true,
+"shop": {
+"loc": 3,
+"up": {
+"seat": 2,
+"chef": 1,
+"decor": 2
+}
+}
+},
+"bas": "free",
+"once": 240,
+"bot": true,
+"tohum": 9,
+"kare_js": "f=>{if(f==0)__O.mola(true)}",
+"son": 12
+},
+{
+"ad": "07-ev",
+"kur": {
+"rhKapali": true,
+"lv": 41,
+"coins": 21400,
+"best": 212,
+"shop": {
+"loc": 5,
+"up": {
+"decor": 3
+}
+}
+},
+"bas": "home:free"
+}
+]
