@@ -1,0 +1,188 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#f8e8cc 0%,#ecd2a6 55%,#d8b37e 100%)",
+  "baslik": "#b8282e",
+  "metin": "#4a2a12",
+  "imza": "#6e4a26",
+  "cerceve": "#fff8ea",
+  "golge": "#8a5a2a",
+  "baslikYazi": "Baloo 2",
+  "metinYazi": "Baloo 2"
+ },
+ "yazi": [
+  [
+   "Baloo 2",
+   800,
+   "www/fonts/baloo-2-latin-800-normal.woff2"
+  ],
+  [
+   "Baloo 2",
+   800,
+   "www/fonts/baloo-2-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Baloo 2",
+   600,
+   "www/fonts/baloo-2-latin-600-normal.woff2"
+  ],
+  [
+   "Baloo 2",
+   600,
+   "www/fonts/baloo-2-latin-ext-600-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "01-bant",
+   "tr": [
+    "Sushi bandında servis yarışı",
+    "Rafa dokun, lezzet banda geçsin, misafir kapsın"
+   ],
+   "en": [
+    "A sushi belt serving race",
+    "Tap a shelf, the dish rides the belt, a guest grabs it"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-01-bant.png",
+     "en": "store/tanitim/ham/iphone-en-01-bant.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/iphone-tr-01-bant.png",
+     "en": "store/tanitim/ham/iphone-en-01-bant.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-01-bant.png",
+     "en": "store/tanitim/ham/play-en-01-bant.png"
+    }
+   }
+  },
+  {
+   "ad": "02-bahsis",
+   "tr": [
+    "Hızlı servise bahşiş",
+    "Doyan misafir yıldız ve bahşiş bırakır"
+   ],
+   "en": [
+    "Fast service, bigger tips",
+    "Happy guests leave stars and tips"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-02-bahsis.png",
+     "en": "store/tanitim/ham/iphone-en-02-bahsis.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/iphone-tr-02-bahsis.png",
+     "en": "store/tanitim/ham/iphone-en-02-bahsis.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-02-bahsis.png",
+     "en": "store/tanitim/ham/play-en-02-bahsis.png"
+    }
+   }
+  },
+  {
+   "ad": "03-dukkan",
+   "tr": [
+    "Dükkânını Boğaz'a kadar büyüt",
+    "Moda, Bebek, Caddebostan ve yalı"
+   ],
+   "en": [
+    "Grow your shop to the Bosphorus",
+    "Moda, Bebek, Caddebostan and a waterside mansion"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-05-dukkan.png",
+     "en": "store/tanitim/ham/iphone-en-05-dukkan.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/iphone-tr-05-dukkan.png",
+     "en": "store/tanitim/ham/iphone-en-05-dukkan.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-05-dukkan.png",
+     "en": "store/tanitim/ham/play-en-05-dukkan.png"
+    }
+   }
+  },
+  {
+   "ad": "04-rota",
+   "tr": [
+    "1923 bölümlük lezzet rotası",
+    "İlk 38 bölüm ücretsiz"
+   ],
+   "en": [
+    "A 1923-level tasting route",
+    "The first 38 levels are free"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-04-rota.png",
+     "en": "store/tanitim/ham/iphone-en-04-rota.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/iphone-tr-04-rota.png",
+     "en": "store/tanitim/ham/iphone-en-04-rota.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-04-rota.png",
+     "en": "store/tanitim/ham/play-en-04-rota.png"
+    }
+   }
+  },
+  {
+   "ad": "05-ev",
+   "tr": [
+    "Serbest modda rekorunu kır",
+    "Bant hiç durmaz, misafirler bitmez"
+   ],
+   "en": [
+    "Beat your record in Free mode",
+    "The belt never stops, the guests never end"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-07-ev.png",
+     "en": "store/tanitim/ham/iphone-en-07-ev.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/iphone-tr-07-ev.png",
+     "en": "store/tanitim/ham/iphone-en-07-ev.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-07-ev.png",
+     "en": "store/tanitim/ham/play-en-07-ev.png"
+    }
+   }
+  },
+  {
+   "ad": "06-mola",
+   "tr": [
+    "Mola her an, hiçbir şey kaybolmaz",
+    "Müzik, efekt ve konuşmalar ayrı ayrı"
+   ],
+   "en": [
+    "Pause anytime, nothing is lost",
+    "Music, effects and voices, each on its own"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-06-mola.png",
+     "en": "store/tanitim/ham/iphone-en-06-mola.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/iphone-tr-06-mola.png",
+     "en": "store/tanitim/ham/iphone-en-06-mola.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-06-mola.png",
+     "en": "store/tanitim/ham/play-en-06-mola.png"
+    }
+   }
+  }
+ ]
+}

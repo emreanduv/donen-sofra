@@ -178,19 +178,23 @@ def store():
     step("Açıklama, anahtar kelimeler, tanıtım metni, destek bağlantısı (TR + EN)",verloc)
     def shots():
         for loc,pre in [("tr","tr"),("en-US","en")]:
-            lid=vl[loc];sets=call("GET",f"/appStoreVersionLocalizations/{lid}/appScreenshotSets")["data"]
-            st_=next((x for x in sets if x["attributes"]["screenshotDisplayType"]=="APP_IPHONE_67"),None)
-            if not st_: st_=call("POST","/appScreenshotSets",{"data":{"type":"appScreenshotSets","attributes":{"screenshotDisplayType":"APP_IPHONE_67"},"relationships":{"appStoreVersionLocalization":{"data":{"type":"appStoreVersionLocalizations","id":lid}}}}})["data"]
+          lid=vl[loc];sets=call("GET",f"/appStoreVersionLocalizations/{lid}/appScreenshotSets")["data"]
+          # iPhone 6.9" ve iPad 13" açıklamalı setler (P19): store/screenshots/, store/screenshots-ipad/
+          for disp,klasor in [("APP_IPHONE_67","store/screenshots"),("APP_IPAD_PRO_3GEN_129","store/screenshots-ipad")]:
+            dosyalar=sorted(glob.glob(f"{klasor}/{pre}_*.png"))
+            if not dosyalar: continue
+            st_=next((x for x in sets if x["attributes"]["screenshotDisplayType"]==disp),None)
+            if not st_: st_=call("POST","/appScreenshotSets",{"data":{"type":"appScreenshotSets","attributes":{"screenshotDisplayType":disp},"relationships":{"appStoreVersionLocalization":{"data":{"type":"appStoreVersionLocalizations","id":lid}}}}})["data"]
             sid=st_["id"]
             for old in call("GET",f"/appScreenshotSets/{sid}/appScreenshots")["data"]: call("DELETE",f"/appScreenshots/{old['id']}")
-            for f in sorted(glob.glob(f"store/screenshots/{pre}_*.png")):
+            for f in dosyalar:
                 b=open(f,"rb").read()
                 r=call("POST","/appScreenshots",{"data":{"type":"appScreenshots","attributes":{"fileName":os.path.basename(f),"fileSize":len(b)},"relationships":{"appScreenshotSet":{"data":{"type":"appScreenshotSets","id":sid}}}}})["data"]
                 for op in r["attributes"]["uploadOperations"]:
                     h={x["name"]:x["value"] for x in op.get("requestHeaders",[])}
                     q=requests.request(op["method"],op["url"],headers=h,data=b[op["offset"]:op["offset"]+op["length"]],timeout=120);q.raise_for_status()
                 call("PATCH",f"/appScreenshots/{r['id']}",{"data":{"type":"appScreenshots","id":r["id"],"attributes":{"uploaded":True,"sourceFileChecksum":hashlib.md5(b).hexdigest()}}})
-    step("Ekran görüntüleri (TR 5 + EN 5)",shots)
+    step("Ekran görüntüleri (iPhone + iPad, TR + EN)",shots)
     def build():
         bs=call("GET",f"/builds?filter[app]={aid}&filter[processingState]=VALID&sort=-uploadedDate&limit=1")["data"]
         if not bs: raise RuntimeError("işlenmiş derleme yok")
