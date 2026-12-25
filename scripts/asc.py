@@ -13,6 +13,8 @@ KEY = open(os.path.join(KDIR, "key.p8")).read()
 KEY_ID = os.environ.get("ASC_KEY_ID", "")
 INTERNAL = [e.strip() for e in os.environ.get("INTERNAL_TESTERS", "").split(",") if e.strip()]
 NAMES = {}
+import re
+def gizle(s): return re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "***", str(s))   # kayıtlar herkese açık: adres yazılmaz
 
 def tok():
     now = int(time.time())
@@ -23,7 +25,7 @@ def call(method, path, body=None, ok=(200, 201, 204)):
     r = requests.request(method, (API[:-3] + path) if path.startswith(("/v2/","/v1/")) else API + path, json=body,
                          headers={"Authorization": f"Bearer {tok()}", "Content-Type": "application/json"}, timeout=60)
     if r.status_code not in ok:
-        raise RuntimeError(f"{method} {path} -> {r.status_code}: {r.text[:600]}")
+        raise RuntimeError(f"{method} {gizle(path)} -> {r.status_code}: {gizle(r.text[:600])}")
     return r.json() if r.text else {}
 
 def gh_env(k, v):
@@ -78,18 +80,18 @@ def testers():
     have = {t["attributes"].get("email", "").lower() for t in call("GET", f"/betaGroups/{gid}/betaTesters?limit=200")["data"]}
     for em in INTERNAL:
         if em.lower() in have:
-            print(f"✓ {em} zaten dahili testçi."); continue
+            print(f"✓ testçi zaten dahili testçi."); continue
         users = call("GET", f"/users?filter[username]={em}")["data"]
         if not users:
             inv = call("GET", f"/userInvitations?filter[email]={em}")["data"]
             if inv:
-                print(f"… {em} ekibe davet edilmiş, daveti kabul etmesi bekleniyor."); continue
+                print(f"… testçi ekibe davet edilmiş, daveti kabul etmesi bekleniyor."); continue
             fn, ln = NAMES.get(em, (em.split("@")[0], "Test"))
             call("POST", "/userInvitations", {"data": {"type": "userInvitations", "attributes": {
                 "email": em, "firstName": fn, "lastName": ln, "roles": ["DEVELOPER"],
                 "allAppsVisible": False, "provisioningAllowed": False},
                 "relationships": {"visibleApps": {"data": [{"type": "apps", "id": aid}]}}}})
-            print(f"✉ {em} App Store Connect ekibine davet edildi (yalnızca bu uygulamayı görür). "
+            print(f"✉ testçi App Store Connect ekibine davet edildi (yalnızca bu uygulamayı görür). "
                   "Davet kabul edilince iş akışını yeniden çalıştırın; dahili testçi olarak eklenecek."); continue
         u = users[0]["attributes"]
         ok = False
@@ -108,7 +110,7 @@ def testers():
                     print(f"  deneme: {str(e)[:160]}")
             if ok: break
             wait_build(aid)
-        print(f"✓ {em} dahili testçi olarak eklendi." if ok else f"::warning::{em} eklenemedi, bir sonraki çalıştırmada tekrar denenecek.")
+        print(f"✓ testçi dahili testçi olarak eklendi." if ok else f"::warning::testçi eklenemedi, bir sonraki çalıştırmada tekrar denenecek.")
 
 def wait_build(aid):
     print("Derlemenin işlenmesi bekleniyor…")
