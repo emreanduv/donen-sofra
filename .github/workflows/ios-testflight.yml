@@ -72,7 +72,7 @@ jobs:
       - name: iOS projesi (Capacitor)
         run: |
           npm ci --no-audit --no-fund
-          npx cap add ios
+          npx cap add ios --packagemanager CocoaPods
           npx cap sync ios
           bash scripts/ios_setup.sh
 
