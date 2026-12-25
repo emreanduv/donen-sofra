@@ -4,14 +4,14 @@
   "private": true,
   "description": "Dönen Sofra — bir Mr. Anduv! yapımıdır.",
   "dependencies": {
-    "@capacitor/core": "^7.4.0",
-    "@capacitor/ios": "^7.4.0",
-    "cordova-plugin-purchase": "^13.12.1",
-    "@capacitor/android": "^7.4.0",
-    "@capacitor/share": "^7.0.4",
-    "@capacitor-community/in-app-review": "^7.1.0"
+    "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/ios": "^8.7.2",
+    "@capacitor/share": "^8.0.4",
+    "cordova-plugin-purchase": "^13.12.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.0"
+    "@capacitor/cli": "^8.7.2"
   }
 }
