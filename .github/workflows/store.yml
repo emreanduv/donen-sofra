@@ -3,6 +3,8 @@ name: App Store hazırlığı
 on:
   workflow_dispatch: {}
 
+permissions:
+  contents: read
 jobs:
   store:
     runs-on: ubuntu-latest
@@ -12,7 +14,7 @@ jobs:
       ASC_KEY_CANDIDATES: ${{ secrets.ASC_KEY_ID || 'DJSHKK6T3P,F2R845WQ26' }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || 'f4943ef8-df6f-42c8-a561-58554097ea35' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Anahtar
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
