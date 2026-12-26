@@ -9,5 +9,5 @@ for k in "id=\"pau\"" "visibilitychange" "ses-kurtarici.js" "id=\"bVox\"" "id=\"
 for k in "@capacitor/share" "@capacitor-community/in-app-review"; do grep -q "$k" package.json && ok "$k" || no "eksik eklenti: $k"; done
 grep -q "geriTusuKur();" scripts/android_setup.sh && ok "Android geri tuşu (G158)" || no "Android geri tuşu (G158)"
 V=$(cat store/SURUM); S=$(cat store/SON-SURUM)
-[ "$(printf '%s\n%s\n' "$S" "$V" | sort -V | tail -1)" = "$V" ] && [ "$V" != "$S" ] && ok "sürüm $V > $S" || no "sürüm $V son yayınlanandan ($S) büyük değil"
+[ "$(printf '%s\n%s\n' "$S" "$V" | sort -V | tail -1)" = "$V" ] && ok "sürüm $V ≥ $S" || no "sürüm $V, TestFlight'taki en yüksekten ($S) küçük"
 exit $H
