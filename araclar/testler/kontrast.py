@@ -198,6 +198,7 @@ def kos(ayar):
           G.served=8;G.pts=1840;G.miss=mod==='free'?2:0;G.stars=[5,4,3];G.hint=balon?0:1;
           if(balon){G.say=balon.map((k,i)=>({s:i%G.seats.length,k,st:4,l:1.2}));G.txt=G.seats.map((c,i)=>({x:SEAT[i].x,y:SEAT[i].y-20,v:'+126',l:1.19}))}
           PAUSE=true;FMAD='Mor Işıklı Yollar';FMT=performance.now()-2000;FM.durum=()=>({mod:'radyo'})})"""
+        ev("PAUSE=true;G.txt.forEach(x=>x.l=1.19)")   # rastgele tutarlar tam belirginken ölçülür
         tuval("servis gerçek oyun", ["/", "Mr. Anduv!"])
         # İngilizcede renk aynı, uzunluk değişir: dekorlu sahneler yalnız Türkçede; yan telefonda tek semt (yerleşim dik telefonla aynı)
         ay = [(l, d) for l in range(6) for d in ((0, 5) if dil == "tr" else (0,))]
@@ -210,10 +211,12 @@ def kos(ayar):
         # herkes aynı anda konuşursa: hiçbir balon örtülmez, sırası gelen her biri okunur
         ev(KUR + "(0,0,6,'car',.2,['angry','leave','thx','late','angry','tip'],.1)")
         # (her replik kendi kimliğiyle izlenir: beklerken silinen de, yarıda kesilen de sayılır; .3 sn arayla gelirler, eski balon kaymışken yenisi binmemeli)
-        d = json.loads(ev("""(()=>{const hep=G.say,iz=new Map(hep.map(q=>[q,{bek:0,gor:0}]));let bin=0;hep.forEach(q=>q.l=2.2);G.say=[];__kayit.izler=[];
-          for(let i=0;i<400&&(i<=30||G.say.length);i++){if(i%6===0&&i<36)G.say.push(hep[i/6]);G.say=G.say.filter(q=>(q.l-=.05)>0);G.txt=[];render();__kayit.kareBitti();
+        d = json.loads(ev("""(()=>{const iz=new Map();let bin=0;__kayit.izler=[];
+          // altısı birden; sonra her koltukta, eskisi kayıp gitmek üzereyken ikinci replik
+          for(const hep of [G.say.map((q,j)=>({...q,g:j*6})),...G.seats.map((_,s)=>[{s,k:'tip',st:5,g:0},{s,k:'thx',st:4,g:38}])]){hep.forEach(q=>{q.l=2.2;q.r=null;iz.set(q,{bek:0,gor:0})});G.say=[];
+          for(let i=0;i<400&&(i<=38||G.say.length);i++){hep.forEach(q=>q.g===i&&G.say.push(q));G.say=G.say.filter(q=>(q.l-=.05)>0);G.txt=[];render();__kayit.kareBitti();
             G.say.forEach(q=>{const z=iz.get(q);if(!q.r)z.bek+=.05;else if(Math.min(q.l*2,(2.2-q.l)*6)>=.95)z.gor+=.05});
-            const v=G.say.filter(q=>q.r).map(q=>[q.r.x,q.r.y-(2.2-q.l)*10,q.r.w]);v.forEach((m,j)=>v.slice(0,j).forEach(n=>{if(m[0]<n[0]+n[2]&&n[0]<m[0]+m[2])bin=Math.max(bin,50-Math.abs(m[1]-n[1]))}))}
+            const v=G.say.filter(q=>q.r).map(q=>[q.r.x,q.r.y-(2.2-q.l)*10,q.r.w]);v.forEach((m,j)=>v.slice(0,j).forEach(n=>{if(m[0]<n[0]+n[2]&&n[0]<m[0]+m[2])bin=Math.max(bin,50-Math.abs(m[1]-n[1]))}))}}
           return JSON.stringify({bin,iz:[...iz].map(([q,z])=>[t(q.k),z.bek,z.gor])})})()"""))
         g = [f'balon okunacak kadar durmadı "{x}" ({s:.2f} sn)' for x, _, s in d["iz"] if s < 1.4]; bek = max(x[1] for x in d["iz"])
         if d["bin"] > 0: g.append(f"balonlar birbirine {d['bin']:.1f} px biniyor")
