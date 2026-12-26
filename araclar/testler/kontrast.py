@@ -15,6 +15,8 @@ from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WWW = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(KOK, "www")
+# Yan telefonda radyoyu susturan kod 1.1.11 ile geldi; önceki sürümde bu sınama atlanır (ekrana yazılır)
+RADYO = tuple(map(int, open(os.path.join(KOK, "store", "SURUM")).read().split()[0].split("."))) >= (1, 1, 11)
 ADRES = "http://oyun.test/"
 OLC = r"""([sec, sart]) => {
   const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4 }; return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]) };
@@ -62,7 +64,7 @@ OLC = r"""([sec, sart]) => {
 }"""
 # Tuval yazıları: fillText'ten hemen önceki pikseller (varsa kontur dahil) harfin 1,5 px çevresinde okunur.
 TUVAL = r"""() => {
-  const cv = document.getElementById('c'), X = cv.getContext('2d'), asil = X.fillText, K = window.__kayit = { acik: false, balon: [], liste: [], izler: [], ortulen: [], gorulen: {} };
+  const cv = document.getElementById('c'), X = cv.getContext('2d'), asil = X.fillText, K = window.__kayit = { acik: false, balon: [], liste: [], izler: [], ortulen: [] };
   const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4 }; return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]) };
   const renk = s => { if (s[0] === '#') return [1,3,5].map(i => parseInt(s.substr(i,2),16)).concat(1); const p = s.match(/[\d.]+/g).map(Number); return [p[0],p[1],p[2],p.length > 3 ? p[3] : 1] };
   const M = document.createElement('canvas'), m = M.getContext('2d', { willReadFrequently: true });
@@ -94,7 +96,7 @@ TUVAL = r"""() => {
     ciz(this, s, x, y, enc);
     if (K.balon.includes(s) && this.globalAlpha > .95) {
       const T = this.getTransform(), g = this.measureText(s).width, z = { s, x: Math.round((x-g/2)*T.a+T.e), y: Math.round((y-8)*T.d+T.f), g: Math.round(g*T.a), h: Math.round(16*T.d) };
-      z.d = X.getImageData(z.x, z.y, z.g, z.h).data; K.gorulen[s] = 1; K.izler.push(z);
+      z.d = X.getImageData(z.x, z.y, z.g, z.h).data; K.izler.push(z);
     }
   };
 }"""
@@ -175,6 +177,16 @@ def kos(ayar):
         if yan:
             KART = ("#dT", "#dD", "#dMenu")
             olc("yan telefon kartı", "#dik", KART, 3); z = ev("G.time"); pg.wait_for_timeout(500); sart("yan telefon", f"G.time==={z}", "kart açıkken oyun işliyor")
+            # radyo: gerçek FM çekirdeği yerine açma/kapama sayan bir vekil; kart açıkken susar, dönünce sürer, oyuncunun kapattığı açılmaz
+            if RADYO:
+                ev("""{window.__fm={mod:'yok',ac:0};FM.hazir=()=>true;FM.durum=()=>({mod:__fm.mod});FM.ac=()=>{__fm.mod='radyo';__fm.ac++};FM.kapat=()=>{__fm.mod='yok'};
+                  SHOP.up.music=1;st.set('muzik','radyo');musOn=true;musik()}""")
+                sart("yan telefon", "DIK&&__fm.ac===0", "kart açıkken radyo başlıyor")
+                cevir(390, 844); sart("dik çevrildi", "!DIK&&__fm.mod==='radyo'", "dönünce radyo sürmüyor")
+                cevir(en, boy); sart("servisten yan çevrildi", "DIK&&__fm.mod==='yok'", "kart açıkken radyo çalıyor")
+                ev("togMus();__fm.ac=0"); cevir(390, 844); pg.wait_for_timeout(1000); sart("dik çevrildi", "!DIK&&!musOn&&__fm.ac===0", "oyuncunun kapattığı müzik dönünce kendiliğinden açılıyor")
+                ev("togMus();mola(true);radyo();__fm.ac=0"); cevir(en, boy); cevir(390, 844); sart("dik çevrildi", "PAUSE&&__fm.ac===0", "moladayken dönünce radyo açılıyor")
+                ev("mola(false);musOn=false;radyo();SHOP.up.music=0;st.set('muzik','piyano')"); cevir(en, boy)
             cevir(390, 844); sart("dik çevrildi", "$('dik').classList.contains('hide')&&W===390&&H===844&&cv.width===585&&getComputedStyle(cv).visibility==='visible'", "yerleşim yenilenmedi")
             z = ev("G.time"); pg.wait_for_timeout(500); sart("dik çevrildi", f"G.time>{z}", "oyun kaldığı yerden sürmüyor")
         for _ in range(6): ev("for(let i=0;i<20;i++)update(.05);tap(cols.x+cols.w*(Math.floor(Math.random()*5)+.5),cols.top+20)")
@@ -197,13 +209,35 @@ def kos(ayar):
                 tuval(f"servis semt{loc} dekor{dekor} {mod}{kol}" + (" balon" if balon else ""), ["Mr. Anduv!", "FM", "2", "/"] + ([BOL, "+126"] + ev(json.dumps(balon) + ".map(t)") if mod == "car" else [IPU, "+"]))
         # herkes aynı anda konuşursa: hiçbir balon örtülmez, sırası gelen her biri okunur
         ev(KUR + "(0,0,6,'car',.2,['angry','leave','thx','late','angry','tip'],.1)")
-        ev("""{__kayit.gorulen={};__kayit.izler=[];for(let i=0;i<180;i++){G.say=G.say.filter(q=>(q.l-=.05)>0);G.txt=[];render();__kayit.kareBitti()}}""")
-        ortu("altı balon birden"); g = pg.evaluate("()=>__kayit.balon.filter(x=>!__kayit.gorulen[x])")
-        if g: yaz("altı balon birden", 0, [f'balon hiç görünmedi "{x}"' for x in g])
+        # (her replik kendi kimliğiyle izlenir: beklerken silinen de, yarıda kesilen de sayılır; .3 sn arayla gelirler, eski balon kaymışken yenisi binmemeli)
+        d = json.loads(ev("""(()=>{const hep=G.say,iz=new Map(hep.map(q=>[q,{bek:0,gor:0}]));let bin=0;hep.forEach(q=>q.l=2.2);G.say=[];__kayit.izler=[];
+          for(let i=0;i<400&&(i<=30||G.say.length);i++){if(i%6===0&&i<36)G.say.push(hep[i/6]);G.say=G.say.filter(q=>(q.l-=.05)>0);G.txt=[];render();__kayit.kareBitti();
+            G.say.forEach(q=>{const z=iz.get(q);if(!q.r)z.bek+=.05;else if(Math.min(q.l*2,(2.2-q.l)*6)>=.95)z.gor+=.05});
+            const v=G.say.filter(q=>q.r).map(q=>[q.r.x,q.r.y-(2.2-q.l)*10,q.r.w]);v.forEach((m,j)=>v.slice(0,j).forEach(n=>{if(m[0]<n[0]+n[2]&&n[0]<m[0]+m[2])bin=Math.max(bin,50-Math.abs(m[1]-n[1]))}))}
+          return JSON.stringify({bin,iz:[...iz].map(([q,z])=>[t(q.k),z.bek,z.gor])})})()"""))
+        g = [f'balon okunacak kadar durmadı "{x}" ({s:.2f} sn)' for x, _, s in d["iz"] if s < 1.4]; bek = max(x[1] for x in d["iz"])
+        if d["bin"] > 0: g.append(f"balonlar birbirine {d['bin']:.1f} px biniyor")
+        if bek > 4.5: g.append(f"replik {bek:.2f} sn bekliyor")
+        if os.environ.get("AYRINTI"): print(tema, dil, en, d, flush=True)
+        ortu("altı balon birden")
+        if g: yaz("altı balon birden", 0, g)
         sart("altı balon birden", "G.say.length===0", "balonlar bitmiyor")
         ev("REH.kapali=()=>false;REH.gor=()=>({});REH.goster('sabir')"); olc("rehber kartı", "#coach", ("#cT", "#cD", "#cOk", "#cSkip"), 4); ev("REH.kuyruk=[];REH.kapat();REH.kapali=()=>true")
         ev("toast(t('skipped'))"); pg.wait_for_timeout(400); olc("oyunda bildirim", "#toast")
         ev("PAUSE=false")
+        if en == 1280:   # alçak bilgisayar penceresi: oyun kilitlenmez, raflar kesilmez, dokunuş doğru rafa gider
+            for w, h in ((844, 420), (900, 450), (320, 480), (1280, 519)):
+                cevir(w, h); ad = f"alçak pencere {w}x{h}"; ev("newGame('free',1);REH.kapali=()=>true;for(let i=0;i<20;i++)update(.05)")
+                sart(ad, "!DIK&&!KISA&&getComputedStyle(cv).visibility==='visible'", "oynanabilir pencere kilitlendi")
+                sart(ad, "cols.bot<=H&&cols.bot-cols.top>=itemS*1.6&&cols.top>bar.y+bar.h", "raflar kesiliyor")
+                sart(ad, "Math.abs(cv.width/cv.height-innerWidth/innerHeight)<.01", "sahne eğiliyor")
+                k = pg.evaluate("()=>{const r=document.getElementById('c').getBoundingClientRect();return [r.width,r.height]}")
+                x, y = json.loads(ev("(()=>{G.slots.fill(null);return JSON.stringify([(cols.x+cols.w*4.5)/W,(cols.top+itemS*.6)/H])})()"))
+                pg.mouse.click(x * k[0], y * k[1]); sart(ad, "G.slots.filter(Boolean).length>=1", "rafa dokunuş işlemiyor")
+                b0 = pg.evaluate("()=>{const r=document.getElementById('back').getBoundingClientRect();return r.top>=0&&r.left>=0&&r.width>=34}")
+                if not b0: yaz(ad, 0, ["mola düğmesi görünmüyor"])
+                cek(ad)
+            cevir(en, boy); ev("PAUSE=false")
         if yan: cevir(en, boy); olc("servisten yan çevrildi", "#dik", KART, 3)
         ev("mola(true)"); olc("mola", "#pau", ("#zT", "#zD", "#zGo", "#zMenu", "#zHelp", "#zSet", "#zMus"), 9)
         bas("zSet"); olc("mola Ayarlar", "#set", ("#sT", ".srow", "#sOk"), 25); bas("sOk"); bas("zHelp"); olc("mola Nasıl Oynanır", "#help", ("#hlTips b", "#hlOk"), 15); bas("hlOk"); bas("zGo")
@@ -217,6 +251,7 @@ def kos(ayar):
 if __name__ == "__main__":
     ayar = [(t, e, d) for t in ("aydinlik", "koyu") for e in ((390, 844, "dik telefon"), (844, 390, "yan telefon"), (1280, 800, "masaüstü")) for d in ("tr", "en")]
     hata = 0; ayri = set()
+    if not RADYO: print("radyo sınaması atlandı: sürüm 1.1.11'den eski")
     with ThreadPoolExecutor(2) as h:
         for ad, (sahne, enaz, plan), cikti in h.map(kos, ayar):
             print(f"== {ad}: {sum(c[1] for c in cikti)} yazı ölçüldü; {len({c[0] for c in cikti})} ekran, servis ekranında {sahne} sahne, sahne başına en az {enaz} tuval yazısı", flush=True)
