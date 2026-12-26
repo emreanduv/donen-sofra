@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><script src="web-kilit.js"></script>
-<script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script>
+<script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="geri-tusu.js"></script><script src="grafik-ayar.js"></script>
 <script src="iletisim.js"></script>
 <script src="muzik/mranduv-fm.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -673,7 +673,7 @@ function setAc(){const rows=$('sRows');rows.innerHTML='';
  seg(t('vox'),[[1,t('on')],[0,t('off')]],voxOn?1:0,v=>{if(!!v!==voxOn)togVox()});
  if(window.GrafikAyar){GrafikAyar.kur({dil:()=>lang,kendiliginden:false});seg('🖼 '+(lang==='en'?'Graphics':'Grafik'),['oto','dusuk','orta','yuksek'].map(v=>[v,v==='oto'?GrafikAyar.deger('oto'):GrafikAyar.etiket(v)]),GrafikAyar.secim(),v=>GrafikAyar.ayarla(v))}   // G152
  seg(t('theme'),[['sistem',t('thS')],['aydinlik',t('thL')],['koyu',t('thD')]],st.get('tema','aydinlik'),v=>{st.set('tema',v);temaUygula()});
- seg(t('langL'),[['tr','Türkçe'],['en','English']],lang,v=>{lang=v;molaYaz()});
+ seg(t('langL'),[['tr','Türkçe'],['en','English']],lang,v=>{lang=v;document.documentElement.lang=v;molaYaz()});
  $('sT').textContent=t('set').replace('⚙ ','');$('sRate').textContent=t('rate');$('sRate').classList.toggle('hide',!YEREL());$('sShare').textContent=t('shareB');$('sFeed').textContent=t('feed');$('sHelp').textContent=t('help');$('sOk').textContent=t('ok');delArm=0;$('bDel').textContent=t('del');
  $('set').classList.remove('hide')}
 $('bSet').onclick=()=>{initAudio();setAc()};$('zSet').onclick=()=>{setAc()};
@@ -696,6 +696,12 @@ function bizeYaz(){const to=window.FEEDBACK_MAIL||'';const sub=t('title')+' '+SU
 $('sFeed').onclick=bizeYaz;
 window.__ds={sb:()=>[Object.keys(SB).length,!!(AMB&&AMB.s)],mus:()=>[!!MUS,MBUF&&MBUF.duration,MCTX===AC,AC&&AC.state],sfx,ac:()=>AC,g:()=>G,tap:k=>tap(cols.x+cols.w*(k+.5),cols.top+20)};
 if(document.fonts)document.fonts.ready.then(()=>{});
+/* Android geri tuşu (G158, Testers Community Dönen Sofra raporu): açık pencereyi kapatır, oyunda molayı açar, ana ekranda çıkışı sorar */
+if(window.GeriTusu)GeriTusu.kur({kaydet:()=>{if(G&&!G.over)save()},geri:()=>{const ac=id=>{const e=$(id);return !!e&&!e.classList.contains('hide')};
+ if(ac('rate')){$('raLater').click();return true}if(ac('pay')){$('pNo').click();return true}
+ if(ac('help')){$('hlOk').click();return true}if(ac('set')){$('sOk').click();return true}
+ if(ac('pau')){mola(false);return true}if(ac('res')){$('rMenu').click();return true}
+ if(G&&!G.over){mola(true);return true}return false}});
 }
 </script>
 </body></html>
