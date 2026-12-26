@@ -19,7 +19,13 @@
    PICTURE: oyun alanının kendisi — tahta duvar, fener, şef, bant, raflar
    COLOUR and TYPE: bal rengi ahşap, fener kırmızısı, pirinç beyazı; Baloo 2
    LAYOUT: dikey telefon; üstte misafirler+bant, altta 5 raf */
-html.koyu{color-scheme:dark}:root{color-scheme:light;--wood:#c98a4b;--ink:#3b2412;--red:#e0393e;--cream:#fff8ec}
+/* Yazı ve zemin renkleri tek yerde, iki temada birlikte değişir (G154): bir yüzeye yazı koyarken ikisi de buradan alınır */
+:root{color-scheme:light;--wood:#c98a4b;--ink:#3b2412;--red:#e0393e;--cream:#fff8ec;
+ --vurgu:#c8312f;--ikincil:#7a4c24;--metin2:#6d4a2b;--soluk:#8a5c32;--tamam:#2f7d23;
+ --satir:#fff;--cip:#f3e3c7;--ray:#ecd2ac;--sekme:#fff;--vitrin:linear-gradient(#fff3dc,#f6dcae)}
+html.koyu{color-scheme:dark;--ink:#f6e6cf;--cream:#2b1b12;
+ --vurgu:#ff8370;--ikincil:#e6c39a;--metin2:#e6c39a;--soluk:#c9a27a;--tamam:#8bd47a;
+ --satir:#3a2618;--cip:#4a3020;--ray:#1f130c;--sekme:#4a3020;--vitrin:linear-gradient(#432b1a,#362315)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#efd3a4;color:var(--ink);font:16px/1.4 'Baloo 2',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -31,46 +37,46 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ov{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 20%,rgba(255,226,170,.55),rgba(90,45,15,.72));overflow-y:auto}
 .hide{display:none!important}
 .card{width:min(420px,100%);margin:auto;background:var(--cream);border:4px solid #e3ad6c;border-radius:30px;padding:22px 20px 16px;text-align:center;box-shadow:0 14px 0 #b9773a,0 26px 50px rgba(60,25,5,.45)}
-h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:#c8312f;text-shadow:0 3px 0 #ffd9a0}
+h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:var(--vurgu);text-shadow:0 3px 0 #ffd9a0}
 .ded{margin:0 0 12px;color:#9a4a2a;font-weight:700}
 .row{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}.row img{width:58px;height:58px}
-.btn{font:800 20px 'Baloo 2',sans-serif;min-height:54px;width:100%;border:0;border-radius:18px;background:linear-gradient(#ff6a5c,#d93a33);color:#fff;box-shadow:0 6px 0 #9e2420;cursor:pointer;margin:6px 0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
-.btn.alt{background:linear-gradient(#7fd06a,#46a33c);box-shadow:0 6px 0 #2e7327}
+.btn{font:800 20px 'Baloo 2',sans-serif;min-height:54px;width:100%;border:0;border-radius:18px;background:linear-gradient(#f0564a,#d93a33);color:#fff;box-shadow:0 6px 0 #9e2420;cursor:pointer;margin:6px 0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.alt{background:linear-gradient(#4a9f40,#348529);box-shadow:0 6px 0 #235c1c}
 .btn.ghost{background:#f1dcbc;color:var(--ink);box-shadow:0 6px 0 #c9a273;text-shadow:none}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9e2420}
 .btn:focus-visible,.tab:focus-visible,.lv:focus-visible{outline:3px solid #2d6cdf;outline-offset:3px}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#ecd2ac;border-radius:18px;padding:5px;margin-bottom:10px}
-.tab{font:800 18px 'Baloo 2',sans-serif;min-height:46px;border:0;border-radius:14px;background:transparent;color:#7a4c24;cursor:pointer}
-.tab.on{background:#fff;color:#c8312f;box-shadow:0 3px 0 #d9b588}
-.pane p{margin:4px 0 8px}.best{font-weight:800;color:#c8312f}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--ray);border-radius:18px;padding:5px;margin-bottom:10px}
+.tab{font:800 18px 'Baloo 2',sans-serif;min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--ikincil);cursor:pointer}
+.tab.on{background:var(--sekme);color:var(--vurgu);box-shadow:0 3px 0 #d9b588}
+.pane p{margin:4px 0 8px}.best{font-weight:800;color:var(--vurgu)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:216px;overflow-y:auto;padding:4px}
 .lv{font:800 20px 'Baloo 2',sans-serif;min-height:50px;border:0;border-radius:14px;background:linear-gradient(#ffd56b,#f2a922);color:#6b3a07;box-shadow:0 4px 0 #b97414;cursor:pointer}
-.lv.done{background:linear-gradient(#a7e08f,#5fb04c);color:#fff;box-shadow:0 4px 0 #3a7a2c}
-.lv:disabled{background:#e3d3bd;color:#b39b7c;box-shadow:0 4px 0 #c7b294;cursor:default}
-.shopc{background:linear-gradient(#fff3dc,#f6dcae);border:2px solid #e3ad6c;border-radius:18px;padding:10px 12px;margin:2px 0 8px}.shopc b{display:block;font-size:20px;color:#c8312f}.shopc small{display:block;color:#7a4c24;font-size:14px}
-.sh{margin:10px 0 4px;font-size:17px;color:#7a4c24}.up{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:0 3px 0 #e2c9a3}.up span{flex:1;font-size:15px;line-height:1.25}.up button{flex:none;min-height:44px;min-width:86px;border:0;border-radius:12px;font:800 16px 'Baloo 2',sans-serif;background:linear-gradient(#ffd56b,#f2a922);color:#6b3a07;box-shadow:0 3px 0 #b97414}.up button:disabled{background:#e9dccb;color:#a8916f;box-shadow:none}.up .own{color:#3e9e2f;font-weight:800;flex:none}
-.feat{text-align:left;margin:4px 0 10px;padding-left:20px;font-weight:600;color:#6d4a2b}.feat li{margin:3px 0}.lv.lock{background:linear-gradient(#f1e2c8,#e2c99d);color:#8a6a43;box-shadow:0 4px 0 #c7a873}.lv.lock::after{content:"";display:block;width:10px;height:8px;margin:2px auto 0;border:2px solid currentColor;border-radius:2px;box-shadow:inset 0 0 0 1px transparent}
-.how{font-size:14px;color:#6d4a2b;margin:10px 0 4px}
-.snd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0}.mini{font:700 13px 'Baloo 2',sans-serif;color:#6d4a2b;background:#f3e3c7;border:0;border-radius:12px;padding:6px 9px}
-.made{font-size:14px;color:#9b6a3c;margin:10px 0 0;font-weight:700}
-.sub{font-size:14px;color:#9b6a3c;margin:0 0 6px}
+.lv.done{background:linear-gradient(#a7e08f,#5fb04c);color:#1d4a12;box-shadow:0 4px 0 #3a7a2c}
+.lv:disabled{background:#e3d3bd;color:#7d5f3c;box-shadow:0 4px 0 #c7b294;cursor:default}
+.shopc{background:var(--vitrin);border:2px solid #e3ad6c;border-radius:18px;padding:10px 12px;margin:2px 0 8px}.shopc b{display:block;font-size:20px;color:var(--vurgu)}.shopc small{display:block;color:var(--ikincil);font-size:14px}
+.sh{margin:10px 0 4px;font-size:17px;color:var(--ikincil)}.up{display:flex;align-items:center;gap:8px;text-align:left;background:var(--satir);border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:0 3px 0 #e2c9a3}.up span{flex:1;font-size:15px;line-height:1.25}.up button{flex:none;min-height:44px;min-width:86px;border:0;border-radius:12px;font:800 16px 'Baloo 2',sans-serif;background:linear-gradient(#ffd56b,#f2a922);color:#6b3a07;box-shadow:0 3px 0 #b97414}.up button:disabled{background:#e9dccb;color:#7d5f3c;box-shadow:none}.up .own{color:var(--tamam);font-weight:800;flex:none}
+.feat{text-align:left;margin:4px 0 10px;padding-left:20px;font-weight:600;color:var(--metin2)}.feat li{margin:3px 0}.lv.lock{background:linear-gradient(#f1e2c8,#e2c99d);color:#8a6a43;box-shadow:0 4px 0 #c7a873}.lv.lock::after{content:"";display:block;width:10px;height:8px;margin:2px auto 0;border:2px solid currentColor;border-radius:2px;box-shadow:inset 0 0 0 1px transparent}
+.how{font-size:14px;color:var(--metin2);margin:10px 0 4px}
+.snd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0}.mini{font:700 13px 'Baloo 2',sans-serif;color:var(--metin2);background:var(--cip);border:0;border-radius:12px;padding:6px 9px}
+.made{font-size:14px;color:var(--soluk);margin:10px 0 0;font-weight:700}
+.sub{font-size:14px;color:var(--soluk);margin:0 0 6px}
 #back{position:fixed;z-index:4;left:12px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;border-radius:14px;border:0;background:#fff8ec;box-shadow:0 4px 0 #c9a273;font:800 22px 'Baloo 2',sans-serif;color:#7a4c24;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}#back i{display:block;width:5px;height:17px;border-radius:2px;background:#7a4c24}
 .big{font-size:64px;line-height:1;margin:4px 0}
 /* rehber kartı, Nasıl Oynanır, Ayarlar, puan sorusu (test ekibi standardı) */
 #coach{position:fixed;left:12px;right:12px;top:max(64px,calc(env(safe-area-inset-top) + 56px));z-index:6;margin:auto;max-width:420px;background:var(--cream);border:3px solid #e3ad6c;border-radius:20px;padding:12px 14px 10px;text-align:center;box-shadow:0 8px 0 #b9773a,0 16px 30px rgba(60,25,5,.4)}
-#coach b{display:block;color:#c8312f;font-size:18px}#coach p{margin:4px 0 8px;font-size:15px}
-#coach .cr{display:flex;gap:8px;justify-content:center;align-items:center}#coach .btn{width:auto;min-height:42px;padding:0 22px;font-size:17px;margin:2px 0}
-.lnk{background:none;border:0;font:700 14px 'Baloo 2',sans-serif;color:#7a4c24;text-decoration:underline;cursor:pointer;padding:6px}
-.tips{text-align:left;max-height:46vh;overflow:auto;margin:6px 0 8px}.tips div{background:#fff;border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:0 3px 0 #e8c99c}.tips div.yeni{outline:3px solid #f1b84b}.tips b{color:#c8312f}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;margin:6px 0;box-shadow:0 3px 0 #e8c99c;text-align:left}.srow span{font-weight:800}.srow .seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.srow .seg button{font:700 13px 'Baloo 2',sans-serif;border:0;border-radius:10px;padding:5px 9px;background:#f3e3c7;color:#6d4a2b;cursor:pointer}.srow .seg button.on{background:#d93a33;color:#fff}
+#coach b{display:block;color:var(--vurgu);font-size:18px}#coach p{margin:4px 0 8px;font-size:15px}
+#coach .cr{display:flex;gap:8px;justify-content:center;align-items:center}#coach .btn{width:auto;min-height:42px;padding:0 22px;font-size:19px;margin:2px 0}
+.lnk{background:none;border:0;font:700 14px 'Baloo 2',sans-serif;color:var(--ikincil);text-decoration:underline;cursor:pointer;padding:6px}
+.tips{text-align:left;max-height:46vh;overflow:auto;margin:6px 0 8px}.tips div{background:var(--satir);border-radius:14px;padding:8px 10px;margin:6px 0;box-shadow:0 3px 0 #e8c99c}.tips div.yeni{outline:3px solid #f1b84b}.tips b{color:var(--vurgu)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--satir);border-radius:14px;padding:6px 10px;margin:6px 0;box-shadow:0 3px 0 #e8c99c;text-align:left}.srow span{font-weight:800}.srow .seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.srow .seg button{font:700 13px 'Baloo 2',sans-serif;border:0;border-radius:10px;padding:5px 9px;background:var(--cip);color:var(--metin2);cursor:pointer}.srow .seg button.on{background:#d93a33;color:#fff}
 .card.scroll{max-height:calc(100vh - 36px);overflow:auto}
 #set{z-index:6}#help,#rate{z-index:7}
 /* koyu tema: menüler ve kartlar; oyun sahnesi kendi ışığında kalır */
 html.koyu .ov{background:radial-gradient(120% 80% at 50% 20%,rgba(60,35,20,.92),rgba(18,10,6,.96))}
-html.koyu .card,html.koyu #coach{background:#2b1b12;color:#f6e6cf;border-color:#7a4f2c;box-shadow:0 14px 0 #140b06,0 26px 50px rgba(0,0,0,.6)}
-html.koyu .ded,html.koyu .how,html.koyu .sh,html.koyu .tab,html.koyu .lnk{color:#e6c39a}html.koyu h1{text-shadow:0 3px 0 #5a2a12}
-html.koyu .btn.ghost{background:#4a3020;color:#f6e6cf;box-shadow:0 6px 0 #22140b}html.koyu .mini,html.koyu .srow .seg button{background:#4a3020;color:#f6e6cf}
-html.koyu .up,html.koyu .tips div,html.koyu .srow{background:#3a2618;box-shadow:0 3px 0 #1c100a}html.koyu .srow .seg button.on{background:#d93a33;color:#fff}
+html.koyu .card,html.koyu #coach{border-color:#7a4f2c;box-shadow:0 14px 0 #140b06,0 26px 50px rgba(0,0,0,.6)}
+html.koyu .ded{color:#e6c39a}html.koyu h1{text-shadow:0 3px 0 #5a2a12}
+html.koyu .btn.ghost{background:#4a3020;box-shadow:0 6px 0 #22140b}html.koyu .shopc{border-color:#7a4f2c}html.koyu .tab.on{box-shadow:0 3px 0 #140b06}
+html.koyu .up,html.koyu .tips div,html.koyu .srow{box-shadow:0 3px 0 #1c100a}
 </style>
 <div id="langOv" class="ov"><div class="card">
   <div class="row" id="sp1"></div>
@@ -424,6 +430,8 @@ function end(r){st.set('run',null);G.over=r;const p=G.pts;bank+=p;st.set('coins'
   $('rRetry').textContent=t('retry');$('rMenu').textContent=t('menu');$('rShare').textContent=t('shareWin');$('rShare').classList.toggle('hide',!(r==='win'||(G.mode==='free'&&G.served>=10)));$('res').classList.remove('hide');if(r==='win'&&G.mode==='car'&&G.level>=2)setTimeout(puanSor,700)},r==='win'?900:600)}
 
 /* ---------- drawing ---------- */
+/* Tuval yazısı sahneye çıplak konmaz: zemini semte, dekora, lezzete göre değişir. Etiket kendi zeminini çizer (G154) */
+function etiket(s,x,y,kalin,boy,zemin,yazi){X.font=`${kalin} ${boy}px 'Baloo 2',sans-serif`;X.textAlign='center';X.textBaseline='middle';const w=X.measureText(s).width+14,h=boy+4;X.fillStyle=zemin;rr(X,x-w/2,y-h/2-1,w,h,h/2);X.fill();X.fillStyle=yazi;X.fillText(s,x,y)}
 const eB=k=>1+2.70158*(k-1)**3+1.70158*(k-1)**2;
 const RED=new Map();function redOf(im){let c=RED.get(im);if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#ff2a1a';g.fillRect(0,0,c.width,c.height);RED.set(im,c);return c}
 function drawCust(c,x,y,r){const L2=c.lk;let a=1,dy=0,sc=1;if(c.state==='sit'&&!reducedMotion.matches)dy=Math.sin(G.time*2.1+x*.047)*r*.018;
@@ -536,7 +544,7 @@ function render(){
   const sp=itemS*.72,vis=Math.max(1,Math.floor((cols.bot-cols.top-itemS*.9)/sp)+1),n=Math.min(c.length,vis);
   const g=1;
   for(let i=n-1;i>=0;i--){const y=cols.top+itemS*.6+i*sp;if(i<g&&!G.over){const pu=.5+.5*Math.sin(G.time*5);X.fillStyle=rg(X,x+cols.w/2,y+2,itemS*.75,[`rgba(255,250,200,${.55+pu*.3})`,'rgba(255,240,170,0)']);el(X,x+cols.w/2,y+2,itemS*.75,itemS*.55);X.fill()}sushi(c[i],x+cols.w/2,y,itemS)}
-  if(ipucuAcik()&&c.length&&demand.get(c[0])>0&&!G.over){const px=x+cols.w-15,py=cols.top+13;X.fillStyle='#24694b';el(X,px,py,9,9);X.fill();X.strokeStyle='#fff';X.lineWidth=1.6;X.beginPath();X.moveTo(px-4,py);X.lineTo(px-1,py+3);X.lineTo(px+4,py-3);X.stroke()}if(c.length>vis){X.font=`800 14px 'Baloo 2',sans-serif`;X.fillStyle='#ffe6b8';X.fillText('+'+(c.length-vis),x+cols.w/2,cols.bot-8)}}
+  if(ipucuAcik()&&c.length&&demand.get(c[0])>0&&!G.over){const px=x+cols.w-15,py=cols.top+13;X.fillStyle='#24694b';el(X,px,py,9,9);X.fill();X.strokeStyle='#fff';X.lineWidth=1.6;X.beginPath();X.moveTo(px-4,py);X.lineTo(px-1,py+3);X.lineTo(px+4,py-3);X.stroke()}if(c.length>vis)etiket('+'+(c.length-vis),x+cols.w/2,cols.bot-10,800,14,'#4a2a14','#ffe6b8')}
  G.parts.forEach(p=>{X.globalAlpha=Math.max(0,p.l);X.fillStyle=p.h?'#ff5c7a':p.c;if(p.h){const s=7;X.beginPath();X.moveTo(p.x,p.y+s);X.bezierCurveTo(p.x-s*1.6,p.y-s*.2,p.x-s*.6,p.y-s*1.4,p.x,p.y-s*.4);X.bezierCurveTo(p.x+s*.6,p.y-s*1.4,p.x+s*1.6,p.y-s*.2,p.x,p.y+s);X.fill()}else{X.fillStyle=rg(X,p.x,p.y,9,['#fff','#ffd34d','rgba(255,200,60,0)']);el(X,p.x,p.y,9,9);X.fill()}});X.globalAlpha=1;
  G.txt.forEach(q=>{const k=1-q.l/1.2;X.globalAlpha=Math.min(1,q.l*2);X.font=`800 26px 'Baloo 2',sans-serif`;X.textAlign='center';X.lineWidth=5;X.strokeStyle='#6b3a07';X.strokeText(q.v,q.x,q.y-k*40);X.fillStyle='#ffd34d';X.fillText(q.v,q.x,q.y-k*40)});X.globalAlpha=1;
  if(has('music')){const{x0,y0,w,h}=TR,rw=Math.min(54,w*.22),rh=rw*.58,rx=x0+w-rw-10,ry=y0+h-rh-8,cal=FM&&FM.durum().mod==='radyo';
@@ -545,19 +553,19 @@ function render(){
   X.fillStyle='#e2463f';X.fillRect(rx+4+rw*.5*(.3+.4*((G.time*.05)%1)),ry+5,1.6,rh-10);
   X.fillStyle='#3a1e0c';el(X,rx+rw*.77,ry+rh*.5,rh*.24,rh*.24);X.fill();X.fillStyle='#f6c35a';el(X,rx+rw*.77,ry+rh*.5,rh*.1,rh*.1);X.fill();
   X.strokeStyle='#3a1e0c';X.lineWidth=1.5;X.beginPath();X.moveTo(rx+rw*.2,ry);X.lineTo(rx+rw*.05,ry-rh*.55);X.stroke();
-  if(cal){X.font=`800 15px 'Baloo 2',sans-serif`;X.textAlign='center';X.textBaseline='middle';for(let i=0;i<2;i++){const k=(G.time*.6+i*.5)%1;X.globalAlpha=Math.sin(k*PI);X.fillStyle='#7a1714';X.fillText(i?'\u266B\uFE0E':'\u266A\uFE0E',rx+rw*.6+i*10+Math.sin(G.time*2+i)*4,ry-6-k*26)}X.globalAlpha=1}
+  if(cal){X.font=`800 15px 'Baloo 2',sans-serif`;X.textAlign='center';X.textBaseline='middle';for(let i=0;i<2;i++){const k=(G.time*.6+i*.5)%1;X.globalAlpha=Math.sin(k*PI);const no=i?'\u266B\uFE0E':'\u266A\uFE0E',nx=rx+rw*.6+i*10+Math.sin(G.time*2+i)*4,ny=ry-6-k*26;X.lineWidth=4;X.lineJoin='round';X.strokeStyle='#ffe6b8';X.strokeText(no,nx,ny);X.fillStyle='#7a1714';X.fillText(no,nx,ny)}X.lineJoin='miter';X.globalAlpha=1}
   const ya=(performance.now()-FMT)/1000;if(cal&&FMAD&&ya<6){const a=Math.min(1,ya*3,(6-ya)*1.5),tx='Mr. Anduv! FM \u00B7 '+FMAD;X.globalAlpha=a;X.font=`800 12px 'Baloo 2',sans-serif`;const tw=Math.min(w-16,X.measureText(tx).width+20);X.fillStyle='rgba(30,15,5,.82)';rr(X,x0+w/2-tw/2,y0+8,tw,20,10);X.fill();X.fillStyle='#ffe6b8';X.textAlign='center';X.textBaseline='middle';X.fillText(tx,x0+w/2,y0+18,tw-12);X.globalAlpha=1}}
  G.say.forEach(q=>{const S=SEAT[q.s],a=Math.min(1,q.l*2,(2.2-q.l)*6),txt=t(q.k);X.globalAlpha=a;X.font=`800 15px 'Baloo 2',sans-serif`;const tw=Math.max(X.measureText(txt).width,96)+22,bx=Math.max(8,Math.min(W-tw-8,S.x-tw/2)),by=S.y-(S.top?6:96)-(2.2-q.l)*10;
   X.fillStyle='rgba(60,30,10,.25)';rr(X,bx,by+3,tw,50,14);X.fill();X.fillStyle='#fff';rr(X,bx,by,tw,50,14);X.fill();X.fillStyle='#3a2416';X.textAlign='center';X.textBaseline='middle';X.fillText(txt,bx+tw/2,by+15);
   for(let k=0;k<5;k++)star(bx+tw/2+(k-2)*17,by+36,7,k<q.st?'#ffc21a':'#e3d6c3');X.globalAlpha=1});
- if(G.hint&&!G.over){const a=.55+.45*Math.sin(G.time*4),hx=cols.x+cols.w*2.5,hy=cols.top+itemS*1.7;X.globalAlpha=a;X.fillStyle='rgba(40,20,5,.75)';rr(X,hx-110,hy-22,220,44,22);X.fill();X.font=`800 19px 'Baloo 2',sans-serif`;X.fillStyle='#fff';X.textAlign='center';X.textBaseline='middle';X.fillText(t('hint'),hx,hy+1);X.globalAlpha=1}
+ if(G.hint&&!G.over){const a=.9+.1*Math.sin(G.time*4),hx=cols.x+cols.w*2.5,hy=cols.top+itemS*1.7;X.globalAlpha=a;X.fillStyle='rgba(40,20,5,.75)';rr(X,hx-110,hy-22,220,44,22);X.fill();X.globalAlpha=1;X.font=`800 19px 'Baloo 2',sans-serif`;X.fillStyle='#fff';X.textAlign='center';X.textBaseline='middle';X.fillText(t('hint'),hx,hy+1)}
  X.setTransform(DPR,0,0,DPR,0,0);
  X.font=`800 22px 'Baloo 2',sans-serif`;const ty=box.sT+14,txt=G.mode==='car'?`${G.served}/${G.total}`:`${G.served}`,pw=Math.max(112,X.measureText(txt).width+80);
  X.fillStyle='rgba(90,50,20,.25)';rr(X,W/2-pw/2,ty+4,pw,40,20);X.fill();X.fillStyle='#fff8ec';rr(X,W/2-pw/2,ty,pw,40,20);X.fill();
  X.fillStyle=lg(X,0,ty+4,0,ty+36,['#7fdc5e','#3e9e2f']);rr(X,W/2-pw/2+5,ty+5,30,30,9);X.fill();X.strokeStyle='#fff';X.lineWidth=4;X.lineCap='round';X.beginPath();X.moveTo(W/2-pw/2+12,ty+20);X.lineTo(W/2-pw/2+18,ty+27);X.lineTo(W/2-pw/2+29,ty+13);X.stroke();
  X.font=`800 22px 'Baloo 2',sans-serif`;X.fillStyle='#5a3418';X.textAlign='center';X.fillText(txt,W/2+16,ty+22);
  if(G.mode==='free'){for(let i=0;i<3;i++){const cx=W/2-22+i*22,cy=ty+58,on=G.miss>i;X.fillStyle=on?'#e23b2e':'rgba(255,248,236,.85)';el(X,cx,cy,8,8);X.fill();X.strokeStyle=on?'#fff':'rgba(120,70,30,.45)';X.lineWidth=2.2;X.beginPath();X.moveTo(cx-3.5,cy-3.5);X.lineTo(cx+3.5,cy+3.5);X.moveTo(cx+3.5,cy-3.5);X.lineTo(cx-3.5,cy+3.5);X.stroke()}}
- if(G.mode==='car'){X.font=`700 13px 'Baloo 2',sans-serif`;X.fillStyle='#7a4c24';X.fillText(`${t('lvl')} ${G.level} · ${stop(G.level)}`,W/2,ty+56)}
+ if(G.mode==='car'){etiket(`${t('lvl')} ${G.level} · ${stop(G.level)}`,W/2,ty+57,700,13,'#fff8ec','#5a3418')}
  const ct=String(G.over?bank:bank+G.pts);X.font=`800 18px 'Baloo 2',sans-serif`;const cw=X.measureText(ct).width+44,cx=W-12-cw;
  X.fillStyle='#fff8ec';rr(X,cx,ty+2,cw,36,18);X.fill();X.fillStyle=rg(X,cx+16,ty+16,14,['#fff3a8','#f5c518','#c98d00']);el(X,cx+19,ty+20,11,11);X.fill();X.strokeStyle='#b07a00';X.lineWidth=1.5;el(X,cx+19,ty+20,7,7);X.stroke();
  X.fillStyle='#5a3418';X.textAlign='left';X.fillText(ct,cx+35,ty+21);
