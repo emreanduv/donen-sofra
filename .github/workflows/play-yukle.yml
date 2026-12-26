@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - name: Marka denetimi (sürüm notu dahil; G162)
+      - name: Marka denetimi (sürüm notu dahil; G167)
         run: python3 araclar/marka-denetimi.py .
       - name: Google'a anahtarsız giriş
         id: auth
