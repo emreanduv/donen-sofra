@@ -138,7 +138,8 @@ Object.assign(T.en,{dik:'Hold your phone upright',dikD:'Service is paused. Turn 
 let lang='tr';const t=k=>T[lang][k];
 /* Verilerimi sil: silme sürerken bu sekme, silme damgası değişince öbür açık sekmeler hiçbir şey yazmaz (kayıt sayacı, arka plan, kapanış, mola hepsi st.set'ten geçer); satın alma ('full') bunun dışındadır */
 const SILME='donenSofraSilme',silmeOku=()=>{try{return localStorage.getItem(SILME)}catch(e){return null}},SILME0=silmeOku();let SILINIYOR=false,yenileniyor=false;
-const yenidenAc=()=>{if(yenileniyor)return;yenileniyor=true;location.reload()},silinmis=()=>{if(SILINIYOR)return true;if(silmeOku()===SILME0)return false;yenidenAc();return true};
+/* radyo kapanırken kendi durumunu yazar: önce susturulur, sonra kaydı silinir */
+const radyoSil=()=>{try{musOn=false;FM&&FM.kapat();localStorage.removeItem('mrAnduvFM')}catch(e){}},yenidenAc=()=>{if(yenileniyor)return;yenileniyor=true;radyoSil();location.reload()},silinmis=()=>{if(SILINIYOR)return true;if(silmeOku()===SILME0)return false;yenidenAc();return true};
 addEventListener('storage',e=>{if(!SILINIYOR&&(e.key===null||e.key===SILME||(e.key==='ds_run'&&e.newValue===null)))yenidenAc()});
 const st={get(k,d){try{const v=localStorage.getItem('ds_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(k!=='full'&&silinmis())return;try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
 let unlocked=st.get('lv',1),best=st.get('best',0),bank=st.get('coins',0);
@@ -625,14 +626,14 @@ $('bVox').onclick=()=>{togVox();home()};
 $('bSfx').onclick=()=>{togSfx();home()};
 /* Verilerimi sil (KVKK, evren standardı): iki dokunuşla onay; ilerleme, rekor, kasa, dükkan, yarım oyun ve ayarlar silinir.
    Tam Sürüm hak kaydı silinmez (mağazada kayıtlıdır, silinse de geri yüklemeyle döner). */
-/* Silme sorusu: Vazgeç öne seçili; Esc, oyun kolunda B ve Android geri tuşu vazgeçer */
+/* Silme sorusu: Vazgeç öne seçili; Esc, oyun kolunda B ve Android geri tuşu vazgeçer; Tab pencerenin içinde döner, kapanınca odak düğmesine gelir */
 $('bDel').onclick=()=>{initAudio();$('siT').textContent=t('delQ');$('siD').textContent=t('delD');$('siNo').textContent=t('delNo');$('siYes').textContent=t('delYes');$('siYes').disabled=false;$('sil').classList.remove('hide');$('siNo').focus();kolBak(true)};
 const silAcik=()=>!$('sil').classList.contains('hide'),silVazgec=()=>{if(SILINIYOR)return;$('sil').classList.add('hide');$('bDel').focus()};
 function kolBak(ilk){if(!silAcik()||SILINIYOR)return;let b=false;try{b=[...navigator.getGamepads()].some(g=>g&&g.buttons[1]&&g.buttons[1].pressed)}catch(e){}if(b&&!ilk&&!kolBak.on){silVazgec();return}kolBak.on=b;requestAnimationFrame(()=>kolBak())}
-addEventListener('keydown',e=>{if(!silAcik())return;if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();e.stopImmediatePropagation();if(e.code==='Escape')silVazgec()}},true);
+addEventListener('keydown',e=>{if(!silAcik())return;if(e.code==='Tab'){e.preventDefault();$(document.activeElement===$('siNo')?'siYes':'siNo').focus();return}if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();e.stopImmediatePropagation();if(e.code==='Escape')silVazgec()}},true);
 $('siNo').onclick=silVazgec;
-function silTemizle(){try{Object.keys(localStorage).filter(k=>(k.indexOf('ds_')===0&&k!=='ds_full')||['mranduv_ses_ayar','mranduv_grafik','mranduv_grafik_oto','mrAnduvTitresim','mranduv_yazi'].includes(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
-$('siYes').onclick=()=>{if(SILINIYOR)return;SILINIYOR=true;$('siYes').disabled=true;try{localStorage.setItem(SILME,String(Date.now()))}catch(e){}silTemizle();addEventListener('pagehide',silTemizle);$('siT').textContent=t('delOk');setTimeout(()=>{silTemizle();yenidenAc()},700)};
+function silTemizle(){try{Object.keys(localStorage).filter(k=>(k.indexOf('ds_')===0&&k!=='ds_full')||['mranduv_ses_ayar','mranduv_grafik','mranduv_grafik_oto','mrAnduvTitresim','mranduv_yazi','mrAnduvFM'].includes(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+$('siYes').onclick=()=>{if(SILINIYOR)return;SILINIYOR=true;$('siYes').disabled=true;try{localStorage.setItem(SILME,String(Date.now()))}catch(e){}radyoSil();silTemizle();addEventListener('pagehide',silTemizle);$('siT').textContent=t('delOk');setTimeout(()=>{silTemizle();yenidenAc()},700)};
 function home(){G=null;PAUSE=false;radyo();$('pau').classList.add('hide');$('back').classList.add('hide');$('res').classList.add('hide');
  document.documentElement.lang=lang;document.title=t('title');
  $('hT').textContent=t('title');{const on=st.get('ann',false),tx=on?ded():'';$('hD').textContent=tx;$('hD').classList.toggle('hide',!tx)}$('tFree').textContent=t('free');$('tCar').textContent=t('car');$('tShop').textContent=t('shop');

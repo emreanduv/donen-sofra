@@ -9,7 +9,7 @@ Gerçek düğmelerle, tarayıcının gerçek deposunda sınar:
  5. Silmeden sonra yeni oyun yeniden kaydeder.
 Kullanım: python3 araclar/testler/silme-denetimi.py [www]   (çıkış 0 = geçti)
 """
-import mimetypes, os, sys
+import json, mimetypes, os, sys
 from playwright.sync_api import sync_playwright
 
 WWW = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'www'))
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     depo = lambda pg: pg.evaluate('()=>({...localStorage})')
     def hazirla(c):   # ilerlemesi, ayarları ve satın alması olan oyuncu, süren bir oyunda
         pg = ac(c)
-        pg.evaluate("o=>{for(const k of o)localStorage.setItem(k,k==='mranduv_grafik'?'dusuk':'{\"muzik\":false}');localStorage.ds_coins='777';localStorage.ds_lv='9';localStorage.ds_full='true';localStorage.ds_rhKapali='true'}", ORTAK)
+        pg.evaluate("o=>{for(const k of o)localStorage.setItem(k,k==='mranduv_grafik'?'dusuk':'{\"muzik\":false}');localStorage.mrAnduvFM='{\"acik\":true,\"vol\":0.55,\"son\":7}';localStorage.ds_coins='777';localStorage.ds_lv='9';localStorage.ds_full='true';localStorage.ds_rhKapali='true'}", ORTAK)
         pg.reload(); oyna(pg); return pg
     def oyna(pg):
         pg.click('#lTR'); pg.click('#tFree'); pg.click('#bFree'); pg.wait_for_function("()=>JSON.parse(localStorage.ds_run||'null')")
@@ -64,19 +64,25 @@ with sync_playwright() as p:
         d = depo(pg); kalan = [k for k in d if k in ORTAK or (k.startswith('ds_') and k not in ('ds_full',) and not (k == 'ds_run' and d[k] == 'null'))]
         izin = {'ds_sinir38'}   # açılışta yeniden hesaplanan varsayılan
         kontrol(ad + ': kayıt ve ayarlar silindi', not set(kalan) - izin, ', '.join(f'{k}={d[k][:40]}' for k in kalan))
+        fm = json.loads(d.get('mrAnduvFM') or 'null') or {'acik': False, 'son': -1}   # açılışta varsayılanla yeniden yazılabilir
+        kontrol(ad + ': radyo kaydı silindi', fm['son'] == -1 and not fm['acik'], str(fm))
         kontrol(ad + ': Tam Sürüm duruyor', d.get('ds_full') == 'true')
         y = ac(c); kontrol(ad + ': yepyeni sayfa dili sorar', y.is_visible('#lTR')); y.click('#lTR')
         kontrol(ad + ': yepyeni sayfada süren oyun yok', not y.is_visible('#bCont') and ev(y, 'bank') == 0, f"kasa {ev(y, 'bank')}"); y.close()
 
     # 1. Soru ve vazgeçme
-    c = baglam(); pg = hazirla(c); sor(pg, 'mola'); once = depo(pg)
+    c = baglam(); pg = hazirla(c); ev(pg, "FM.ac()"); sor(pg, 'mola'); once = depo(pg)
     if pg.query_selector('#sil'):
         kontrol('soruda Vazgeç öne seçili', pg.evaluate("()=>document.activeElement.id") == 'siNo')
+        gez = []
+        for t in ('Tab', 'Tab', 'Shift+Tab'): pg.keyboard.press(t); gez.append(pg.evaluate('()=>document.activeElement.id'))
+        kontrol('Tab soru penceresinden çıkmaz', gez == ['siYes', 'siNo', 'siYes'], str(gez)); pg.focus('#siNo')
         for ad, yap in (('Enter', lambda: pg.keyboard.press('Enter')), ('Esc', lambda: pg.keyboard.press('Escape')), ('Android geri', lambda: pg.evaluate('()=>mrGeri()')),
                         ('kolda B', lambda: pg.evaluate("()=>{const g={buttons:[{pressed:false},{pressed:true}]};navigator.getGamepads=()=>[g];setTimeout(()=>{g.buttons[1].pressed=false},400)}"))):
             if not pg.is_visible('#sil'): pg.click('#bDel')
             pg.wait_for_timeout(100); yap(); pg.wait_for_timeout(600)
             kontrol(ad + ' vazgeçer', not pg.is_visible('#sil') and pg.is_visible('#set') and pg.is_visible('#pau') and ev(pg, 'PAUSE') and depo(pg).get('ds_coins') == once['ds_coins'])
+            kontrol(ad + ': odak silme düğmesine döner', pg.evaluate('()=>document.activeElement.id') == 'bDel')
         pg.click('#bDel')
     else: kontrol('silme sorusu kendi penceresinde', False)
 
