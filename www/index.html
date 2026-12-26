@@ -191,7 +191,7 @@ const radyoCalsin=()=>!disMuzik()&&FM&&FM.hazir()&&musOn&&muzikSec()==='radyo'&&
 function radyo(){if(!FM)return;const on=radyoCalsin(),d=FM.durum();if(on&&d.mod!=='radyo'){musDur();FM.ac()}else if(!on&&d.mod==='radyo'){FM.kapat()}}
 function musik(){radyo();if(radyoCalsin())return;if(disMuzik()){musDur();return}if(!musOn||!AC||AC.state!=='running')return;
  if(MUS&&MCTX===AC)return;MUS=null;
- const go=()=>{if(MUS&&MCTX===AC)return;try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=MBUF;s.loop=true;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.2,AC.currentTime+2);s.connect(g).connect(AC.destination);s.start();MUS={s,g};MCTX=AC}catch(e){}};
+ const go=()=>{if((MUS&&MCTX===AC)||!musOn||radyoCalsin())return;/* piyano geç yüklenirse radyonun üstüne binmesin */try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=MBUF;s.loop=true;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.2,AC.currentTime+2);s.connect(g).connect(AC.destination);s.start();MUS={s,g};MCTX=AC}catch(e){}};
  if(MBUF){go();return}
  (MRAW?Promise.resolve(MRAW):fetch('muzik/piyano.m4a').then(r=>r.arrayBuffer()).then(b=>MRAW=b)).then(b=>AC.decodeAudioData(b.slice(0))).then(buf=>{MBUF=buf;go()}).catch(()=>{})}
 function musDur(){if(MUS){try{MUS.s.stop()}catch(e){}MUS=null}}
