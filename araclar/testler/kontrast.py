@@ -165,7 +165,7 @@ def kos(ayar):
         ev("NATIVE=false;home();setTab('car')"); pg.evaluate("()=>document.querySelector('.lv.lock:not(:disabled)').click()"); olc("Tam Sürüm (web)", ".wkPerde", ("h2", "p", ".wkAna", ".wkSonra", ".wkImza"), 6)
         pg.evaluate("()=>{const e=document.querySelector('.wkSonra');e&&e.click()}")
         bas("bSet"); ev("$('sRate').classList.remove('hide')"); olc("Ayarlar", "#set", ("#sT", ".srow", ".seg .on", "#sRate", "#sShare", "#sFeed", "#sHelp", "#bDel", "#sOk"), 25)
-        bas("bDel"); olc("Ayarlar silme onayı", "#set", ("#bDel",), 25); sart("Ayarlar silme onayı", "$('bDel').textContent===t('delQ')", "onay sorusu çıkmadı"); bas("sOk")
+        bas("bDel"); olc("Ayarlar silme onayı", "#sil", ("#siT", "#siD", "#siNo", "#siYes"), 4); bas("siNo"); bas("sOk")
         bas("bHelp"); olc("menü Nasıl Oynanır", "#help", ("#hlT", "#hlHow", "#hlTips b", "#hlKeys", "#hlLis", "#hlReset", "#hlOk"), 15)
         bas("hlReset"); pg.wait_for_timeout(400); olc("bildirim (toast)", "#toast"); ev("REH.atla()"); bas("hlOk")
         ev("{Object.assign(window,{Capacitor:{isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{}}});puanSor();delete window.Capacitor}"); olc("puan sorusu", "#rate", ("#raQ", "#raYes", "#raFeed", "#raLater"), 5); bas("raLater")

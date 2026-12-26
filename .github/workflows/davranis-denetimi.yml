@@ -25,3 +25,4 @@ jobs:
           python -m playwright install --with-deps chromium
           python araclar/testler/pr1-denetimi.py
           python araclar/testler/ses-donus-denetimi.py www
+          python araclar/testler/silme-denetimi.py www
