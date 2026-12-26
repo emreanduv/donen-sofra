@@ -71,6 +71,8 @@ h1{font-size:44px;line-height:1.02;margin:6px 0 2px;color:var(--vurgu);text-shad
 .srow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--satir);border-radius:14px;padding:6px 10px;margin:6px 0;box-shadow:0 3px 0 #e8c99c;text-align:left}.srow span{font-weight:800}.srow .seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.srow .seg button{font:700 13px 'Baloo 2',sans-serif;border:0;border-radius:10px;padding:5px 9px;background:var(--cip);color:var(--metin2);cursor:pointer}.srow .seg button.on{background:#d93a33;color:#fff}
 .card.scroll{max-height:calc(100vh - 36px);overflow:auto}
 #set{z-index:6}#help,#rate{z-index:7}
+/* kısa ekran (yan tutulan telefon): oyun alanı sığmaz; sahne çizilmez, servis bekler, kart telefonu dik tutmayı söyler */
+html.kisa canvas{visibility:hidden}#dik{z-index:4}#dik:not(.hide)~#coach{display:none}
 /* koyu tema: menüler ve kartlar; oyun sahnesi kendi ışığında kalır */
 html.koyu .ov{background:radial-gradient(120% 80% at 50% 20%,rgba(60,35,20,.92),rgba(18,10,6,.96))}
 html.koyu .card,html.koyu #coach{border-color:#7a4f2c;box-shadow:0 14px 0 #140b06,0 26px 50px rgba(0,0,0,.6)}
@@ -108,6 +110,7 @@ html.koyu .up,html.koyu .tips div,html.koyu .srow{box-shadow:0 3px 0 #1c100a}
   <div class="big" id="rIc"></div><h1 id="rT"></h1><p class="ded" id="rD"></p>
   <button class="btn alt" id="rNext"></button><button class="btn" id="rRetry"></button><button class="btn ghost hide" id="rShare"></button><button class="btn ghost" id="rMenu"></button>
 </div></div>
+<div id="dik" class="ov hide" role="dialog"><div class="card"><h1 id="dT" style="font-size:32px"></h1><p class="ded" id="dD"></p><button class="btn ghost" id="dMenu"></button></div></div>
 <div id="coach" class="hide" role="dialog"><b id="cT"></b><p id="cD"></p><div class="cr"><button class="btn alt" id="cOk"></button><button class="lnk" id="cSkip"></button></div></div>
 <div id="help" class="ov hide"><div class="card scroll"><h1 id="hlT" style="font-size:32px"></h1><p class="how" id="hlHow"></p><div class="tips" id="hlTips"></div><p class="how" id="hlKeys"></p><p class="how" id="hlLis" style="font-size:13px;opacity:.85"></p><button class="btn ghost" id="hlReset"></button><button class="btn alt" id="hlOk"></button></div></div>
 <div id="set" class="ov hide"><div class="card scroll"><h1 id="sT" style="font-size:32px"></h1><div id="sRows"></div><button class="btn ghost" id="sRate"></button><button class="btn ghost" id="sShare"></button><button class="btn ghost" id="sFeed"></button><button class="btn ghost" id="sHelp"></button><button class="btn ghost" id="bDel"></button><button class="btn alt" id="sOk"></button></div></div>
@@ -129,6 +132,8 @@ Object.assign(T.tr,{lisT:'Lisanslar ve kaynaklar',lisM:'Çizimler ve uygulama si
  TIPS:{muzik:['Kendi müziğin','Spotify ya da YouTube dinlerken oynamak için Ayarlar → Müzik: Kapalı; efektler ve konuşmalar sürer.'],raf:['Raflar','Alttaki raflardan birine dokun: en üstteki lezzet banda geçer. Misafir istediğini önünden geçerken kendisi kapar.'],mola:['Mola','Sol üstteki ❚❚ düğmesi oyunu durdurur: bant da misafirler de bekler. Telefona bakınca oyun kendiliğinden molaya girer.'],bant:['Bant doluyor','Bant dolarsa oyun biter. Kimsenin istemediği lezzeti banda koyma; önce bekleyen siparişlere bak.'],sabir:['Sabır','Her misafirin sabrı sınırlı. Çok bekleyen kızar, daha da beklerse kalkıp gider.'],rota:['Rota','Rotada her bölüm biraz daha zor: daha çok misafir, daha çok lezzet. Bölümü bitirince sıradaki açılır.'],dukkan:['Dükkanım','Kazandığın puanlarla geliştirme al, sonra daha güzel bir semte taşın: Moda, Bebek, Caddebostan… Boğaz kıyısındaki yalıya kadar.']}});
 Object.assign(T.en,{lisT:'Licences and sources',lisM:'Art and app icon are AI-generated (Gemini, ElevenLabs); sound effects and the chef\'s voice by ElevenLabs (the developer\'s own voice); the piano tune and Mr. Anduv! FM songs are the developer\'s own work; Baloo 2 font (SIL OFL); Capacitor (MIT).',disMz:'My own music (Spotify etc.)',oto:'Auto',hep:'Always',muzTur:'Music',piyano:'Piano',ipucu:'Order hints',set:'⚙ Settings',help:'? How to play',shareB:'Recommend to a friend',ok:'OK',hlKeys:'Keyboard: Esc or P to pause.',reset:'↺ Show the guide again',resetOk:'Guide is on, the tips will show again.',got:'Got it',skip:'Skip the guide',skipped:'Guide turned off. You can turn it back on from How to play.',theme:'Theme',thS:'System',thL:'Light',thD:'Dark',langL:'Language',rate:'★ Rate the game',feed:'Write to us',rateQ:'Enjoying Spinning Table? A rating would make our day.',rateYes:'★ Rate',rateFeed:'I have a suggestion',later:'Later',shareWin:'Share this table',shareTxt:'Spinning Table: a sushi belt serving race! I fed ',shareTxt2:' guests, how many can you feed?',shareBase:'Spinning Table: a sushi belt serving race. Feed the guests and grow your shop all the way to the Bosphorus!',copied:'Link copied',
  TIPS:{muzik:['Your own music','To play while listening to Spotify or YouTube: Settings → Music: Off; effects and voice lines keep playing.'],raf:['Shelves','Tap a shelf below: the top piece hops onto the belt. Each guest grabs their order as it rolls by.'],mola:['Pause','The ❚❚ button at the top left pauses the game: the belt and the guests wait. Checking your phone pauses it too.'],bant:['Belt filling up','If the belt fills up, it is over. Do not send pieces nobody ordered; look at the waiting orders first.'],sabir:['Patience','Every guest has limited patience. Wait too long and they get angry, then they leave.'],rota:['Route','Each chapter of the route is a little harder: more guests, more dishes. Finish a chapter to open the next.'],dukkan:['My shop','Spend your points on upgrades, then move to a finer neighbourhood: Moda, Bebek, Caddebostan… all the way to the waterside mansion on the Bosphorus.']}});
+Object.assign(T.tr,{dik:'Telefonu dik tut',dikD:'Servis duraklatıldı. Telefonu çevirince kaldığın yerden sürer. Bilgisayardaysan pencereyi uzat.'});
+Object.assign(T.en,{dik:'Hold your phone upright',dikD:'Service is paused. Turn your phone and it carries on where you left off. On a computer, make the window taller.'});
 let lang='tr';const t=k=>T[lang][k];
 const st={get(k,d){try{const v=localStorage.getItem('ds_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
 let unlocked=st.get('lv',1),best=st.get('best',0),bank=st.get('coins',0);
@@ -231,7 +236,10 @@ function plate(k,x,y,s){X.fillStyle=rg(X,x,y+s*.31,s*.68,['rgba(35,24,18,.38)','
 ['sp1','sp2'].forEach(id=>{$(id).innerHTML=[0,3,6,2,4].map(k=>`<img alt="" src="img/s${k}.webp" style="object-fit:contain">`).join('')});
 
 /* ---------- layout ---------- */
-let PAUSE=false,W,H,DPR,L,TR,SEAT,ENT,bg,cols,bar,itemS,beltS,box;
+let PAUSE=false,KISA=false,DIK=false,W,H,DPR,L,TR,SEAT,ENT,bg,cols,bar,itemS,beltS,box;
+/* Kısa ekran: her karede bakılır, yalnız değişince iş yapar. DIK, oyuncunun kendi molasından (PAUSE) ayrıdır; dönünce mola neyse öyle kalır */
+function dikBak(){const k=innerWidth>=240&&innerHeight>0&&innerHeight<420;if(k!==KISA){KISA=k;document.documentElement.classList.toggle('kisa',k);if(!k)layout()}
+ const d=KISA&&!!G&&!G.over;if(d!==DIK){DIK=d;$('dik').classList.toggle('hide',!d);if(d){molaYaz();save()}}}
 let lyT=0;function layout(){
  {const w=innerWidth||document.documentElement.clientWidth,hh=innerHeight||document.documentElement.clientHeight;if(w<240||hh<420){clearTimeout(lyT);lyT=setTimeout(layout,250);return}W=w;H=hh}DPR=Math.min(devicePixelRatio||1,2.5);cv.width=W*DPR;cv.height=H*DPR;
  const cs=getComputedStyle($('sa')),sT=parseFloat(cs.paddingTop)||0,sB=parseFloat(cs.paddingBottom)||0;
@@ -363,7 +371,7 @@ const slotD=(i,o)=>(((i+o)%G.cap+G.cap)%G.cap)*L/G.cap;
 const crossed=(p,n,s)=>{const sp=((n-p)%L+L)%L,k=((s-p)%L+L)%L;return k>0&&k<=sp};
 function burst(x,y,col,n,heart){if(!G)return;if(reducedMotion.matches)n=Math.min(n,3);n=Math.min(n,Math.max(0,160-G.parts.length));for(let i=0;i<n;i++){const a=Math.random()*PI*2,v=60+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:.9,c:col,h:heart&&i%3===0})}}
 function update(dt){
- if(!G||G.over||PAUSE||REH.acik)return;G.time+=dt;
+ if(!G||G.over||PAUSE||DIK||REH.acik)return;G.time+=dt;
  const po=G.off;G.off+=2.6*(1+asy('speed',.6,.82))*dt;
  G.slots.forEach((it,i)=>{if(!it)return;
   if(it.fly){it.fly.t+=dt*2.8;if(it.fly.t>=1)it.fly=null;return}
@@ -386,7 +394,7 @@ function update(dt){
  G.txt=G.txt.filter(q=>(q.l-=dt)>0);G.say=G.say.filter(q=>(q.l-=dt)>0);if(G.shake>0)G.shake-=dt;if(G.cheer>0)G.cheer-=dt;if(G.sad>0)G.sad-=dt;
 }
 function tap(x,y){
- if(!G||G.over||PAUSE||REH.acik||y<cols.top-24||y>cols.bot)return;const k=Math.floor((x-cols.x)/cols.w);if(k<0||k>4)return;
+ if(!G||G.over||PAUSE||DIK||REH.acik||y<cols.top-24||y>cols.bot)return;const k=Math.floor((x-cols.x)/cols.w);if(k<0||k>4)return;
  const c=G.cols[k];if(!c.length)return;const ty=c[0],n=1;
  const empty=[];G.slots.forEach((s,i)=>{if(!s)empty.push(i)});
  if(n>empty.length){G.shake=.4;sfx('lose');end('lose');return}
@@ -575,6 +583,7 @@ let last=performance.now();
 function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;
  /* ekran ölçüsü değiştiyse (arka plandan dönüş, döndürme) yerleşimi yeniden kur */
  if(innerWidth>=240&&innerHeight>=420&&(innerWidth!==W||innerHeight!==H))layout();
+ dikBak();if(KISA)return;
  try{update(dt);render()}catch(e){if(!loop.e){loop.e=1;console.error(e)}layout()}}
 
 /* ---------- menus ---------- */
@@ -630,7 +639,8 @@ $('bCont').onclick=()=>{initAudio();const r0=st.get('run',null);if(r0&&r0.mode==
 const playLv=n=>{if(n>freeLv()&&!full()){paywall();return}start('car',n)};
 $('grid').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)playLv(+b.dataset.l)};
 function mola(on){if(on&&(!G||G.over))return;PAUSE=!!on;$('pau').classList.toggle('hide',!PAUSE);if(PAUSE){save();molaYaz()}radyo()}
-function molaYaz(){$('zT').textContent=t('pz');$('zD').textContent=t('pzD');$('zGo').textContent=t('pzGo');$('zMenu').textContent=t('pzMenu');$('zHelp').textContent=t('help');$('zSet').textContent=t('set');$('zMus').textContent='♪ '+t('mus')+': '+t(musOn?'on':'off');$('zSfx').textContent=t('sfx')+': '+t(sfxOn?'on':'off');$('zVox').textContent=t('vox')+': '+t(voxOn?'on':'off')}
+function molaYaz(){$('dT').textContent=t('dik');$('dD').textContent=t('dikD');$('dMenu').textContent=t('pzMenu');$('zT').textContent=t('pz');$('zD').textContent=t('pzD');$('zGo').textContent=t('pzGo');$('zMenu').textContent=t('pzMenu');$('zHelp').textContent=t('help');$('zSet').textContent=t('set');$('zMus').textContent='♪ '+t('mus')+': '+t(musOn?'on':'off');$('zSfx').textContent=t('sfx')+': '+t(sfxOn?'on':'off');$('zVox').textContent=t('vox')+': '+t(voxOn?'on':'off')}
+$('dMenu').onclick=()=>{save();home()};
 $('back').onclick=()=>{initAudio();mola(true)};$('zGo').onclick=()=>{initAudio();mola(false)};$('zMenu').onclick=()=>{mola(false);save();home()};
 $('zMus').onclick=()=>{togMus();molaYaz()};$('zSfx').onclick=()=>{togSfx();molaYaz()};$('zVox').onclick=()=>{togVox();molaYaz()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)mola(true)});
