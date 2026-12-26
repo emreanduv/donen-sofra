@@ -1,3 +1,4 @@
 • Text is easier to read on every screen, in light and dark themes.
 • Guests' speech bubbles no longer cover each other.
+• Delete my data now clears everything, even a game in progress; your Full Version stays.
 • The radio and the piano no longer play at the same time.
