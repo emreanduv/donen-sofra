@@ -1,9 +1,7 @@
 name: iOS → TestFlight
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch: {}   # yalnız elle; main'e push derleme başlatmaz
 
 concurrency:
   group: ios-testflight
