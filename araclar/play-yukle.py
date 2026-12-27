@@ -6,12 +6,15 @@ Giriş anahtarsız: GitHub OIDC -> Workload Identity -> mranduv-play-yayin (hesa
 
 Kullanım: play-yukle.py <aab|--deneme> [kanal] [sürüm adı]
 Ortam: PAKET (zorunlu), KANAL (otomatik | production | beta | alpha | internal | <özel kanal>)
-- otomatik: üretimde sürüm varsa production; yoksa en büyük sürüm kodunu taşıyan test kanalı
-  (kapalı test önce), hiçbiri yoksa internal. Yani ürünün "en ileri kanalı" (G135).
+- otomatik: üretimde yayımlanmış sürüm varsa production; yoksa en büyük yayımlanmış sürüm kodunu taşıyan test kanalı
+  (kapalı test önce), hiçbiri yoksa internal. Yani ürünün "en ileri kanalı" (G135). Taslak sürüm hiçbir kanalda
+  sayılmaz: üretimde yalnız taslağı olan ürün oyunculara açılmaz.
 - Yenilikler: store/play-yenilikler/{tr,en-US}.txt, yoksa store/appstore-metadata/<dil>/release_notes.txt
   ("1.2.3:" başlık satırı atılır, Play sınırı 500).
-- İncelemedeki sürüme dokunulmaz (ERROR_IF_IN_REVIEW): uyarı yazılır, iş kırılmaz.
-- Aynı ya da küçük sürüm kodu zaten o kanaldaysa yüklenmez.
+- İncelemedeki sürüme dokunulmaz (ERROR_IF_IN_REVIEW). Gönderilemeyen her sürüm, "zaten incelemede" yanıtı dahil,
+  kırmızı biter: Play'e yeni sürüm gitmemiştir.
+- Aynı kod o kanalda zaten yayındaysa yüklenmez, iş yeşil biter. Kod daha küçükse ya da aynı kod yalnız taslaktaysa
+  (yayımlanmamışsa) kırmızı biter.
 """
 import json, os, sys, pathlib
 import requests, google.auth
@@ -74,18 +77,20 @@ def main():
     duzen = kontrol(s.post(f"{API}/{paket}/edits"), f"{paket}: düzenleme açılamadı")["id"]
     E = f"{API}/{paket}/edits/{duzen}"
     kanallar = kontrol(s.get(f"{E}/tracks"), "Kanallar okunamadı").get("tracks", [])
-    en_buyuk = {}
+    en_buyuk, yayimlanan = {}, {}   # yayimlanan: taslaklar sayılmaz, kanal seçimi yalnız buna bakar
     for t in kanallar:
         kodlar = [int(k) for rel in t.get("releases", []) for k in rel.get("versionCodes", [])]
-        en_buyuk[t["track"]] = max(kodlar) if kodlar else 0
+        en_buyuk[t["track"]] = max(kodlar, default=0)
+        yayimlanan[t["track"]] = max((int(k) for rel in t.get("releases", []) if rel.get("status") in ("completed", "inProgress", "halted")
+                                      for k in rel.get("versionCodes", [])), default=0)
     for t in kanallar:
         for rel in t.get("releases", []):
             print(f"  {t['track']:>12}: {rel.get('name')} kod {rel.get('versionCodes')} {rel.get('status')}")
     if kanal == "otomatik":
-        if en_buyuk.get("production"):
+        if yayimlanan.get("production"):
             kanal = "production"
         else:
-            testler = {k: v for k, v in en_buyuk.items() if v and k != "internal"}
+            testler = {k: v for k, v in yayimlanan.items() if v and k != "internal"}
             kanal = max(testler, key=lambda k: (testler[k], k != "alpha")) if testler else "internal"
     eski = en_buyuk.get(kanal, 0)
     print(f"Hedef kanal: {kanal} (orada en büyük kod {eski})")
@@ -98,9 +103,15 @@ def main():
                    headers={"Content-Type": "application/octet-stream"}, timeout=1200)
     kod = int(kontrol(r, "AAB yüklenemedi (imzalı mı, yükleme anahtarı Play'deki ile aynı mı?)")["versionCode"])
     if kod <= eski:
-        print(f"::warning::'{kanal}' zaten kod {eski} taşıyor; {kod} gönderilmedi.")
         s.delete(E)
-        return
+        yayinda = {int(k) for t in kanallar if t["track"] == kanal for rel in t.get("releases", [])
+                   if rel.get("status") in ("completed", "inProgress") for k in rel.get("versionCodes", [])}
+        if kod == eski and kod in yayinda:
+            print(f"::warning::Kod {kod} '{kanal}' kanalında zaten yayında; yeniden gönderilmedi.")
+            return
+        neden = f"kanaldaki en büyük kod {eski}, bu paket daha eski" if kod < eski else "aynı kod kanalda ama yayında değil (taslak ya da durdurulmuş)"
+        print(f"::error::Kod {kod} '{kanal}' kanalına gönderilmedi: {neden}.")
+        sys.exit(1)
     kayit = {"name": f"{surum} ({kod})" if surum else str(kod), "versionCodes": [str(kod)], "status": "completed"}
     n = notlar()
     if n:
@@ -108,12 +119,10 @@ def main():
     kontrol(s.put(f"{E}/tracks/{kanal}", json={"track": kanal, "releases": [kayit]}), "Kanal güncellenemedi")
     r = s.post(f"{E}:commit", params={"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"})
     if r.status_code >= 300:
-        t = r.text.lower()
-        if "review" in t:
-            print("::warning::Google Play'de bu uygulamanın bir sürümü incelemede; dokunulmadı. Onay gelince bu iş akışını yeniden çalıştır.")
-            s.delete(E)
-            return
         print(f"::error::Gönderilemedi: {r.status_code} {r.text[:800]}")
+        if "already have changes in review" in r.text or "CHANGES_ALREADY_IN_REVIEW" in r.text:
+            print("::error::Bu uygulamanın bir sürümü zaten incelemede; ona dokunulmadı. Onay gelince bu iş akışını yeniden çalıştır.")
+        s.delete(E)
         sys.exit(1)
     ozet(f"Google Play `{kanal}`: **{paket} {surum} ({kod})** incelemeye gönderildi.")
 
