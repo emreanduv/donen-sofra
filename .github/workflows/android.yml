@@ -1,9 +1,7 @@
 name: Android (Google Play paketi)
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch: {}   # yalnız elle; main'e push derleme başlatmaz
 
 permissions:
   contents: write
