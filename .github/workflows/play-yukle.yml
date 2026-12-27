@@ -3,7 +3,8 @@ name: Google Play'e yükle
 # builds dalındaki en son İMZALI AAB, anahtarsız girişle (GitHub OIDC -> Workload Identity ->
 # mranduv-play-yayin, Play Console'da hesap düzeyinde yayın izni) ürünün en ileri Play kanalına gider.
 # Ortak betik: emreanduv/emreanduv-tamga-yolu ortak/play/ (birebir kopyalanır). Repoda anahtar yoktur.
-# İncelemedeki sürüme dokunulmaz; imzalı paket yoksa iş uyarı yazıp durur.
+# Giriş kurulamazsa ya da imzalı paket yoksa iş kırmızı biter: Play'e hiçbir şey gitmemiştir.
+# Aynı kod zaten kanaldaysa ya da bir sürüm incelemedeyse uyarı yazılır, iş yeşil kalır.
 on:
   workflow_run:
     workflows: ["Android (Google Play paketi)"]
@@ -31,31 +32,28 @@ jobs:
         run: python3 araclar/marka-denetimi.py .
       - name: Google'a anahtarsız giriş
         id: auth
-        continue-on-error: true
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: projects/1049118961281/locations/global/workloadIdentityPools/github/providers/github-actions
           service_account: mranduv-play-yayin@malazgirt-511900.iam.gserviceaccount.com
       - name: İmzalı paket
         id: aab
-        if: steps.auth.outcome == 'success' && github.event.inputs.deneme != 'true'
+        if: github.event.inputs.deneme != 'true'
         run: |
-          git fetch -q --depth 1 origin builds || { echo "::warning::builds dalı yok"; exit 0; }
+          git fetch -q --depth 1 origin builds || { echo "::error::builds dalı okunamadı; Play'e gönderilmedi."; exit 1; }
           AD=$(git ls-tree -r --name-only FETCH_HEAD | grep -E '\.aab$' | grep -vE 'unsigned|wear|quest' | while read f; do b=$(basename "$f" .aab); b=${b%-imzali}; echo "${b##*-} $f"; done | sort -n | tail -1 | cut -d' ' -f2)
-          [ -n "$AD" ] || { echo "::warning::builds dalında imzalı AAB yok (yükleme anahtarı sırrı eksik); Play'e gönderilmedi."; exit 0; }
+          [ -n "$AD" ] || { echo "::error::builds dalında imzalı AAB yok (yükleme anahtarı sırrı eksik); Play'e gönderilmedi."; exit 1; }
           git show "FETCH_HEAD:$AD" > "$RUNNER_TEMP/app.aab"
           SURUM=$(basename "$AD" | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
           echo "Paket: $AD (sürüm $SURUM)"
           echo "yol=$RUNNER_TEMP/app.aab" >> $GITHUB_OUTPUT; echo "surum=$SURUM" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
-        if: steps.auth.outcome == 'success'
         with: { python-version: "3.12" }
       - name: Google Play
-        if: steps.auth.outcome == 'success'
         run: |
           pip install -q google-auth requests
           if [ "${{ github.event.inputs.deneme }}" = true ]; then python3 araclar/play-yukle.py --deneme "$KANAL"
-          elif [ -n "${{ steps.aab.outputs.yol }}" ]; then python3 araclar/play-yukle.py "${{ steps.aab.outputs.yol }}" "$KANAL" "${{ steps.aab.outputs.surum }}"
+          else python3 araclar/play-yukle.py "${{ steps.aab.outputs.yol }}" "$KANAL" "${{ steps.aab.outputs.surum }}"
           fi
-      - if: steps.auth.outcome != 'success'
-        run: echo "::warning::Google'a giriş kurulamadı; Play yüklemesi atlandı."
+      - if: failure() && steps.auth.outcome == 'failure'
+        run: echo "::error::Google'a giriş kurulamadı; Play'e gönderilmedi."
